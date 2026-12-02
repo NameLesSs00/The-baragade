@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
 import { SavedTripsPage } from "@/src/features/saved-trips/components/saved-trips-page";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Saved Trips - Your Personal Egypt Wishlist | Zabaragedae",
+export const metadata = createPageMetadata({
+  title: "Saved Trips",
   description:
-    "View and manage your saved excursions, desert safaris, and Red Sea trips with Zabaragedae. Compare your favorite Egyptian adventures anytime.",
-  openGraph: {
-    title: "Saved Trips | Zabaragedae",
-    description: "Your personalized collection of favorite Egyptian adventures and tours.",
-  },
-};
+    "View your saved tours and excursions from Hurghada.",
+  path: "/saved-trips",
+  noIndex: true,
+});
 
 export default function Page() {
   return <SavedTripsPage />;

@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { Providers } from "./providers";
 import { ScrollToTop } from "@/src/components/scroll-to-top";
+import { SITE } from "@/src/shared/config/site-config";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -18,10 +19,52 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zabaragedae.com"),
-  title: "Zabaragedae - Desert Safaris, Red Sea Excursions & Egypt Tours",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "Hurghada Tours & Red Sea Excursions",
+    template: `%s | ${SITE.brand.name}`,
+  },
   description:
-    "Explore island trips, desert safaris, diving and cultural tours from Hurghada with Zabaragedae.",
+    "Book desert safaris, Red Sea island trips, snorkeling, diving, and excursions from Hurghada with Zabargad, a local Egypt tour operator.",
+  keywords: [
+    "Hurghada tours",
+    "Hurghada excursions",
+    "desert safari Hurghada",
+    "Red Sea boat trips",
+    "Orange Bay tours",
+    "Egypt day trips",
+    "Zabargad",
+  ],
+  authors: [{ name: SITE.brand.name }],
+  creator: SITE.brand.name,
+  publisher: SITE.brand.name,
+  openGraph: {
+    type: "website",
+    url: SITE.url,
+    siteName: SITE.brand.name,
+    locale: "en_US",
+    images: [
+      {
+        url: "/Hero/orangebay.webp",
+        alt: "Red Sea island excursion from Hurghada with Zabargad",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/Hero/orangebay.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico" },

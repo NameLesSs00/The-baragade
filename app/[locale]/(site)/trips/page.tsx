@@ -1,16 +1,13 @@
 import { Suspense } from "react";
 import { TripsPage } from "@/src/features/tours/components/trips-page";
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Egypt Tours & Trip Packages",
+export const metadata = createPageMetadata({
+  title: "Hurghada Tours & Excursions",
   description:
-    "Browse Zabaragedae' collection of Egypt tours and travel packages. Find your perfect Egyptian adventure - sea tours, safari experiences, or historical journeys. Create memories together.",
-  openGraph: {
-    title: "Egypt Tours & Packages | Zabaragedae",
-    description: "Explore Egypt with our curated tour packages. Book your adventure today!",
-  },
-};
+    "Explore tours from Hurghada, including Red Sea boat trips, desert safaris, snorkeling, diving, and Egypt excursions.",
+  path: "/trips",
+});
 
 export default function Page() {
   return (

@@ -1,16 +1,12 @@
 import { DestinationsPage } from "@/src/features/destinations/components/destinations-page";
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Experiences & Destinations in Egypt",
+export const metadata = createPageMetadata({
+  title: "Egypt Experiences & Destinations",
   description:
-    "Explore Egypt's top experiences with Zabargad. From the Red Sea to Luxor and Cairo, discover where to go and what to see.",
-  openGraph: {
-    title: "Zabargad Experiences & Destinations",
-    description:
-      "Discover Egypt's best travel experiences from Hurghada to Luxor, Cairo, and Aswan.",
-  },
-};
+    "Explore Red Sea experiences and Egypt destinations, with excursions from Hurghada to Luxor and Cairo.",
+  path: "/experiences",
+});
 
 export default function Page() {
   return <DestinationsPage />;

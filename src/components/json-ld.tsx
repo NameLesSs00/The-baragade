@@ -1,32 +1,16 @@
-import { SITE, sameAsLinks } from "@/src/shared/config/site-config";
+import { SITE } from "@/src/shared/config/site-config";
 
 export function LocalBusinessJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    "@id": "https://zabaragedae.com/#travelagency",
+    "@id": `${SITE.url}/#travelagency`,
     name: SITE.brand.name,
     alternateName: `${SITE.brand.name} - ${SITE.brand.tagline}`,
     description:
-      "Zabaragedae is a trusted tour operator in Hurghada offering desert safaris, quad biking, Orange Bay Island trips, diving, and historical excursions to Luxor and Cairo.",
-    url: "https://zabaragedae.com",
-    telephone: SITE.contact.phones.primary,
-    email: SITE.contact.emails.primary,
-    priceRange: "€€",
-    currenciesAccepted: "EUR, USD, GBP, EGP",
-    paymentAccepted: "Cash, Credit Card",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: SITE.contact.address.street,
-      addressLocality: SITE.contact.address.city,
-      addressRegion: SITE.contact.address.region,
-      addressCountry: SITE.contact.address.countryCode,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: SITE.contact.geo.latitude,
-      longitude: SITE.contact.geo.longitude,
-    },
+      "Tours and excursions from Hurghada, including desert safaris, Red Sea island trips, diving, and cultural tours.",
+    url: SITE.url,
+    image: new URL("/Hero/orangebay.webp", SITE.url).toString(),
     areaServed: [
       { "@type": "City", name: "Hurghada" },
       { "@type": "City", name: "El Gouna" },
@@ -34,28 +18,6 @@ export function LocalBusinessJsonLd() {
       { "@type": "City", name: "Sahl Hasheesh" },
       { "@type": "City", name: "Soma Bay" },
     ],
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: SITE.contact.phones.primary,
-        email: SITE.contact.emails.primary,
-        contactType: "customer service",
-      },
-      {
-        "@type": "ContactPoint",
-        telephone: SITE.contact.phones.secondary,
-        email: SITE.contact.emails.secondary,
-        contactType: "reservations",
-      },
-    ],
-    sameAs: sameAsLinks,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "850",
-      bestRating: "5",
-      worstRating: "1",
-    },
   };
 
   return (
@@ -91,8 +53,7 @@ export function TouristTripJsonLd({
     provider: {
       "@type": "TravelAgency",
       name: SITE.brand.name,
-      url: "https://zabaragedae.com",
-      telephone: SITE.contact.phones.primary,
+      url: SITE.url,
     },
     offers: price
       ? {

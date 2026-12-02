@@ -1,15 +1,12 @@
 import { FaqPage } from "@/src/features/faq/components/faq-page";
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "FAQ - Frequently Asked Questions",
+export const metadata = createPageMetadata({
+  title: "Frequently Asked Questions",
   description:
-    "Find answers to common questions about Zabaragedae - bookings, payments, cancellations, and travel tips for Egypt. Get the information you need to create memories together.",
-  openGraph: {
-    title: "FAQ | Zabaragedae",
-    description: "Answers to your questions about booking and traveling with us.",
-  },
-};
+    "Find answers about booking tours with Zabargad, payments, cancellations, pickups, and trips from Hurghada.",
+  path: "/faq",
+});
 
 export default function Page() {
   return <FaqPage />;

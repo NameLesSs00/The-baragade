@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { API_BASE_URL } from "@/src/shared/config/api";
 import { generateTripSlug, generateSlug } from "@/src/features/tours/utils/slugify";
+import { SITE } from "@/src/shared/config/site-config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://zabaragedae.com";
+  const baseUrl = SITE.url;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

@@ -7,6 +7,8 @@ import { normalizeTrip } from "@/src/features/tours/utils/normalize-trip";
 import { extractIdFromSlug } from "@/src/features/tours/utils/slugify";
 import { getApiUrl, getLanguageHeaders } from "@/src/shared/config/api";
 import { TouristTripJsonLd } from "@/src/components/json-ld";
+import { SITE } from "@/src/shared/config/site-config";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
 const getServerTrip = cache(async (id: number, locale: string): Promise<Trip | null> => {
   try {
@@ -35,30 +37,40 @@ export async function generateMetadata({
   const id = extractIdFromSlug(slug);
 
   if (!id) {
-    return { title: "Trip Not Found" };
+    return createPageMetadata({
+      title: "Trip Not Found",
+      description: "This tour could not be found.",
+      path: `/trips/${slug}`,
+      noIndex: true,
+    });
   }
 
   const trip = await getServerTrip(id, locale);
   if (!trip) {
-    return {
-      title: `Hurghada Excursion | Zabaragedae`,
-      description: `Explore this amazing Hurghada adventure with Zabaragedae. Best prices for desert safaris and Red Sea tours.`,
-    };
+    return createPageMetadata({
+      title: "Hurghada Excursion",
+      description: "Explore tours and excursions from Hurghada with Zabargad.",
+      path: `/trips/${slug}`,
+      noIndex: true,
+    });
   }
 
-  const title = `${trip.name} | Zabaragedae`;
+  const plainDescription = (trip.description || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const description =
-    (trip.description || "").replace(/<[^>]+>/g, "").substring(0, 160) + "...";
+    plainDescription.length > 160
+      ? `${plainDescription.slice(0, 157).trimEnd()}...`
+      : plainDescription;
 
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      images: trip.images?.[0]?.imageUrl ? [{ url: trip.images[0].imageUrl }] : undefined,
-    },
-  };
+  return createPageMetadata({
+    title: trip.name,
+    description:
+      description || "Explore this tour and other excursions from Hurghada.",
+    path: `/trips/${slug}`,
+    image: trip.images?.[0]?.imageUrl || undefined,
+  });
 }
 
 export default async function Page({
@@ -80,7 +92,7 @@ export default async function Page({
           price={tripData.adultPrice}
           currency={tripData.currencyName || "EUR"}
           imageUrl={tripData.images?.[0]?.imageUrl}
-          url={`https://zabaragedae.com/trips/${slug}`}
+          url={new URL(`/trips/${slug}`, SITE.url).toString()}
         />
       ) : null}
       <TripDetailsPage slug={slug} initialTrip={tripData} />

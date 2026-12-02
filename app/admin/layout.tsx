@@ -1,7 +1,12 @@
 import { AdminShell } from "@/src/features/admin/layout/admin-shell";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Admin | Hurghada Tourism",
+export const metadata: Metadata = {
+  title: "Admin",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AdminLayout({

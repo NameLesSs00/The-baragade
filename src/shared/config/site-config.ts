@@ -38,10 +38,11 @@ export function mailtoHref(email: string): string {
 }
 
 /**
- * Central site configuration for brand, contact details and social links.
- * Placeholder contact & social links are used until final Zabaragedae links are provided.
+ * Central site configuration for brand, contact details, and social links.
+ * Replace placeholder contact and social values with verified business details.
  */
 export const SITE = {
+  url: "https://zabaragedae.com",
   brand: {
     name: "Zabargad",
     tagline: "Hurghada Tours",
@@ -101,9 +102,3 @@ export const SITE = {
     },
   ] satisfies SocialLink[],
 };
-
-/** Flat list of profile URLs for SEO (schema.org `sameAs`). */
-export const sameAsLinks: string[] = [
-  ...SITE.social.map((link) => link.href),
-  SITE.contact.mapsUrl,
-];

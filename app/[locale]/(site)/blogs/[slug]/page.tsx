@@ -6,6 +6,7 @@ import { fetchBlogs } from "@/src/features/blogs/api/get-blogs";
 import { extractIdFromSlug } from "@/src/features/tours/utils/slugify";
 import type { AppLocale } from "@/src/i18n/locales";
 import type { Blog } from "@/src/features/admin/blogs/types";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
 interface PageProps {
   params: Promise<{
@@ -21,22 +22,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!id) throw new Error("Invalid Blog ID");
 
     const blog = await fetchBlog(Number(id), locale as AppLocale);
-    const snippet = blog.content.substring(0, 160).replace(/[#*`~]/g, "") + "...";
+    const content = blog.content
+      .replace(/<[^>]*>/g, " ")
+      .replace(/[#*`~]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const description =
+      content.length > 160 ? `${content.slice(0, 157).trimEnd()}...` : content;
 
-    return {
-      title: `${blog.title} | Zabaragedae`,
-      description: snippet,
-      openGraph: {
-        title: `${blog.title} | Zabaragedae`,
-        description: snippet,
-        images: blog.imageUrl ? [{ url: blog.imageUrl }] : undefined,
-      },
-    };
+    return createPageMetadata({
+      title: blog.title,
+      description: description || "Travel guides and stories from Hurghada and Egypt.",
+      path: `/blogs/${slug}`,
+      image: blog.imageUrl || undefined,
+    });
   } catch {
-    return {
-      title: "Blog Post | Zabaragedae",
-      description: "Read our latest travel stories and guides about Egypt.",
-    };
+    return createPageMetadata({
+      title: "Egypt Travel Blog",
+      description: "Travel guides and stories from Hurghada and Egypt.",
+      path: `/blogs/${(await params).slug}`,
+      noIndex: true,
+    });
   }
 }
 

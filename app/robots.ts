@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/src/shared/config/site-config";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,9 +7,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/cart", "/checkout"],
+        disallow: ["/admin"],
       },
     ],
-    sitemap: "https://zabaragedae.com/sitemap.xml",
+    sitemap: `${SITE.url}/sitemap.xml`,
   };
 }

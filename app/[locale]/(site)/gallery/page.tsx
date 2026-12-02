@@ -1,15 +1,12 @@
 import { GallerySection } from "@/src/features/gallery/components/gallery-section";
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Photo Gallery - Experience Egypt Through Our Lens",
+export const metadata = createPageMetadata({
+  title: "Hurghada & Red Sea Photo Gallery",
   description:
-    "View stunning photos from Zabaragedae' Egypt adventures. Get inspired for your next Egyptian journey. Explore our gallery and create memories together.",
-  openGraph: {
-    title: "Photo Gallery | Zabaragedae",
-    description: "Experience Egypt through our lens. Browse beautiful travel moments.",
-  },
-};
+    "Browse photos of Red Sea islands, desert safaris, and excursions from Hurghada.",
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   return <GallerySection />;

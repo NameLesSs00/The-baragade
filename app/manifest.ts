@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Zabaragedae - Hurghada Excursions & Red Sea Tours",
-    short_name: "Zabaragedae",
+    name: "Zabargad - Hurghada Excursions & Red Sea Tours",
+    short_name: "Zabargad",
     description:
-      "Explore island trips, desert safaris, diving and cultural tours from Hurghada with Zabaragedae.",
+      "Explore Red Sea island trips, desert safaris, diving, and tours from Hurghada with Zabargad.",
     start_url: "/",
     display: "standalone",
     background_color: "#fdfcf9",

@@ -1,15 +1,12 @@
 import { AboutPage } from "@/src/features/about/components/about-page";
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "About Us - Your Trusted Egypt Travel Partner",
+export const metadata = createPageMetadata({
+  title: "About Us",
   description:
-    "Learn about Zabaragedae - your trusted partner for Egyptian adventures. Discover our mission to create memories together through exceptional travel experiences in Egypt.",
-  openGraph: {
-    title: "About Zabaragedae",
-    description: "Your trusted partner for unforgettable Egyptian travel experiences.",
-  },
-};
+    "Learn about Zabargad and our tours and excursions from Hurghada across the Red Sea and Egypt.",
+  path: "/about",
+});
 
 export default function Page() {
   return <AboutPage />;

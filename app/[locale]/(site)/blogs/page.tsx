@@ -1,15 +1,12 @@
 import { BlogsPage } from "@/src/features/blogs/components/blogs-page";
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Travel Guides & Tips - Egypt Blog",
+export const metadata = createPageMetadata({
+  title: "Egypt Travel Guides & Tips",
   description:
-    "Read Zabaragedae' travel guides, tips, and stories about Egypt. Plan your perfect Egyptian vacation with expert advice. Discover destinations and create memories together.",
-  openGraph: {
-    title: "Egypt Travel Blog | Zabaragedae",
-    description: "Expert travel guides and tips for your Egyptian adventure.",
-  },
-};
+    "Read practical travel guides and local tips for exploring Hurghada, the Red Sea, and Egypt.",
+  path: "/blogs",
+});
 
 export default function Page() {
   return <BlogsPage />;
