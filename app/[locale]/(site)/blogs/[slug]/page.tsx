@@ -24,17 +24,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const snippet = blog.content.substring(0, 160).replace(/[#*`~]/g, "") + "...";
 
     return {
-      title: `${blog.title} | Safari Hurghada Tours`,
+      title: `${blog.title} | Zabaragedae`,
       description: snippet,
       openGraph: {
-        title: `${blog.title} | Safari Hurghada Tours`,
+        title: `${blog.title} | Zabaragedae`,
         description: snippet,
         images: blog.imageUrl ? [{ url: blog.imageUrl }] : undefined,
       },
     };
   } catch {
     return {
-      title: "Blog Post | Safari Hurghada Tours",
+      title: "Blog Post | Zabaragedae",
       description: "Read our latest travel stories and guides about Egypt.",
     };
   }

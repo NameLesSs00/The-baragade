@@ -1,25 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useTripTypesQuery } from "@/src/features/categories/api/get-trip-types";
-import { WhatsAppIcon } from "@/src/shared/components/icons";
-import {
-  SITE,
-  mailtoHref,
-  telHref,
-  whatsappUrl,
-} from "@/src/shared/config/site-config";
-import type { AppLocale } from "@/src/i18n/locales";
+import { BrandLogo } from "@/src/shared/components/brand-logo";
+import { SITE, telHref } from "@/src/shared/config/site-config";
 
 export function Footer() {
-  const locale = useLocale() as AppLocale;
   const footerT = useTranslations("Footer");
-  const navT = useTranslations("Navigation");
   const { data: tripTypes } = useTripTypesQuery();
   const [mounted, setMounted] = useState(false);
 
@@ -27,284 +17,169 @@ export function Footer() {
     setMounted(true);
   }, []);
 
-  function getLocalizedHref(href: string) {
-    return href;
-  }
-
-  // Quick navigation items
-  const quickLinks = [
-    { label: navT("home"), href: "/" },
-    { label: navT("trips"), href: "/trips" },
-    { label: navT("destinations"), href: "/destinations" },
-    { label: navT("gallery"), href: "/gallery" },
-    { label: navT("blogs"), href: "/blogs" },
-    { label: navT("faq"), href: "/faq" },
-    { label: navT("contact"), href: "/contact-us" },
-  ];
-
-  // Default fallback trip categories
   const defaultCategories = [
-    { id: 5, name: footerT("categories.desertSafari") },
-    { id: 4, name: footerT("categories.seaTrips") },
-    { id: 4, name: footerT("categories.snorkeling") },
-    { id: 10, name: footerT("categories.scubaDiving") },
-    { id: 12, name: footerT("categories.waterSports") },
-    { id: 6, name: footerT("categories.historicalTours") },
+    { id: 4, name: "Sea trips & islands" },
+    { id: 5, name: "Desert safari" },
+    { id: 10, name: "Scuba diving" },
+    { id: 6, name: "Cairo & Luxor" },
+    { id: 11, name: "Family & fun" },
   ];
 
   const categoriesToDisplay =
     mounted && tripTypes && tripTypes.length > 0
-      ? tripTypes.map((cat) => ({ id: cat.id, name: cat.name.trim() }))
+      ? tripTypes.slice(0, 5).map((cat) => ({ id: cat.id, name: cat.name.trim() }))
       : defaultCategories;
 
   return (
-    <footer className="relative w-full">
-      {/* Top Dual-Wave Transition Ribbon (bridges smoothly from #F9FAF4 with zero seams) */}
-      <div
-        className="relative z-10 w-full overflow-hidden leading-none select-none pointer-events-none -mt-1 sm:-mt-1.5"
-        style={{
-          background:
-            "linear-gradient(to bottom, #F9FAF4 0%, #F9FAF4 25%, #13171D 65%, #13171D 100%)",
-        }}
-      >
-        <svg
-          viewBox="0 0 1440 140"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="w-full h-16 sm:h-24 md:h-28 lg:h-36 block"
-        >
-          {/* Cream Top Layer: starts above visible edge (Y=-10) and overlaps down under orange (Y=42) */}
-          <path
-            d="M-10 -10H1450V42C1280 54 1120 22 940 48C760 74 580 24 360 60C220 80 100 46 -10 44Z"
-            fill="#F9FAF4"
-          />
-
-          {/* Orange Ribbon: starts at top curve, overlaps under cyan down to Y=62 */}
-          <path
-            d="M-10 22C100 24 220 54 360 36C580 6 760 62 940 36C1120 12 1280 42 1450 22V62C1280 82 1120 44 940 66C760 88 580 36 360 72C220 92 100 56 -10 54Z"
-            fill="#F36F21"
-          />
-
-          {/* Cyan Ribbon: starts at middle curve, overlaps under dark wave down to Y=82 */}
-          <path
-            d="M-10 44C100 46 220 80 360 60C580 24 760 74 940 48C1120 22 1280 54 1450 34V82C1280 98 1120 60 940 82C760 104 580 52 360 88C220 108 100 72 -10 70Z"
-            fill="#00A3C4"
-          />
-
-          {/* Solid Dark Wave #13171D: single solid layer extending past bottom with bleed (Y=160) */}
-          <path
-            d="M-10 54C100 56 220 92 360 72C580 36 760 88 940 66C1120 44 1280 82 1450 66V160H-10Z"
-            fill="#13171D"
-          />
-        </svg>
-      </div>
-
-      {/* Main Dark Footer Body Container (solid #13171D matches the bottom of the wave ribbon) */}
-      <div className="relative w-full overflow-hidden" style={{ backgroundColor: "#13171D" }}>
-      {/* Desert Camels & Palm Silhouette (FooterImage.svg) positioned up in the mid-right */}
-      <div className="absolute right-0 bottom-24 sm:bottom-28 md:bottom-32 lg:bottom-36 w-[300px] sm:w-[420px] lg:w-[500px] pointer-events-none select-none z-0 opacity-25 sm:opacity-35">
-        <Image
-          src="/FooterImage.svg"
-          alt=""
-          width={500}
-          height={188}
-          className="w-full h-auto object-contain"
-        />
-      </div>
-
-      {/* Main Footer Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10 pt-4 pb-8 sm:pb-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 xl:gap-12">
-          {/* Column 1: Brand Logo, Description & Socials */}
-          <div className="flex flex-col lg:col-span-4 xl:col-span-4 lg:border-r border-white/10 lg:pr-8">
-            <Link href={getLocalizedHref("/")} className="inline-block">
-              <Image
-                src="/Logo_white.png"
-                alt={SITE.brand.name}
-                width={220}
-                height={52}
-                className="h-auto w-[180px] sm:w-[210px] select-none"
-                priority={false}
-              />
-            </Link>
-
-            <p className="mt-4 mb-6 text-sm sm:text-[14.5px] font-normal leading-relaxed text-slate-300 max-w-[340px]">
-              {footerT("companyDescription")}
-            </p>
-
-            {/* Circular Social Buttons */}
-            <div className="flex items-center gap-2.5">
-              {SITE.social.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.name}
-                    className={`size-9 rounded-full bg-white/10 ${item.hoverBg} text-white flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm`}
-                  >
-                    <Icon className="size-4" />
-                  </Link>
-                );
-              })}
+    <footer className="mt-14 sm:mt-20 lg:mt-20 w-full bg-[#063438] text-[#c3dad6] pb-[25px]">
+      <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12 pt-[45px] lg:pt-[66px]">
+        {/* Top Lead Strip (.footer-lead) */}
+        <div className="mb-12 flex flex-col items-start justify-between gap-5 border-b border-white/[0.25] pb-10 lg:flex-row lg:items-center lg:gap-10 lg:pb-10">
+          <div>
+            <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#a7d8cf]">
+              <span className="h-0.5 w-[17px] rounded-lg bg-[#efa153]" />
+              <span>The Red Sea is calling</span>
             </div>
+            <h2 className="font-heading text-[28px] font-extrabold leading-[1.16] tracking-[-0.06em] text-white sm:text-[35px] max-w-[650px]">
+              Let's make your holiday memorable.
+            </h2>
+            <p className="mt-2.5 max-w-[650px] text-[15px] leading-[1.7] text-[#c3dad6]">
+              Discover an adventure that feels like you, from a slow island day
+              to a thrilling desert escape.
+            </p>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="flex flex-col lg:col-span-2 xl:col-span-2">
-            <h3 className="font-bold text-white text-base sm:text-lg mb-4 sm:mb-5">
-              {footerT("quickLinks")}
+          <Link
+            href="/trips"
+            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#efa153] px-[25px] py-[14px] min-h-[52px] text-[15px] font-bold text-[#123739] transition-all hover:bg-[#08484d] hover:-translate-y-px active:scale-95"
+          >
+            <span>Explore all experiences</span>
+            <span className="text-xl leading-none" aria-hidden="true">↗</span>
+          </Link>
+        </div>
+
+        {/* 4-Column Footer Grid (.footgrid) */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-[26px] sm:gap-[30px] lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:gap-[52px]">
+          {/* Column 1: Brand, Short Intro & Sun-Wave Mark */}
+          <div className="col-span-2 lg:col-span-1">
+            <BrandLogo variant="dark" href="/" />
+
+            <p className="mt-5 max-w-full sm:max-w-[290px] text-[15px] leading-[1.7] text-[#c3dad6]">
+              Your starting point for sea trips, desert adventures and cultural discoveries on Egypt's Red Sea coast.
+            </p>
+
+            {/* Sun-Wave Mark SVG */}
+            <svg
+              className="mt-[25px] block h-[50px] w-[114px] text-[#efa153] opacity-80"
+              viewBox="0 0 120 50"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 30c10-12 20 12 30 0s20 12 30 0 20 12 30 0 15 5 20 0M15 43c10-12 20 12 30 0s20 12 30 0 20 12 30 0M49 22a12 12 0 0 1 24 0M61 5V1M45 9l-4-4M77 9l4-4" />
+            </svg>
+          </div>
+
+          {/* Column 2: Explore experiences */}
+          <div>
+            <h3 className="font-heading mb-5 text-[15px] font-bold tracking-[0.01em] text-white">
+              Explore experiences
             </h3>
-            <nav className="flex flex-col gap-2.5" aria-label="Quick links">
-              {quickLinks.map((item) => (
+            <nav className="flex flex-col" aria-label="Explore experiences">
+              {categoriesToDisplay.map((cat, idx) => (
                 <Link
-                  key={item.href}
-                  href={getLocalizedHref(item.href)}
-                  className="w-fit text-sm sm:text-[14.5px] text-slate-300 transition-colors hover:text-[#F36F21]"
+                  key={`${cat.id}-${idx}`}
+                  href={`/trips?typeId=${cat.id}`}
+                  className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline"
                 >
-                  {item.label}
+                  {cat.name}
                 </Link>
               ))}
             </nav>
           </div>
 
-          {/* Column 3: Trip Categories */}
-          <div className="flex flex-col lg:col-span-3 xl:col-span-3">
-            <h3 className="font-bold text-white text-base sm:text-lg mb-4 sm:mb-5">
-              {footerT("tripCategories")}
+          {/* Column 3: Get to know us */}
+          <div>
+            <h3 className="font-heading mb-5 text-[15px] font-bold tracking-[0.01em] text-white">
+              Get to know us
             </h3>
-            <div className="flex flex-col gap-2.5">
-              {categoriesToDisplay.map((cat, idx) => (
-                <Link
-                  key={`${cat.id}-${idx}`}
-                  href={getLocalizedHref(`/trips?typeId=${cat.id}`)}
-                  className="w-fit text-sm sm:text-[14.5px] text-slate-300 transition-colors hover:text-[#00A3C4]"
-                >
-                  {cat.name}
-                </Link>
-              ))}
-            </div>
+            <nav className="flex flex-col" aria-label="Get to know us">
+              <Link
+                href="/about"
+                className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline"
+              >
+                About us
+              </Link>
+              <Link
+                href="/gallery"
+                className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline"
+              >
+                Photo gallery
+              </Link>
+              <Link
+                href="/blogs"
+                className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline"
+              >
+                Travel journal
+              </Link>
+              <Link
+                href="/faq"
+                className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline"
+              >
+                Frequently asked questions
+              </Link>
+            </nav>
           </div>
 
-          {/* Column 4: Contact Us */}
-          <div className="flex flex-col lg:col-span-3 xl:col-span-3">
-            <h3 className="font-bold text-white text-base sm:text-lg mb-4 sm:mb-5">
-              {footerT("contactUs")}
+          {/* Column 4: Plan your visit */}
+          <div>
+            <h3 className="font-heading mb-5 text-[15px] font-bold tracking-[0.01em] text-white">
+              Plan your visit
             </h3>
-            <div className="flex flex-col gap-3.5">
-              {/* Address */}
-              <a
-                href={SITE.contact.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-white"
+            <p className="mt-0 text-[15px] leading-[1.7] text-[#c3dad6]">
+              Hurghada, Red Sea
+              <br />
+              Egypt
+            </p>
+            <div className="mt-5 flex flex-col">
+              <Link
+                href="/trips"
+                className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline"
               >
-                <span className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-full bg-[#F36F21] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <MapPin size={15} />
-                </span>
-                <span className="text-sm">
-                  {SITE.contact.address.street}, {SITE.contact.address.city}
-                </span>
-              </a>
-
-              {/* Phone (primary) */}
-              <a
-                href={telHref(SITE.contact.phones.primary)}
-                className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-white"
+                Find a trip ↗
+              </Link>
+              <Link
+                href="/faq"
+                className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline"
               >
-                <span className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-full bg-[#F36F21] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <Phone size={15} />
-                </span>
-                <span className="text-sm font-medium">{SITE.contact.phones.primaryDisplay}</span>
-              </a>
-
-              {/* Phone (secondary) */}
+                Booking information ↗
+              </Link>
               <a
-                href={telHref(SITE.contact.phones.secondary)}
-                className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-white"
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="my-3 w-fit text-[14px] text-[#c3dad6] transition-colors hover:text-white hover:underline cursor-pointer"
               >
-                <span className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-full bg-[#F36F21] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <Phone size={15} />
-                </span>
-                <span className="text-sm font-medium">{SITE.contact.phones.secondaryDisplay}</span>
-              </a>
-
-              {/* Email (primary) */}
-              <a
-                href={mailtoHref(SITE.contact.emails.primary)}
-                className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-white"
-              >
-                <span className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-full bg-[#F36F21] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <Mail size={15} />
-                </span>
-                <span className="text-sm">{SITE.contact.emails.primary}</span>
-              </a>
-
-              {/* Email (secondary) */}
-              <a
-                href={mailtoHref(SITE.contact.emails.secondary)}
-                className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-white"
-              >
-                <span className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-full bg-[#F36F21] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <Mail size={15} />
-                </span>
-                <span className="text-sm">{SITE.contact.emails.secondary}</span>
-              </a>
-
-              {/* WhatsApp */}
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-[#25D366]"
-              >
-                <span className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <WhatsAppIcon className="size-3.5" />
-                </span>
-                <span className="text-sm font-semibold">{footerT("chatOnWhatsApp")}</span>
+                Back to top ↑
               </a>
             </div>
+            <small className="mt-3.5 block text-xs text-[#a7c2be]">
+              Contact &amp; social links to be connected before launch.
+            </small>
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Powered by Tech Gear Solutions */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>
-            © {new Date().getFullYear()} Safari Hurghada. {footerT("allRightsReserved")}
-          </p>
-          <p className="flex items-center gap-1.5 text-slate-400">
-            <span>Powered by</span>
-            <a
-              href="https://tech-gear.net/en"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-slate-200 transition-colors hover:text-[#F36F21] underline decoration-white/20 underline-offset-4"
-            >
-              Tech Gear Solutions
-            </a>
-          </p>
+        {/* Bottom Copyright Bar (.footbottom) */}
+        <div className="mt-8 lg:mt-[50px] flex flex-col justify-between gap-4 border-t border-white/[0.25] pt-6 text-xs text-[#a7c2be] sm:flex-row">
+          <span>
+            © {new Date().getFullYear()} Red Sea Trails. All rights reserved.
+          </span>
+          <span>Made for curious travellers · Hurghada, Egypt</span>
         </div>
-      </div>
-
-      {/* Bottom Dynamic Cyan Accent Wave Ribbon */}
-      <div className="w-full overflow-hidden leading-none select-none pointer-events-none">
-        <svg
-          viewBox="0 0 1440 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="w-full h-4 sm:h-6 lg:h-7 block"
-        >
-          <path
-            d="M0 24C320 28 580 8 920 10C1140 12 1320 28 1440 18V32H0V24Z"
-            fill="#00A3C4"
-            fillOpacity="0.85"
-          />
-        </svg>
-      </div>
       </div>
     </footer>
   );

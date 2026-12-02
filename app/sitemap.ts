@@ -3,7 +3,7 @@ import { API_BASE_URL } from "@/src/shared/config/api";
 import { generateTripSlug, generateSlug } from "@/src/features/tours/utils/slugify";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://safarihurghada.net";
+  const baseUrl = "https://zabaragedae.com";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

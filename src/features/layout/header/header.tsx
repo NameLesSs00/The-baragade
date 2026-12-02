@@ -1,16 +1,13 @@
 "use client";
 
 import {
-  ArrowRight,
   CalendarCheck,
-  Check,
   ChevronDown,
   Heart,
   MapPin,
-  MoreHorizontal,
+  Menu,
   X,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -20,7 +17,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { TopHeaderBar } from "./top-header-bar";
 
 import { navItems } from "@/src/features/layout/constants/navigation";
-import { CartIcon } from "@/src/shared/components/icons";
+import { BrandLogo } from "@/src/shared/components/brand-logo";
 import { useCartStore } from "@/src/store/use-cart-store";
 import { useSavedTripsStore } from "@/src/store/use-saved-trips-store";
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
@@ -149,36 +146,20 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-white transition-all duration-200 ${
-        isScrolled
-          ? "border-b border-gray-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
-          : "border-b border-gray-100"
+      className={`sticky top-0 z-50 w-full bg-white border-b border-[#edf1ef] transition-shadow duration-200 ${
+        isScrolled ? "shadow-[0_4px_20px_rgba(6,62,66,0.06)]" : ""
       }`}
     >
-      {/* Desktop TopBar with Address, Phone, Email & Social Icons (hidden on mobile) */}
+      {/* Desktop & Mobile Top Utility Bar */}
       <TopHeaderBar />
 
-      <div className="mx-auto flex h-[72px] w-full max-w-[1340px] items-center justify-between px-4 sm:px-6 lg:h-[80px] lg:px-8">
-        {/* Logo */}
-        <Link
-          href={getLocalizedHref("/")}
-          className="flex shrink-0 items-center transition-transform hover:scale-[1.01] active:scale-98"
-          aria-label={headerT("logoHome")}
-        >
-          <Image
-            src="/Logo.png"
-            alt="Safari Hurghada"
-            width={180}
-            height={50}
-            priority
-            unoptimized
-            className="h-auto w-[140px] sm:w-[160px] lg:w-[175px]"
-          />
-        </Link>
+      <div className="mx-auto flex h-[68px] sm:h-[79px] lg:h-[88px] w-full max-w-[1392px] items-center justify-between gap-6 px-[18px] sm:px-[30px] lg:px-12">
+        {/* Brand Logo */}
+        <BrandLogo variant="light" href={getLocalizedHref("/")} />
 
         {/* Desktop Primary Navigation */}
         <nav
-          className="hidden items-center gap-6 xl:gap-8 lg:flex"
+          className="hidden items-center gap-[30px] lg:flex"
           aria-label="Primary"
           ref={dropdownRef}
         >
@@ -196,26 +177,20 @@ export function Header() {
                         prev === item.menuType ? null : (item.menuType ?? null)
                       )
                     }
-                    className={`group relative flex h-14 items-center gap-1.5 text-[15px] xl:text-[16px] font-semibold transition-colors ${
+                    className={`group relative flex h-14 items-center gap-1 text-[14px] font-semibold transition-colors cursor-pointer ${
                       isActive || isMenuOpen
-                        ? "text-[#F36F21]"
-                        : "text-[#374151] hover:text-[#1E232A]"
+                        ? "text-[#075c61]"
+                        : "text-[#123739] hover:text-[#075c61]"
                     }`}
                   >
                     <span>{navT(item.labelKey)}</span>
                     <ChevronDown
-                      size={16}
-                      strokeWidth={2.4}
-                      className={`text-[#6B7280] transition-transform duration-200 ${
-                        isMenuOpen ? "rotate-180 text-[#F36F21]" : "group-hover:text-[#1E232A]"
+                      size={14}
+                      strokeWidth={2.2}
+                      className={`text-[#607476] transition-transform duration-200 ${
+                        isMenuOpen ? "rotate-180 text-[#075c61]" : "group-hover:text-[#075c61]"
                       }`}
                     />
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeNavUnderline"
-                        className="absolute bottom-1 left-0 h-[2.5px] w-full rounded-full bg-[#84CC16]"
-                      />
-                    )}
                   </button>
 
                   {/* Destinations Dropdown Card */}
@@ -226,29 +201,29 @@ export function Header() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.98 }}
                         transition={{ duration: 0.16, ease: "easeOut" }}
-                        className="absolute left-0 top-full mt-2 w-64 overflow-hidden rounded-2xl border border-gray-100 bg-white p-2 shadow-[0_12px_36px_rgba(15,23,42,0.1)] z-50"
+                        className="absolute left-0 top-full mt-2 w-64 overflow-hidden rounded-2xl border border-[#dfe9e6] bg-white p-2 shadow-[0_12px_36px_rgba(6,62,66,0.1)] z-50"
                       >
                         <Link
                           href={getLocalizedHref("/destinations")}
-                          className="flex items-center justify-between rounded-xl bg-orange-50/70 px-3.5 py-2.5 text-sm font-bold text-[#F36F21] transition-colors hover:bg-orange-100/70"
+                          className="flex items-center justify-between rounded-xl bg-[#f0f6f3] px-3.5 py-2.5 text-sm font-bold text-[#075c61] transition-colors hover:bg-[#e1eeea]"
                           onClick={() => setActiveDropdown(null)}
                         >
                           <span>{navT("allDestinations")}</span>
                           <span className="text-base leading-none">&rarr;</span>
                         </Link>
-                        <div className="my-1.5 h-px bg-gray-100" />
+                        <div className="my-1.5 h-px bg-[#edf1ef]" />
                         <div className="flex flex-col gap-0.5">
                           {displayDestinations.map((dest) => (
                             <Link
                               key={dest.id}
                               href={getLocalizedHref(`/trips?destinationId=${dest.id}`)}
                               onClick={() => setActiveDropdown(null)}
-                              className="group flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium text-[#374151] transition-all hover:bg-orange-50/60 hover:text-[#F36F21]"
+                              className="group flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium text-[#123739] transition-all hover:bg-[#f0f6f3] hover:text-[#075c61]"
                             >
                               <span className="flex items-center gap-2">
                                 <MapPin
                                   size={14}
-                                  className="text-gray-400 transition-colors group-hover:text-[#F36F21]"
+                                  className="text-[#607476] transition-colors group-hover:text-[#075c61]"
                                 />
                                 <span>{dest.name.trim()}</span>
                               </span>
@@ -266,26 +241,20 @@ export function Header() {
               <Link
                 key={item.label}
                 href={getLocalizedHref(item.href)}
-                className={`group relative flex h-14 items-center text-[15px] xl:text-[16px] font-semibold transition-colors ${
+                className={`relative flex h-14 items-center text-[14px] font-semibold transition-colors ${
                   isActive
-                    ? "text-[#F36F21]"
-                    : "text-[#374151] hover:text-[#1E232A]"
+                    ? "text-[#075c61]"
+                    : "text-[#123739] hover:text-[#075c61]"
                 }`}
               >
                 <span>{navT(item.labelKey)}</span>
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavUnderline"
-                    className="absolute bottom-1 left-0 h-[2.5px] w-full rounded-full bg-[#84CC16]"
-                  />
-                )}
               </Link>
             );
           })}
         </nav>
 
         {/* Right CTA Cluster */}
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
+        <div className="flex shrink-0 items-center gap-[15px]">
           {/* Language Switcher Pill (Temporarily hidden for English-only mode) */}
           {/*
           <div className="relative" ref={langDropdownRef}>
@@ -354,78 +323,67 @@ export function Header() {
           </div>
           */}
 
-          {/* Saved Trips (Wishlist) Icon Pill */}
+          {/* Saved Trips (Wishlist) Icon */}
           <Link
             href={getLocalizedHref("/saved-trips")}
-            className="relative grid size-10 place-items-center rounded-full border border-gray-200 bg-white text-[#1E232A] shadow-xs transition hover:border-gray-300 hover:bg-gray-50/60 active:scale-95"
+            className="relative flex items-center gap-1 p-2 text-[#123739] transition-colors hover:text-[#075c61]"
             aria-label={headerT("openSavedTrips")}
           >
             <Heart
-              className={`size-5 transition-colors ${
+              size={21}
+              strokeWidth={1.7}
+              className={
                 mounted && savedTripsCount > 0
-                  ? "fill-[#F36F21] text-[#F36F21]"
-                  : "text-[#1E232A] fill-none stroke-[2]"
-              }`}
+                  ? "fill-[#efa153] text-[#efa153]"
+                  : "text-[#123739]"
+              }
             />
-            <AnimatePresence>
-              {mounted && savedTripsCount > 0 && (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  exit={{ scale: 0 }}
-                  className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#F36F21] text-[11px] font-bold text-white shadow-xs"
-                >
-                  {savedTripsCount}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {mounted && savedTripsCount > 0 && (
+              <span className="text-xs font-bold">{savedTripsCount}</span>
+            )}
           </Link>
 
-          {/* Cart Icon Pill */}
+          {/* Minimal Cart Button (matching V3 .cart) */}
           <Link
             href={getLocalizedHref("/cart")}
-            className="relative grid size-10 place-items-center rounded-full border border-gray-200 bg-white text-[#1E232A] shadow-xs transition hover:border-gray-300 hover:bg-gray-50/60 active:scale-95"
+            className="relative flex items-center gap-1.5 p-2 text-[#123739] transition-colors hover:text-[#075c61]"
             aria-label={headerT("openCart")}
           >
-            <CartIcon className="size-5" />
-            <AnimatePresence>
-              {cartItemsCount > 0 && (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  exit={{ scale: 0 }}
-                  className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#F36F21] text-[11px] font-bold text-white shadow-xs"
-                >
-                  {cartItemsCount}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <path d="M3 3h2l2.5 12h11L21 7H6" />
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+            </svg>
+            <span className="text-xs font-bold">{cartItemsCount}</span>
           </Link>
 
-          {/* Plan My Trip Button (Desktop - matching Mockup 1) */}
+          {/* Book a tour Pill CTA (matching V3 .btn.small) */}
           <Link
             href={getLocalizedHref("/trips")}
-            className="hidden md:inline-flex items-center gap-2 rounded-xl bg-[#F36F21] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-[#df5d10] hover:shadow-lg active:scale-95"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#075c61] px-[18px] py-[11px] min-h-[44px] text-sm font-bold text-white transition-all hover:bg-[#08484d] hover:-translate-y-px active:scale-95"
           >
-            <span>{headerT("planMyTrip")}</span>
-            <ArrowRight size={16} strokeWidth={2.4} />
+            <span>Book a tour</span>
+            <span className="text-lg leading-none" aria-hidden="true">↗</span>
           </Link>
 
-          {/* Mobile Menu Toggle (matching Mockup 2: MENU •••) */}
+          {/* Mobile Menu Toggle */}
           <button
-            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-bold text-[#1E232A] transition hover:bg-gray-100 lg:hidden cursor-pointer"
+            className="flex items-center justify-center rounded-lg p-2 text-[#123739] transition hover:bg-[#f0f6f3] lg:hidden cursor-pointer"
             type="button"
             aria-label={isOpen ? headerT("closeMenu") : headerT("openMenu")}
             aria-controls="mobile-navigation"
             aria-expanded={isOpen}
             onClick={() => setIsOpen((current) => !current)}
           >
-            <span className="text-sm font-bold tracking-wider">{headerT("menu")}</span>
-            {isOpen ? (
-              <X size={20} />
-            ) : (
-              <MoreHorizontal size={22} className="text-[#1E232A]" />
-            )}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
@@ -463,14 +421,14 @@ export function Header() {
                           )
                         }
                         className={`flex min-h-11 w-full items-center justify-between text-base font-semibold transition-colors ${
-                          isActive || isMenuExpanded ? "text-[#F36F21]" : "text-[#374151]"
+                          isActive || isMenuExpanded ? "text-[#075c61]" : "text-[#123739]"
                         }`}
                       >
                         <span>{navT(item.labelKey)}</span>
                         <ChevronDown
                           size={18}
                           className={`transition-transform duration-200 ${
-                            isMenuExpanded ? "rotate-180 text-[#F36F21]" : "text-gray-400"
+                            isMenuExpanded ? "rotate-180 text-[#075c61]" : "text-[#607476]"
                           }`}
                         />
                       </button>
@@ -487,7 +445,7 @@ export function Header() {
                             <Link
                               href={getLocalizedHref("/destinations")}
                               onClick={() => setIsOpen(false)}
-                              className="flex min-h-9 items-center text-sm font-bold text-[#F36F21]"
+                              className="flex min-h-9 items-center text-sm font-bold text-[#075c61]"
                             >
                               {navT("allDestinations")} &rarr;
                             </Link>
@@ -496,9 +454,9 @@ export function Header() {
                                 key={dest.id}
                                 href={getLocalizedHref(`/trips?destinationId=${dest.id}`)}
                                 onClick={() => setIsOpen(false)}
-                                className="flex min-h-9 items-center gap-2 text-sm text-[#4B5563] hover:text-[#F36F21] transition-colors"
+                                className="flex min-h-9 items-center gap-2 text-sm text-[#607476] hover:text-[#075c61] transition-colors"
                               >
-                                <MapPin size={14} className="text-gray-400" />
+                                <MapPin size={14} className="text-[#607476]" />
                                 <span>{dest.name.trim()}</span>
                               </Link>
                             ))}
@@ -515,7 +473,7 @@ export function Header() {
                       href={getLocalizedHref(item.href)}
                       onClick={() => setIsOpen(false)}
                       className={`flex min-h-11 items-center justify-between text-base font-semibold transition-colors ${
-                        isActive ? "text-[#F36F21]" : "text-[#374151]"
+                        isActive ? "text-[#075c61]" : "text-[#123739]"
                       }`}
                     >
                       <span>{navT(item.labelKey)}</span>
@@ -529,14 +487,14 @@ export function Header() {
                 <Link
                   href={getLocalizedHref("/saved-trips")}
                   onClick={() => setIsOpen(false)}
-                  className="flex min-h-11 items-center justify-between text-base font-semibold text-[#374151] hover:text-[#F36F21] transition-colors"
+                  className="flex min-h-11 items-center justify-between text-base font-semibold text-[#123739] hover:text-[#075c61] transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Heart size={18} className={mounted && savedTripsCount > 0 ? "text-[#F36F21] fill-[#F36F21]" : "text-gray-400"} />
+                    <Heart size={18} className={mounted && savedTripsCount > 0 ? "text-[#efa153] fill-[#efa153]" : "text-[#607476]"} />
                     <span>{headerT("openSavedTrips")}</span>
                   </span>
                   {mounted && savedTripsCount > 0 && (
-                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F36F21] px-1.5 text-[11px] font-bold text-white">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#075c61] px-1.5 text-[11px] font-bold text-white">
                       {savedTripsCount}
                     </span>
                   )}
@@ -547,7 +505,7 @@ export function Header() {
                 <Link
                   href={getLocalizedHref("/trips")}
                   onClick={() => setIsOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F36F21] py-3 text-sm font-semibold text-white shadow-md active:scale-98 transition-transform"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#075c61] py-3 text-sm font-semibold text-white shadow-md active:scale-98 transition-transform"
                 >
                   <CalendarCheck size={16} strokeWidth={2.3} />
                   <span>{headerT("bookNow")}</span>

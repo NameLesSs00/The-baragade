@@ -4,12 +4,12 @@ export function LocalBusinessJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    "@id": "https://safarihurghada.net/#travelagency",
+    "@id": "https://zabaragedae.com/#travelagency",
     name: SITE.brand.name,
     alternateName: `${SITE.brand.name} - ${SITE.brand.tagline}`,
     description:
-      "Safari Hurghada is the #1 rated tour operator in Hurghada offering VIP desert safaris, quad biking, Orange Bay Island trips, diving, and historical excursions to Luxor and Cairo.",
-    url: "https://safarihurghada.net",
+      "Zabaragedae is a trusted tour operator in Hurghada offering desert safaris, quad biking, Orange Bay Island trips, diving, and historical excursions to Luxor and Cairo.",
+    url: "https://zabaragedae.com",
     telephone: SITE.contact.phones.primary,
     email: SITE.contact.emails.primary,
     priceRange: "€€",
@@ -91,7 +91,7 @@ export function TouristTripJsonLd({
     provider: {
       "@type": "TravelAgency",
       name: SITE.brand.name,
-      url: "https://safarihurghada.net",
+      url: "https://zabaragedae.com",
       telephone: SITE.contact.phones.primary,
     },
     offers: price

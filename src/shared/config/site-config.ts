@@ -3,7 +3,6 @@ import type { ComponentType, SVGProps } from "react";
 import {
   FacebookIcon,
   InstagramIcon,
-  SolidGlobeIcon,
   TripAdvisorIcon,
   WhatsAppIcon,
 } from "@/src/shared/components/icons";
@@ -18,10 +17,9 @@ export interface SocialLink {
 }
 
 /**
- * Single source of truth for the WhatsApp line, in international format with
- * digits only (no "+" or spaces) so it can be dropped straight into wa.me URLs.
+ * Single source of truth for the WhatsApp line (placeholder until real number is provided).
  */
-const WHATSAPP_NUMBER = "201099466832";
+const WHATSAPP_NUMBER = "201000000000";
 
 /** Build a wa.me deep link, optionally prefilling a message. */
 export function whatsappUrl(message?: string): string {
@@ -41,58 +39,57 @@ export function mailtoHref(email: string): string {
 
 /**
  * Central site configuration for brand, contact details and social links.
- * Values are verified against the live site (https://safarihurghada.net/).
- * Import from here instead of hardcoding URLs in components.
+ * Placeholder contact & social links are used until final Zabaragedae links are provided.
  */
 export const SITE = {
   brand: {
-    name: "Safari Hurghada",
-    tagline: "Excursions & Desert Tours",
-    logo: "/Logo.png",
-    logoWhite: "/Logo_white.png",
+    name: "Zabargad",
+    tagline: "Hurghada Tours",
+    logo: "/logo.png",
+    logoWhite: "/logo.png",
   },
   contact: {
     whatsapp: WHATSAPP_NUMBER,
     phones: {
-      primary: "+201099466832",
-      primaryDisplay: "+20 109 946 6832",
-      secondary: "+201279546106",
-      secondaryDisplay: "+20 127 954 6106",
+      primary: "+201000000000",
+      primaryDisplay: "+20 100 000 0000",
+      secondary: "+201111111111",
+      secondaryDisplay: "+20 111 111 1111",
     },
     emails: {
-      primary: "Safariihurghada@gmail.com",
-      secondary: "Info@safarihurghada.net",
+      primary: "info@zabaragedae.com",
+      secondary: "bookings@zabaragedae.com",
     },
     address: {
-      street: "Al Kawthar Omar Ibn AlKhattab Street Building 136",
+      street: "Hurghada, Red Sea",
       city: "Hurghada",
       region: "Red Sea",
       country: "Egypt",
       countryCode: "EG",
-      full: "Al Kawthar Omar Ibn AlKhattab Street Building 136, Hurghada, Red Sea, Egypt",
+      full: "Hurghada, Red Sea, Egypt",
     },
-    mapsUrl: "https://maps.app.goo.gl/CZ6HquhdrCaNMAMF7?g_st=aw",
+    mapsUrl: "https://maps.google.com/?q=Hurghada,Red+Sea,Egypt",
     geo: {
-      latitude: 27.2236544,
-      longitude: 33.816576,
+      latitude: 27.2579,
+      longitude: 33.8116,
     },
   },
   social: [
     {
       name: "Facebook",
-      href: "https://www.facebook.com/SafariHurghada/",
+      href: "https://facebook.com",
       icon: FacebookIcon,
       hoverBg: "hover:bg-[#1877F2]",
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/safarihurghada/?igshid=YmMyMTA2M2Y=",
+      href: "https://instagram.com",
       icon: InstagramIcon,
       hoverBg: "hover:bg-[#E4405F]",
     },
     {
       name: "TripAdvisor",
-      href: "https://ar.tripadvisor.com/Attraction_Review-g27118717-d34383266-Reviews-Safarihurghada-Hurghada_1_Hurghada_Red_Sea_and_Sinai.html",
+      href: "https://www.tripadvisor.com",
       icon: TripAdvisorIcon,
       hoverBg: "hover:bg-[#00AA6C]",
     },
@@ -101,12 +98,6 @@ export const SITE = {
       href: whatsappUrl(),
       icon: WhatsAppIcon,
       hoverBg: "hover:bg-[#25D366]",
-    },
-    {
-      name: "Tour Guide Profile",
-      href: "https://theguide.tab.travel/hub/qvvlf/safari-hurghada/",
-      icon: SolidGlobeIcon,
-      hoverBg: "hover:bg-[#F36F21]",
     },
   ] satisfies SocialLink[],
 };

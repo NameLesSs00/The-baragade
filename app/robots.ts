@@ -9,7 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/cart", "/checkout"],
       },
     ],
-    sitemap: "https://safarihurghada.net/sitemap.xml",
+    sitemap: "https://zabaragedae.com/sitemap.xml",
   };
 }
-

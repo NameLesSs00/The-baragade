@@ -26,14 +26,14 @@ export function LogoPlaceholder({
   height?: number | `${number}`;
 }) {
   const isWhite = variant === "white";
-  const logoSrc = isWhite ? "/Logo_white.png" : "/Logo.png";
+  const logoSrc = "/logo.png";
 
   const containerClasses = [
     fill ? "absolute inset-0" : "relative inline-flex",
     "flex items-center justify-center overflow-hidden select-none",
     isWhite
-      ? "bg-gradient-to-br from-[#1E232A] via-[#2A313C] to-[#1E232A]"
-      : "bg-gradient-to-br from-slate-100 via-orange-50/30 to-slate-200/90",
+      ? "bg-gradient-to-br from-[#063e42] via-[#075c61] to-[#063438]"
+      : "bg-gradient-to-br from-[#f6f2e9] via-[#fdfcf9] to-[#f0f6f3]",
     className,
   ]
     .filter(Boolean)

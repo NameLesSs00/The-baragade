@@ -41,12 +41,12 @@ export async function generateMetadata({
   const trip = await getServerTrip(id, locale);
   if (!trip) {
     return {
-      title: `Hurghada Excursion | Safari Hurghada`,
-      description: `Explore this amazing Hurghada adventure with Safari Hurghada. Best prices for desert safaris and Red Sea tours.`,
+      title: `Hurghada Excursion | Zabaragedae`,
+      description: `Explore this amazing Hurghada adventure with Zabaragedae. Best prices for desert safaris and Red Sea tours.`,
     };
   }
 
-  const title = `${trip.name} | Safari Hurghada`;
+  const title = `${trip.name} | Zabaragedae`;
   const description =
     (trip.description || "").replace(/<[^>]+>/g, "").substring(0, 160) + "...";
 
@@ -80,7 +80,7 @@ export default async function Page({
           price={tripData.adultPrice}
           currency={tripData.currencyName || "EUR"}
           imageUrl={tripData.images?.[0]?.imageUrl}
-          url={`https://safarihurghada.net/trips/${slug}`}
+          url={`https://zabaragedae.com/trips/${slug}`}
         />
       ) : null}
       <TripDetailsPage slug={slug} initialTrip={tripData} />

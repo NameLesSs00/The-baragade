@@ -8,16 +8,15 @@ export interface NavItem {
 
 export const navItems: readonly NavItem[] = [
   { label: "Home", labelKey: "home", href: "/" },
-  { label: "Tours", labelKey: "trips", href: "/trips" },
   {
-    label: "Destinations",
+    label: "Experiences",
     labelKey: "destinations",
     href: "/destinations",
     hasMenu: true,
     menuType: "destinations",
   },
+  { label: "All tours", labelKey: "trips", href: "/trips" },
+  { label: "About", labelKey: "about", href: "/about" },
   { label: "Gallery", labelKey: "gallery", href: "/gallery" },
-  { label: "Blog", labelKey: "blogs", href: "/blogs" },
-  { label: "FAQs", labelKey: "faq", href: "/faq" },
-  { label: "Contact", labelKey: "contact", href: "/contact-us" },
+  { label: "Travel guide", labelKey: "blogs", href: "/blogs" },
 ] as const;

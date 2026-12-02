@@ -41,7 +41,6 @@ export function TourCard({ trip }: TourCardProps) {
 
   const tripUrl = `/trips/${generateTripSlug(trip.id, trip.name)}`;
 
-  // Clean description of markdown characters for a clean snippet
   const cleanDescription = (trip.description || "")
     .replace(/[#*_`~>[\]]/g, "")
     .trim();
@@ -67,7 +66,7 @@ export function TourCard({ trip }: TourCardProps) {
 
   return (
     <>
-      <div className="group relative flex flex-col h-full w-full cursor-pointer overflow-hidden rounded-[24px] bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300">
+      <article className="group relative flex flex-col h-full w-full cursor-pointer overflow-hidden rounded-[22px] border border-[#e1e9e4] bg-white transition-all duration-200 hover:shadow-[0_12px_30px_rgba(22,72,68,0.07)] hover:-translate-y-[3px]">
         <Link
           href={tripUrl}
           onClick={seedTripCache}
@@ -75,20 +74,21 @@ export function TourCard({ trip }: TourCardProps) {
           aria-label={trip.name}
           className="absolute inset-0 z-10"
         />
-        {/* Top Image Container */}
-        <div className="relative h-[220px] sm:h-[230px] w-full shrink-0 overflow-hidden bg-gray-100">
+
+        {/* Top Image Container (.tourpic) */}
+        <div className="relative h-[240px] sm:h-[220px] lg:h-[248px] w-full shrink-0 overflow-hidden bg-[#c6dfd9]">
           <AppImage
             src={primaryImage?.imageUrl}
             alt={trip.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-[center_60%] transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
 
-          {/* Featured Trip Pill Ribbon */}
-          <div className="absolute top-4 left-4 z-10 pointer-events-none">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold text-white bg-[#F36F21] shadow-sm tracking-wide">
-              {t("featuredTrip")}
+          {/* Top-left Pill Tag (.tag) */}
+          <div className="absolute top-[17px] left-[17px] z-10 pointer-events-none">
+            <span className="inline-flex items-center rounded-full bg-white px-3 py-[7px] text-[11px] font-bold text-[#063e42] shadow-xs">
+              {trip.tripTypeName?.trim() || t("featuredTrip")}
             </span>
           </div>
 
@@ -99,34 +99,29 @@ export function TourCard({ trip }: TourCardProps) {
             aria-label={
               mounted && isSaved ? t("unsaveTrip") : t("saveTrip")
             }
-            className="absolute top-3.5 right-3.5 z-20 size-9 rounded-full bg-black/25 backdrop-blur-[2px] flex items-center justify-center text-white transition-all hover:bg-black/40 hover:scale-110 active:scale-95"
+            className="absolute top-4 right-4 z-20 size-9 rounded-full bg-black/25 backdrop-blur-[2px] flex items-center justify-center text-white transition-all hover:bg-black/45 hover:scale-110 active:scale-95 cursor-pointer"
           >
             <Heart
-              className={`size-5 transition-colors ${
+              className={`size-[18px] transition-colors ${
                 mounted && isSaved
-                  ? "fill-[#F36F21] text-[#F36F21]"
-                  : "text-white fill-none stroke-[2.2]"
+                  ? "fill-[#efa153] text-[#efa153]"
+                  : "text-white fill-none stroke-[2.1]"
               }`}
             />
           </button>
         </div>
 
-        {/* Content Area */}
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
-          {/* Trip Title */}
-          <h3 className="text-lg sm:text-[19px] font-extrabold text-[#0F2942] line-clamp-2 leading-snug group-hover:text-[#F36F21] transition-colors mb-2.5 min-h-[46px] sm:min-h-[50px]">
-            {trip.name}
-          </h3>
-
-          {/* Metadata Row: Location + Duration ONLY */}
-          <div className="flex items-center gap-4 text-xs sm:text-[13px] text-[#64748B] mb-3">
+        {/* Content Area (.tourbody) */}
+        <div className="flex flex-1 flex-col p-[19px] lg:p-[23px]">
+          {/* Metadata Row (.tourmeta) */}
+          <div className="mb-2 flex items-center gap-3 text-[13px] text-[#607476]">
             <div className="flex items-center gap-1.5 truncate">
-              <MapPin className="size-3.5 shrink-0 text-[#64748B]" />
+              <MapPin className="size-3.5 shrink-0 text-[#075c61]" />
               <span className="truncate">{trip.destinationInfo?.name || "Hurghada"}</span>
             </div>
             {trip.durationValue > 0 && (
               <div className="flex items-center gap-1.5 shrink-0">
-                <Clock className="size-3.5 shrink-0 text-[#64748B]" />
+                <Clock className="size-3.5 shrink-0 text-[#075c61]" />
                 <span>
                   {trip.durationValue} {trip.durationTypeName}
                 </span>
@@ -134,31 +129,36 @@ export function TourCard({ trip }: TourCardProps) {
             )}
           </div>
 
+          {/* Trip Title */}
+          <h3 className="font-heading mb-2.5 text-[20px] lg:text-[23px] font-extrabold leading-[1.3] tracking-[-0.025em] text-[#123739] line-clamp-2 group-hover:text-[#075c61] transition-colors">
+            {trip.name}
+          </h3>
+
           {/* Description snippet */}
-          <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#64748B] line-clamp-4 mb-5">
+          <p className="mb-5 text-sm leading-relaxed text-[#607476] line-clamp-2">
             {cleanDescription || t("defaultDescription")}
           </p>
 
-          {/* Bottom Row: Price & Actions (Cart + Book Now) */}
-          <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
-            <div className="flex flex-col">
-              <span className="text-[11px] font-medium text-[#94A3B8] leading-none mb-1">
+          {/* Bottom Row (.tourfoot) */}
+          <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#edf0ef] pt-5">
+            <div>
+              <small className="block text-[11px] leading-[1.4] text-[#607476]">
                 {t("from")}
-              </span>
+              </small>
               <div className="flex items-baseline gap-1">
                 {formattedPrice ? (
                   <>
-                    <span className="text-xl sm:text-2xl font-black text-[#0D9488]">
+                    <strong className="font-heading text-[26px] lg:text-[31px] font-extrabold leading-[1.1] tracking-[-0.05em] text-[#075c61]">
                       {formattedPrice}
-                    </span>
-                    <span className="text-[11px] font-medium text-[#94A3B8]">
+                    </strong>
+                    <span className="text-[11px] text-[#607476]">
                       {t("perPerson")}
                     </span>
                   </>
                 ) : (
-                  <span className="text-base sm:text-lg font-bold text-[#0D9488] leading-tight">
+                  <strong className="font-heading text-lg font-extrabold text-[#075c61] leading-tight">
                     {t("contactForPrice")}
-                  </span>
+                  </strong>
                 )}
               </div>
             </div>
@@ -172,13 +172,13 @@ export function TourCard({ trip }: TourCardProps) {
                 title="Add to cart / select departure date"
                 className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer active:scale-95 ${
                   isInCart
-                    ? "border-[#F36F21] bg-orange-50 text-[#F36F21] shadow-xs"
-                    : "border-gray-200 bg-white text-slate-700 hover:border-[#F36F21] hover:text-[#F36F21] hover:bg-orange-50/50 shadow-xs"
+                    ? "border-[#075c61] bg-[#f0f6f3] text-[#075c61]"
+                    : "border-[#dfe9e6] bg-white text-[#123739] hover:border-[#075c61] hover:text-[#075c61] hover:bg-[#f0f6f3]"
                 }`}
               >
                 <ShoppingCart size={17} />
                 {isInCart && (
-                  <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                  <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#efa153] ring-2 ring-white" />
                 )}
               </button>
 
@@ -187,15 +187,15 @@ export function TourCard({ trip }: TourCardProps) {
                 href={tripUrl}
                 onClick={seedTripCache}
                 onMouseEnter={seedTripCache}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F36F21] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#df5d10] hover:shadow-md active:scale-95 cursor-pointer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#075c61] px-4 sm:px-[18px] py-2.5 text-xs sm:text-sm font-bold text-white transition-all duration-200 hover:bg-[#08484d] active:scale-95 cursor-pointer"
               >
                 <span>{t("bookNow")}</span>
-                <span className="text-base leading-none">→</span>
+                <span className="text-base leading-none" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
         </div>
-      </div>
+      </article>
 
       {/* Availability Modal Triggered from Card */}
       <AvailabilityModal

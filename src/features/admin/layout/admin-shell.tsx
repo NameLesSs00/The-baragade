@@ -71,7 +71,12 @@ const navItems = [
   },
   {
     href: "/admin/reviews",
-    label: "Reviews",
+    label: "Trip Reviews",
+    icon: MessageSquareText,
+  },
+  {
+    href: "/admin/reviews-project",
+    label: "Project Reviews",
     icon: MessageSquareText,
   },
   {
@@ -207,15 +212,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-black/5 bg-white px-4 sm:px-6 lg:hidden">
-          <Link href="/admin/dashboard" aria-label="Admin dashboard">
+          <Link href="/" aria-label="Go to website" className="flex items-center gap-2.5">
             <Image
-              src="/Logo.png"
-              alt="Hurghada Tourism"
-              width={130}
-              height={29}
+              src="/logo-emblem.png"
+              alt="Zabargad Tours"
+              width={38}
+              height={38}
               unoptimized
-              className="h-auto w-[130px]"
+              className="size-[38px] object-contain"
             />
+            <span className="font-heading text-base font-extrabold tracking-tight text-[#123739]">Zabargad</span>
           </Link>
           <button
             aria-label={isMobileOpen ? "Close admin menu" : "Open admin menu"}
@@ -266,15 +272,16 @@ function AdminSidebar({
   return (
     <>
       <div>
-        <Link href="/admin/dashboard" aria-label="Admin dashboard">
+        <Link href="/" aria-label="Go to website" className="flex items-center gap-2.5">
           <Image
-            src="/Logo.png"
-            alt="Hurghada Tourism"
-            width={154}
-            height={34}
+            src="/logo-emblem.png"
+            alt="Zabargad Tours"
+            width={44}
+            height={44}
             unoptimized
-            className="h-auto w-[154px]"
+            className="size-[44px] object-contain"
           />
+          <span className="font-heading text-lg font-extrabold tracking-tight text-[#123739]">Zabargad</span>
         </Link>
         <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-ocean)]">Admin panel</p>
         <p className="mt-2 text-sm text-[var(--color-deep-ocean)]">

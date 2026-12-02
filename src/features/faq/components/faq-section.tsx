@@ -1,29 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useQuestionsQuery, type Question } from "@/src/features/faq/api/get-questions";
 
 function FaqSkeleton() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col">
       {Array.from({ length: 6 }).map((_, i) => (
         <div
           key={i}
-          className="h-[58px] animate-pulse rounded-2xl border border-gray-200/80 bg-white/70"
-        />
+          className={`h-[60px] animate-pulse border-b border-[#e2e9e7] ${i === 0 ? 'pt-0' : 'py-[19px]'}`}
+        >
+          <div className="h-5 w-3/4 rounded bg-gray-200" />
+        </div>
       ))}
     </div>
   );
 }
 
 export function FaqSection() {
-  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set());
   const locale = useLocale();
   const t = useTranslations("FAQ");
   const { data: questions, isLoading } = useQuestionsQuery({ pageSize: 6 });
@@ -37,161 +33,66 @@ export function FaqSection() {
     { id: 6, text: t("defaults.q6"), answer: t("defaults.a6") },
   ];
 
-  // Use API questions if available; otherwise smoothly fallback to localized default questions
+  // Use API questions if available; otherwise fallback to localized default questions
   const activeQuestions: Question[] =
     questions && questions.length > 0 ? questions : defaultQuestions;
 
-  function toggleItem(id: number) {
-    setOpenItems((current) => {
-      const next = new Set(current);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  }
-
   return (
-    <section
-      id="faq"
-      style={{ backgroundColor: "#F9FAF4" }}
-      className="relative py-16 sm:py-20 lg:py-24 overflow-hidden"
-    >
-      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
-          {/* Left Column: Illustration with Seamless Background & Zero Edge Corners */}
-          <div className="flex items-center justify-center lg:col-span-5">
-            <div
-              className="relative w-full max-w-[460px] lg:max-w-none"
-              style={{
-                maskImage:
-                  "radial-gradient(ellipse at center, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%)",
-                WebkitMaskImage:
-                  "radial-gradient(ellipse at center, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%)",
-              }}
-            >
-              <Image
-                src="/FaqHome/imageForFaq.png"
-                alt="Frequently Asked Questions Illustration"
-                width={560}
-                height={500}
-                className="h-auto w-full select-none object-contain pointer-events-none"
-                priority={false}
-              />
+    <section id="faq" className="section py-16 sm:py-20 lg:py-[94px] bg-white">
+      <div className="mx-auto w-full max-w-[1320px] px-[18px] sm:px-[30px] lg:px-10">
+        <div className="faqwrap grid grid-cols-1 gap-[35px] lg:grid-cols-[0.85fr_1.4fr] lg:gap-[85px]">
+          
+          {/* Left Column: Intro */}
+          <div>
+            <div className="eyebrow mb-[15px] flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.19em] text-[#075c61]">
+              <span className="h-0.5 w-6 bg-[#efa153]" />
+              <span>{t("eyebrow")}</span>
             </div>
+            
+            <h2 className="font-heading text-[clamp(32px,3.3vw,48px)] font-extrabold leading-[1.16] tracking-[-0.045em] text-[#142f33]">
+              Before you
+              <br />
+              set off.
+            </h2>
+            
+            <p className="sub mt-[15px] max-w-[620px] text-[17px] leading-[1.6] text-[#5a6e70]">
+              {t("subtitle")}
+            </p>
+            
+            <a
+              href="#contact"
+              className="mt-6 inline-flex items-center gap-3 rounded-[9px] border border-[#bccdcb] bg-transparent px-[22px] py-[14px] min-h-[48px] text-[14px] font-bold text-[#075c61] transition-all hover:bg-[#edf6f4] active:scale-95"
+            >
+              <span>{t("ctaButton")}</span>
+              <span className="text-xl leading-none" aria-hidden="true">→</span>
+            </a>
           </div>
 
-          {/* Right Column: Section Header & Accordion */}
-          <div className="flex flex-col lg:col-span-7">
-            {/* Header */}
-            <div className="mb-6 sm:mb-8">
-              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#F36F21] mb-2">
-                {t("eyebrow")}
-              </p>
-
-              <h2 className="relative inline-block text-2xl sm:text-3xl lg:text-[38px] font-black tracking-tight text-[#1E232A] leading-tight">
-                <span className="relative inline-block">
-                  {t("title")}
-                  {/* Decorative 3 Orange Spark Rays */}
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    className="absolute top-0.5 sm:top-1 -right-6 sm:-right-7 w-5 sm:w-6 h-5 sm:h-6 text-[#F36F21] stroke-current pointer-events-none"
-                    fill="none"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                  >
-                    <line x1="3" y1="12" x2="9" y2="2" />
-                    <line x1="6" y1="16" x2="18" y2="10" />
-                    <line x1="7" y1="21" x2="19" y2="20" />
-                  </svg>
-                </span>
-              </h2>
-
-              <p className="mt-2.5 text-sm sm:text-base text-[#64748B] max-w-[560px]">
-                {t("subtitle")}
-              </p>
-            </div>
-
-            {/* Accordion List - Always visible & interactive */}
+          {/* Right Column: FAQ Items */}
+          <div className="faqitems flex flex-col">
             {isLoading && !questions ? (
               <FaqSkeleton />
             ) : (
-              <div className="flex flex-col gap-3">
-                {activeQuestions.map((item) => {
-                  const isOpen = openItems.has(item.id);
-
-                  return (
-                    <article
-                      key={item.id}
-                      className={`group rounded-2xl border transition-all duration-200 overflow-hidden bg-white ${
-                        isOpen
-                          ? "border-[#F36F21]/40 shadow-[0_4px_20px_rgba(15,23,42,0.06)]"
-                          : "border-[#E5E7EB] hover:border-gray-300 shadow-[0_2px_6px_rgba(15,23,42,0.02)]"
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={`faq-answer-${item.id}`}
-                        onClick={() => toggleItem(item.id)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 cursor-pointer"
-                      >
-                        <span
-                          className={`text-[15px] sm:text-base font-bold transition-colors ${
-                            isOpen
-                              ? "text-[#F36F21]"
-                              : "text-[#0F2942] group-hover:text-[#F36F21]"
-                          }`}
-                        >
-                          {item.text}
-                        </span>
-                        <ChevronDown
-                          size={20}
-                          strokeWidth={2.4}
-                          className={`shrink-0 transition-transform duration-300 ${
-                            isOpen
-                              ? "rotate-180 text-[#F36F21]"
-                              : "text-slate-400 group-hover:text-slate-700"
-                          }`}
-                        />
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen ? (
-                          <motion.div
-                            id={`faq-answer-${item.id}`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25, ease: "easeOut" }}
-                          >
-                            <div className="border-t border-gray-100/90 px-5 pt-3.5 pb-5 sm:px-6">
-                              <p className="text-sm sm:text-[14.5px] font-normal leading-relaxed text-[#475569]">
-                                {item.answer}
-                              </p>
-                            </div>
-                          </motion.div>
-                        ) : null}
-                      </AnimatePresence>
-                    </article>
-                  );
-                })}
-              </div>
+              activeQuestions.map((item, index) => (
+                <details
+                  key={item.id}
+                  className={`group border-b border-[#e2e9e7] py-[19px] ${index === 0 ? 'pt-0' : ''}`}
+                  open={index === 0}
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-[15px] text-[17px] font-bold text-[#142f33] [&::-webkit-details-marker]:hidden">
+                    <span>{item.text}</span>
+                    <span className="toggle-icon text-2xl font-normal text-[#075c61] transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="pt-[10px] text-[15px] leading-relaxed text-[#5a6e70] pr-8">
+                    {item.answer}
+                  </p>
+                </details>
+              ))
             )}
-
-            {/* View All FAQs Link */}
-            <div className="mt-7 flex justify-start">
-              <Link
-                href="/faq"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-2.5 text-sm font-bold text-[#1E232A] shadow-sm transition-all hover:border-[#F36F21] hover:text-[#F36F21] hover:shadow-md active:scale-95"
-              >
-                {t("viewAll")}
-              </Link>
-            </div>
           </div>
+          
         </div>
       </div>
     </section>

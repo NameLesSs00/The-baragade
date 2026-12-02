@@ -1,62 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { AppImage } from "@/src/shared/components/app-image";
-import { useLocale } from "next-intl";
-import { ArrowRight } from "lucide-react";
 
 import type { TripType } from "@/src/features/categories/types/trip-type";
 
 interface CategoryCardProps {
   tripType: TripType;
-  index: number;
+  subtitle?: string;
 }
 
-export function CategoryCard({ tripType, index }: CategoryCardProps) {
-  const locale = useLocale();
-  // Alternate arrow color between Brand Orange and Ocean Blue
-  const arrowColor = index % 2 === 0 ? "#F36F21" : "#0284C7";
-
+export function CategoryCard({
+  tripType,
+  subtitle = "Explore trips",
+}: CategoryCardProps) {
   return (
     <Link
       href={`/trips?typeId=${tripType.id}`}
-      className="group block select-none h-full"
-      draggable={false}
+      className="group relative block h-[215px] sm:h-[270px] lg:h-[330px] w-full overflow-hidden rounded-[15px] sm:rounded-[22px] bg-[#17676c] text-white isolate select-none"
     >
-      <motion.div
-        whileHover={{ y: -8 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        className="relative flex h-[340px] sm:h-[370px] w-full flex-col overflow-hidden rounded-[26px] bg-white isolate transform-gpu [-webkit-mask-image:-webkit-radial-gradient(white,black)] shadow-[0_12px_32px_-8px_rgba(16,24,40,0.08)] transition-all duration-300 hover:shadow-[0_22px_44px_-10px_rgba(16,24,40,0.18)]"
-      >
-        {/* Card Image: bounded above bottom corners so only solid white touches bottom */}
-        <div className="absolute inset-x-0 top-0 bottom-[40px] z-0 overflow-hidden bg-gray-50">
-          <AppImage
-            src={tripType.imageUrl}
-            alt={tripType.name}
-            fill
-            draggable={false}
-            sizes="(max-width: 768px) 280px, (max-width: 1200px) 260px, 300px"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-          />
-        </div>
+      <AppImage
+        src={tripType.imageUrl}
+        alt={tripType.name.trim()}
+        fill
+        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.045]"
+      />
 
-        {/* ─── White Bottom Drawer: Comes up cleanly from the bottom on hover ─── */}
-        <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center justify-between rounded-t-[26px] bg-white px-5 pt-6 pb-6 text-center transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-[calc(100%-80px)] group-hover:translate-y-0">
-          {/* Category Title: Always visible */}
-          <h3 className="line-clamp-2 min-h-[48px] text-[17px] sm:text-[18px] font-bold text-[#1E232A] transition-colors duration-200 group-hover:text-[#F36F21] flex items-center justify-center">
+      {/* Bottom dark-teal gradient overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-[#082c32]/85 via-[#082c32]/20 to-transparent"
+      />
+
+      {/* Bottom Text & Arrow Circle */}
+      <div className="absolute bottom-[15px] left-3 right-3 sm:bottom-[25px] sm:left-[23px] sm:right-[20px] z-10 flex items-end justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="font-heading text-[17px] sm:text-[20px] lg:text-[25px] font-extrabold leading-[1.2] tracking-[-0.025em] text-white line-clamp-2">
             {tripType.name.trim()}
           </h3>
-
-          {/* Clean SVG Arrow: Revealed cleanly as panel slides all the way up */}
-          <div
-            className="mt-3 flex size-9 items-center justify-center rounded-full transition-all duration-400 ease-out opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-1"
-            style={{ color: arrowColor }}
-          >
-            <ArrowRight size={22} strokeWidth={2.4} />
-          </div>
+          <small className="mt-0.5 block text-[11px] sm:text-[13px] font-medium text-[#e2f4ef]">
+            {subtitle}
+          </small>
         </div>
-      </motion.div>
+
+        <span
+          aria-hidden="true"
+          className="grid size-[27px] sm:size-[40px] shrink-0 place-items-center rounded-full border border-white/55 bg-white/15 text-base sm:text-xl leading-none text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-white/25"
+        >
+          →
+        </span>
+      </div>
     </Link>
   );
 }

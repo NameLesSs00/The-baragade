@@ -11,10 +11,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
 
   const titles: Record<string, string> = {
-    en: "Safari Hurghada - Desert Safaris, Red Sea Excursions & Egypt Tours",
-    de: "Safari Hurghada - Wüstensafaris, Rotes Meer Ausflüge & Ägypten Touren",
-    fr: "Safari Hurghada - Safaris dans le Désert, Excursions Mer Rouge & Circuits en Égypte",
-    pl: "Safari Hurghada - Safari na Pustyni, Wycieczki nad Morze Czerwone i Egipt",
+    en: "Zabaragedae - Desert Safaris, Red Sea Excursions & Egypt Tours",
+    de: "Zabaragedae - Wüstensafaris, Rotes Meer Ausflüge & Ägypten Touren",
+    fr: "Zabaragedae - Safaris dans le Désert, Excursions Mer Rouge & Circuits en Égypte",
+    pl: "Zabaragedae - Safari na Pustyni, Wycieczki nad Morze Czerwone i Egipt",
   };
  
   const descriptions: Record<string, string> = {
@@ -39,11 +39,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: {
       default: titleText,
-      template: "%s | Safari Hurghada",
+      template: "%s | Zabaragedae",
     },
     description: descriptionText,
     keywords: [
-      "Safari Hurghada",
+      "Zabaragedae",
       "Hurghada desert safari",
       "quad bike Hurghada",
       "Hurghada excursions",
@@ -56,9 +56,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       "Hurghada tours",
       "Egypt travel guide",
     ],
-    authors: [{ name: "Safari Hurghada" }],
-    creator: "Safari Hurghada",
-    publisher: "Safari Hurghada",
+    authors: [{ name: "Zabaragedae" }],
+    creator: "Zabaragedae",
+    publisher: "Zabaragedae",
     formatDetection: {
       email: false,
       address: false,
@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       type: "website",
       locale: ogLocaleInfo.locale,
       alternateLocale: ogLocaleInfo.alternate,
-      url: "https://safarihurghada.net",
-      siteName: "Safari Hurghada",
+      url: "https://zabaragedae.com",
+      siteName: "Zabaragedae",
       title: titleText,
       description: descriptionText,
       images: [
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           url: "/og-image.jpg",
           width: 1200,
           height: 630,
-          alt: "Safari Hurghada - Excursions & Desert Tours",
+          alt: "Zabaragedae - Excursions & Desert Tours",
         },
       ],
     },

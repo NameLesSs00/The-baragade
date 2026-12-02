@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
         hostname: "hurghadsfariback.premiumasp.net",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "sunnytour.premiumasp.net",
+        pathname: "/**",
+      },
     ],
     deviceSizes: [640, 750, 828, 1080, 1200, 1440],
     imageSizes: [32, 48, 64, 96, 128, 256, 384],

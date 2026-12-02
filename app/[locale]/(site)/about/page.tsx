@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Us - Your Trusted Egypt Travel Partner",
   description:
-    "Learn about Safari Hurghada Tours - your trusted partner for Egyptian adventures. Discover our mission to create memories together through exceptional travel experiences in Egypt.",
+    "Learn about Zabaragedae - your trusted partner for Egyptian adventures. Discover our mission to create memories together through exceptional travel experiences in Egypt.",
   openGraph: {
-    title: "About Safari Hurghada Tours",
+    title: "About Zabaragedae",
     description: "Your trusted partner for unforgettable Egyptian travel experiences.",
   },
 };

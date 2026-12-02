@@ -4,8 +4,9 @@ import { HeroSection } from "@/src/features/hero/components/hero-section";
 import { ToursSection } from "@/src/features/tours/components/tours-section";
 import { BlogsSection } from "@/src/features/blogs/components/blogs-section";
 import { HomeGallerySection } from "@/src/features/gallery/components/home-gallery-section";
-import { PopularDestinationsSection } from "@/src/features/destinations/components/popular-destinations-section";
 import { WhyUsSection } from "@/src/features/why-us/components/why-us-section";
+import { CtaSection } from "@/src/features/cta/components/cta-section";
+import { ReviewsSection } from "@/src/features/reviews/components/reviews-section";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -16,10 +17,10 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const titles: Record<string, string> = {
-    en: "Safari Hurghada - Desert Safaris, Red Sea Excursions & Egypt Tours",
-    de: "Safari Hurghada - Wüstensafaris, Rotes Meer Ausflüge & Ägypten Touren",
-    fr: "Safari Hurghada - Safaris dans le Désert, Excursions Mer Rouge & Circuits en Égypte",
-    pl: "Safari Hurghada - Safari na Pustyni, Wycieczki nad Morze Czerwone i Egipt",
+    en: "Zabaragedae — Desert Safaris, Red Sea Excursions & Egypt Tours",
+    de: "Zabaragedae — Wüstensafaris, Rotes Meer Ausflüge & Ägypten Touren",
+    fr: "Zabaragedae — Safaris dans le Désert, Excursions Mer Rouge & Circuits en Égypte",
+    pl: "Zabaragedae — Safari na Pustyni, Wycieczki nad Morze Czerwone i Egipt",
   };
 
   const descriptions: Record<string, string> = {
@@ -50,11 +51,12 @@ export default function Home() {
       <HeroSection />
       <CategoriesSection />
       <ToursSection />
-      <PopularDestinationsSection />
       <WhyUsSection />
       <HomeGallerySection />
       <BlogsSection />
+      <ReviewsSection />
       <FaqSection />
+      <CtaSection />
     </>
   );
 }

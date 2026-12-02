@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Safari Hurghada - Excursions & Desert Tours",
-    short_name: "Safari Hurghada",
+    name: "Zabaragedae - Hurghada Excursions & Red Sea Tours",
+    short_name: "Zabaragedae",
     description:
-      "Safari Hurghada - #1 Rated Tour Operator in Hurghada. Best prices for VIP Desert Safaris, Quad Biking, Orange Bay Island, Submarine & Diving Excursions.",
+      "Explore island trips, desert safaris, diving and cultural tours from Hurghada with Zabaragedae.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#ea580c",
+    background_color: "#fdfcf9",
+    theme_color: "#075c61",
     icons: [
       {
         src: "/icon-192.png",
@@ -24,4 +24,3 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
-
