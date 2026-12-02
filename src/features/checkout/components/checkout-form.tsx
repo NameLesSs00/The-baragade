@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { User, Mail, Phone, Globe, Building, KeyRound, Ticket, CreditCard, ShieldCheck, Check } from "lucide-react";
 import { useApplyPromoMutation } from "../api/apply-promo";
 import { useCreateBookingMutation, type TripBookingInput } from "../api/create-booking";
@@ -71,9 +72,10 @@ export function CheckoutForm({
     e.preventDefault();
     setBookingError("");
 
-    if (items.length === 0) return;
+    const cartItems = useCartStore.getState().items;
+    if (cartItems.length === 0) return;
 
-    const tripsBookings: TripBookingInput[] = items.map((item) => ({
+    const tripsBookings: TripBookingInput[] = cartItems.map((item) => ({
       tripId: item.trip.id,
       noAdult: item.adultCount,
       noChild: item.childCount,
@@ -98,8 +100,11 @@ export function CheckoutForm({
           clearCart(); // Clear cart after successful booking
           router.push("/checkout/success");
         },
-        onError: () => {
-          setBookingError(t("submit.error"));
+        onError: (error) => {
+          const message =
+            error instanceof Error ? error.message : t("submit.error");
+          setBookingError(message);
+          toast.error(message);
         },
       }
     );

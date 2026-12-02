@@ -50,8 +50,10 @@
                  "finder":  {
                                 "activityLabel":  "What would you like to do?",
                                 "allExperiences":  "All experiences",
+                                "destinationLabel":  "Where would you like to go?",
+                                "anyDestination":  "Any destination",
                                 "dateLabel":  "When are you travelling?",
-                                "guestsLabel":  "Travellers",
+                                "minPriceLabel":  "Minimum price",
                                 "submit":  "Find tours"
                             }
              },

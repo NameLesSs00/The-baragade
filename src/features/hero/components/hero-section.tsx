@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 
 import { useTripTypesQuery } from "@/src/features/categories/api/get-trip-types";
+import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
 
 const FALLBACK_ACTIVITIES = [
   { id: 4, name: "Sea trips" },
@@ -16,14 +17,28 @@ const FALLBACK_ACTIVITIES = [
   { id: 11, name: "Family & fun" },
 ];
 
+function getTomorrowDateValue() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
+  const day = String(tomorrow.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
 export function HeroSection() {
   const t = useTranslations("Hero");
   const router = useRouter();
   const { data: tripTypes } = useTripTypesQuery();
+  const { data: destinations } = useDestinationsQuery(false);
 
   const [selectedTypeId, setSelectedTypeId] = useState<string>("");
+  const [selectedDestinationId, setSelectedDestinationId] = useState<string>("");
   const [selectedDate, setSelectedDate] = useState<string>("");
-  const [guests, setGuests] = useState<string>("2");
+  const [minPrice, setMinPrice] = useState<string>("");
+  const minDate = getTomorrowDateValue();
 
   const activities =
     tripTypes && tripTypes.length > 0
@@ -32,10 +47,20 @@ export function HeroSection() {
 
   function handleFinderSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    const dateInput = form.elements.namedItem("date");
+
+    if (dateInput instanceof HTMLInputElement) {
+      dateInput.min = getTomorrowDateValue();
+    }
+
+    if (!form.reportValidity()) return;
+
     const params = new URLSearchParams();
     if (selectedTypeId) params.set("typeId", selectedTypeId);
+    if (selectedDestinationId) params.set("destinationId", selectedDestinationId);
     if (selectedDate) params.set("date", selectedDate);
-    if (guests) params.set("guests", guests);
+    if (minPrice) params.set("minPrice", minPrice);
 
     const query = params.toString();
     router.push(query ? `/trips?${query}` : "/trips");
@@ -153,7 +178,7 @@ export function HeroSection() {
         <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
           <form
             onSubmit={handleFinderSubmit}
-            className="grid grid-cols-2 items-end gap-3 rounded-[22px] border border-[#dfe9e6] bg-white p-4 shadow-[0_18px_45px_rgba(23,75,64,0.06)] sm:gap-3.5 sm:p-5 lg:grid-cols-[1.2fr_1fr_0.8fr_auto] lg:gap-[22px] lg:px-7 lg:py-6"
+            className="grid grid-cols-2 items-end gap-3 rounded-[22px] border border-[#dfe9e6] bg-white p-4 shadow-[0_18px_45px_rgba(23,75,64,0.06)] sm:gap-3.5 sm:p-5 lg:grid-cols-[1.15fr_1fr_1fr_0.8fr_auto] lg:gap-[22px] lg:px-7 lg:py-6"
           >
             {/* Activity Select */}
             <div className="flex flex-col gap-1.5 lg:border-r lg:border-[#dfe9e6] lg:pr-2.5">
@@ -178,6 +203,29 @@ export function HeroSection() {
               </select>
             </div>
 
+            {/* Destination Select */}
+            <div className="flex flex-col gap-1.5 lg:border-r lg:border-[#dfe9e6] lg:pr-2.5">
+              <label
+                htmlFor="finder-destination"
+                className="text-[11px] sm:text-[13px] font-bold text-[#607476]"
+              >
+                {t("finder.destinationLabel")}
+              </label>
+              <select
+                id="finder-destination"
+                value={selectedDestinationId}
+                onChange={(e) => setSelectedDestinationId(e.target.value)}
+                className="min-h-[38px] w-full border-0 bg-white py-1 text-[13px] sm:text-[15px] font-semibold text-[#123739] focus:outline-none"
+              >
+                <option value="">{t("finder.anyDestination")}</option>
+                {destinations?.map((destination) => (
+                  <option key={destination.id} value={String(destination.id)}>
+                    {destination.name.trim()}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             {/* Date Picker */}
             <div className="flex flex-col gap-1.5 lg:border-r lg:border-[#dfe9e6] lg:pr-2.5">
               <label
@@ -188,40 +236,44 @@ export function HeroSection() {
               </label>
               <input
                 id="finder-date"
+                name="date"
                 type="date"
+                min={minDate}
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 className="min-h-[38px] w-full border-0 bg-white py-1 text-[13px] sm:text-[15px] font-semibold text-[#123739] focus:outline-none"
               />
             </div>
 
-            {/* Travellers Select */}
+            {/* Minimum Price */}
             <div className="flex flex-col gap-1.5 lg:border-r lg:border-[#dfe9e6] lg:pr-2.5">
               <label
-                htmlFor="finder-guests"
+                htmlFor="finder-min-price"
                 className="text-[11px] sm:text-[13px] font-bold text-[#607476]"
               >
-                {t("finder.guestsLabel")}
+                {t("finder.minPriceLabel")}
               </label>
-              <select
-                id="finder-guests"
-                value={guests}
-                onChange={(e) => setGuests(e.target.value)}
-                className="min-h-[38px] w-full border-0 bg-white py-1 text-[13px] sm:text-[15px] font-semibold text-[#123739] focus:outline-none"
-              >
-                <option value="1">1 traveller</option>
-                <option value="2">2 travellers</option>
-                <option value="3">3 travellers</option>
-                <option value="4">4 travellers</option>
-                <option value="5">5 travellers</option>
-                <option value="6">6 travellers</option>
-              </select>
+              <div className="relative">
+                <span className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[13px] sm:text-[15px] font-semibold text-[#607476]">
+                  €
+                </span>
+                <input
+                  id="finder-min-price"
+                  name="minPrice"
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  value={minPrice}
+                  onChange={(e) => setMinPrice(e.target.value)}
+                  className="min-h-[38px] w-full border-0 bg-white py-1 pl-5 text-[13px] sm:text-[15px] font-semibold text-[#123739] focus:outline-none"
+                />
+              </div>
             </div>
 
             {/* Submit Button */}
             <button
               type="submit"
-              className="inline-flex h-[46px] lg:h-[58px] lg:min-w-[172px] items-center justify-center gap-3 rounded-[14px] bg-[#075c61] px-4 lg:px-[22px] text-[13px] sm:text-base font-bold text-white transition-all hover:bg-[#08484d] hover:-translate-y-px cursor-pointer"
+              className="col-span-2 inline-flex h-[46px] lg:col-span-1 lg:h-[58px] lg:min-w-[172px] items-center justify-center gap-3 rounded-[14px] bg-[#075c61] px-4 lg:px-[22px] text-[13px] sm:text-base font-bold text-white transition-all hover:bg-[#08484d] hover:-translate-y-px cursor-pointer"
             >
               <span>{t("finder.submit")}</span>
               <span className="text-xl leading-none" aria-hidden="true">

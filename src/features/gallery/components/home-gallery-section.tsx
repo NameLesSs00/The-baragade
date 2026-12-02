@@ -14,6 +14,8 @@ const JOURNAL_META = {
   text: "Real moments captured across our Hurghada and Egypt excursions.",
 };
 
+const MAIN_IMAGE_SIZES = "(max-width: 768px) 100vw, 60vw";
+
 export function HomeGallerySection() {
   const { data: galleryImages, isLoading } = useGalleryImagesQuery(undefined, 15);
   const t = useTranslations("Gallery");
@@ -176,9 +178,20 @@ export function HomeGallerySection() {
                   src={images[safeIndex].imageUrl}
                   alt={JOURNAL_META.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 60vw"
+                  sizes={MAIN_IMAGE_SIZES}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.035]"
                 />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 top-0 size-px overflow-hidden opacity-0"
+                >
+                  <AppImage
+                    src={images[nextIndex].imageUrl}
+                    alt=""
+                    fill
+                    sizes={MAIN_IMAGE_SIZES}
+                  />
+                </span>
 
                 <span className="absolute left-3.5 top-3.5 md:left-[22px] md:top-[22px] z-10 rounded-full bg-[#fdfcf9] px-3.5 py-2 text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#075c61]">
                   Featured moment

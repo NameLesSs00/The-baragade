@@ -12,6 +12,49 @@ import { TripsHero } from "./trips-hero";
 import { TripsSidebar } from "./trips-sidebar";
 import { TripsToolbar } from "./trips-toolbar";
 
+function getMinPrice(value: string | null) {
+  if (!value) return undefined;
+
+  const price = Number(value);
+  return Number.isFinite(price) && price >= 0 ? price : undefined;
+}
+
+function getAvailableWeekday(dateValue: string | null) {
+  if (!dateValue) return null;
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateValue);
+  if (!match) return null;
+
+  const [, yearValue, monthValue, dayValue] = match;
+  const year = Number(yearValue);
+  const month = Number(monthValue);
+  const day = Number(dayValue);
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  const tomorrow = new Date();
+  tomorrow.setHours(0, 0, 0, 0);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  if (date < tomorrow) return null;
+
+  return [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ][date.getDay()];
+}
+
 export function TripsPage() {
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -21,9 +64,12 @@ export function TripsPage() {
   // Seed initial filter from URL query param (e.g. from Destinations page or Footer)
   const destParam = searchParams.get("destinationId");
   const typeParam = searchParams.get("typeId") || searchParams.get("tripTypeId");
+  const minPriceParam = searchParams.get("minPrice");
+  const selectedWeekday = getAvailableWeekday(searchParams.get("date"));
 
   const initialDestinationId = destParam ? Number(destParam) : undefined;
   const initialTypeId = typeParam ? Number(typeParam) : undefined;
+  const initialMinPrice = getMinPrice(minPriceParam);
 
   // Filter state
   const [filters, setFilters] = useState<{
@@ -32,7 +78,11 @@ export function TripsPage() {
     maxPrice?: number;
     typeId?: number;
     searchItem?: string;
-  }>({ destinationId: initialDestinationId, typeId: initialTypeId });
+  }>({
+    destinationId: initialDestinationId,
+    minPrice: initialMinPrice,
+    typeId: initialTypeId,
+  });
 
   // Debounce the search input to avoid spamming the API
   const [searchInput, setSearchInput] = useState("");
@@ -48,9 +98,11 @@ export function TripsPage() {
   useEffect(() => {
     const destId = searchParams.get("destinationId");
     const typeId = searchParams.get("typeId") || searchParams.get("tripTypeId");
+    const minPrice = getMinPrice(searchParams.get("minPrice"));
     setFilters((prev) => ({
       ...prev,
       destinationId: destId ? Number(destId) : undefined,
+      minPrice,
       typeId: typeId ? Number(typeId) : undefined,
     }));
   }, [searchParams]);
@@ -73,7 +125,13 @@ export function TripsPage() {
     pageSize: 50,
   });
 
-  const trips = data || [];
+  const trips = (data || []).filter((trip) =>
+    selectedWeekday
+      ? trip.availableDays.some(
+          (day) => day.trim().toLowerCase() === selectedWeekday.toLowerCase(),
+        )
+      : true,
+  );
   const totalPages = Math.ceil(trips.length / 9);
   const paginatedTrips = trips.slice((currentPage - 1) * 9, currentPage * 9);
 
@@ -122,7 +180,7 @@ export function TripsPage() {
                 <div className="mt-8">
                   <button
                     onClick={() => setIsMobileFiltersOpen(false)}
-                    className="w-full rounded-full bg-[#F36F21] py-3.5 text-center text-sm font-bold text-white shadow-md transition-all hover:bg-[#df5d10] active:scale-98 cursor-pointer"
+                    className="w-full rounded-full bg-[#075c61] py-3.5 text-center text-sm font-bold text-white shadow-md transition-all hover:bg-[#064a4e] active:scale-98 cursor-pointer"
                   >
                     {t("mobileFilters.applyButton")}
                   </button>

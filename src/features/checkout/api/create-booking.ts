@@ -49,6 +49,15 @@ export interface BookingResponseData {
   }[];
 }
 
+interface CreateBookingResponse {
+  success?: boolean;
+  Success?: boolean;
+  message?: string;
+  Message?: string;
+  data?: BookingResponseData | null;
+  Data?: BookingResponseData | null;
+}
+
 async function createBooking(
   payload: CreateBookingPayload,
   locale: AppLocale,
@@ -63,17 +72,20 @@ async function createBooking(
     body: JSON.stringify(payload),
   });
 
-  if (!response.ok) {
-    throw new Error("Failed to create booking");
+  const json: CreateBookingResponse = await response.json();
+  const success = json.success ?? json.Success;
+  const message = json.message || json.Message;
+
+  if (!response.ok || success !== true) {
+    throw new Error(message || `Failed to create booking (${response.status})`);
   }
 
-  const json = await response.json();
-
-  if (!json.success) {
-    throw new Error(json.message || "Failed to create booking");
+  const data = json.data ?? json.Data;
+  if (!data) {
+    throw new Error("Booking succeeded but no booking details were returned.");
   }
 
-  return json.data;
+  return data;
 }
 
 export function useCreateBookingMutation() {
