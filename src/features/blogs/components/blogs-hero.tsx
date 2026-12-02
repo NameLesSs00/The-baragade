@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 const containerVariants: Variants = {
@@ -21,6 +21,7 @@ const itemVariants: Variants = {
 
 export function BlogsHero() {
   const t = useTranslations("BlogsPage.hero");
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
@@ -38,7 +39,7 @@ export function BlogsHero() {
       <div className="absolute inset-0 mx-auto flex w-full max-w-[1392px] flex-col justify-center px-5 sm:px-8 lg:px-12">
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial={shouldReduceMotion ? false : "hidden"}
           animate="show"
           className="max-w-[760px] text-left"
         >

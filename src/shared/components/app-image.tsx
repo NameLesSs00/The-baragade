@@ -100,7 +100,7 @@ export function AppImage({
   const isUnoptimizedExternal =
     typeof src === "string" &&
     /^https?:\/\//i.test(src) &&
-    !src.includes("hurghadsfariback.premiumasp.net");
+    !src.includes("zabargeee.runasp.net");
 
   return (
     <Image

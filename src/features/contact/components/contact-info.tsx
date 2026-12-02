@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 
 import { WhatsAppIcon } from "@/src/shared/components/icons";
 import {
@@ -27,6 +27,7 @@ const infoCardVariants: Variants = {
 
 export function ContactInfo() {
   const t = useTranslations("ContactPage.info");
+  const shouldReduceMotion = useReducedMotion();
 
   const cards = [
     {
@@ -76,8 +77,8 @@ export function ContactInfo() {
   return (
     <motion.div
       variants={infoContainerVariants}
-      initial="hidden"
-      whileInView="show"
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView={shouldReduceMotion ? undefined : "show"}
       viewport={{ once: true, margin: "-60px" }}
       className="grid grid-cols-1 gap-3 sm:grid-cols-2"
     >

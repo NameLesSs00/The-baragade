@@ -2,7 +2,7 @@
 
 import { MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { SITE } from "@/src/shared/config/site-config";
 
 const mapVariants: Variants = {
@@ -12,12 +12,13 @@ const mapVariants: Variants = {
 
 export function ContactMap() {
   const t = useTranslations("ContactPage.map");
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <motion.div
       variants={mapVariants}
-      initial="hidden"
-      whileInView="show"
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView={shouldReduceMotion ? undefined : "show"}
       viewport={{ once: true, margin: "-60px" }}
       className="relative overflow-hidden rounded-[22px] border border-[#e1e9e5] bg-white shadow-[0_8px_24px_rgba(18,55,57,0.05)]"
     >

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 
 import { GalleryCard } from "@/src/features/gallery/components/gallery-card";
@@ -14,12 +14,16 @@ interface GalleryGridProps {
 
 const cardVariants: Variants = {
   hidden: { opacity: 0, scale: 0.96, y: 12 },
-  show: {
+  show: (column: number) => ({
     opacity: 1,
     scale: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
+    transition: {
+      duration: 0.4,
+      delay: column * 0.05,
+      ease: "easeOut",
+    },
+  }),
 };
 
 const BATCH_SIZE = 12;
@@ -28,6 +32,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const observerRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   // Featured images sorted first, preserving order within each group
   const sortedImages = useMemo(() => {
@@ -98,12 +103,13 @@ export function GalleryGrid({ images }: GalleryGridProps) {
       <div className="mb-16">
         {/* ─── Gallery Grid (3-column layout) ─── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
-          {visibleImages.map((image) => (
+          {visibleImages.map((image, index) => (
             <motion.div
               key={image.id}
+              custom={index % 3}
               variants={cardVariants}
-              initial="hidden"
-              whileInView="show"
+              initial={shouldReduceMotion ? false : "hidden"}
+              whileInView={shouldReduceMotion ? undefined : "show"}
               viewport={{ once: true, margin: "-40px" }}
             >
               <GalleryCard image={image} onExpand={handleExpand} />

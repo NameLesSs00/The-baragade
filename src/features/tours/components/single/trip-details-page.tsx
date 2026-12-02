@@ -4,7 +4,8 @@ import { useTripQuery } from "@/src/features/tours/api/get-trip";
 import { useTripReviewsQuery } from "@/src/features/tours/api/get-reviews";
 import type { Trip } from "@/src/features/tours/types/trip";
 import { extractIdFromSlug, generateSlug } from "@/src/features/tours/utils/slugify";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { TripHeader } from "./trip-header";
 import { TripGallery } from "./trip-gallery";
@@ -19,6 +20,25 @@ import { TripReviews } from "./trip-reviews";
 interface TripDetailsPageProps {
   slug: string;
   initialTrip?: Trip | null;
+}
+
+function ScrollReveal({ children }: { children: ReactNode }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      viewport={{ once: true, margin: "-60px" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function hasItems(items: string[] | undefined) {
+  return items?.some((item) => item.split("•").some((part) => part.trim())) ?? false;
 }
 
 export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
@@ -88,35 +108,57 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-6 sm:px-6 lg:px-8">
         {/* Top: Interactive Photo Showcase */}
-        <TripGallery images={trip.images} />
+        <ScrollReveal>
+          <TripGallery images={trip.images} />
+        </ScrollReveal>
 
         {/* 2-Column Layout: Content (Left) + Sticky Booking Sidebar (Right) */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
           {/* Left Column: Full Tour Details */}
           <div className="flex-1 min-w-0 flex flex-col gap-8">
-            <TripTitle 
-              trip={trip} 
-              averageRating={averageRating} 
-              totalReviews={reviews.length} 
-            />
+            <ScrollReveal>
+              <TripTitle
+                trip={trip}
+                averageRating={averageRating}
+                totalReviews={reviews.length}
+              />
+            </ScrollReveal>
 
-            <TripQuickInfo trip={trip} />
+            <ScrollReveal>
+              <TripQuickInfo trip={trip} />
+            </ScrollReveal>
 
-            <TripDescription description={trip.description} />
+            {trip.description && (
+              <ScrollReveal>
+                <TripDescription description={trip.description} />
+              </ScrollReveal>
+            )}
 
-            <TripHighlights highlights={trip.highlights} />
+            {hasItems(trip.highlights) && (
+              <ScrollReveal>
+                <TripHighlights highlights={trip.highlights} />
+              </ScrollReveal>
+            )}
 
-            <TripInclusions 
-              includes={trip.includes} 
-              excludes={trip.excludes} 
-            />
+            {(hasItems(trip.includes) || hasItems(trip.excludes)) && (
+              <ScrollReveal>
+                <TripInclusions
+                  includes={trip.includes}
+                  excludes={trip.excludes}
+                />
+              </ScrollReveal>
+            )}
 
-            <TripReviews tripId={trip.id} reviews={reviews} />
+            <ScrollReveal>
+              <TripReviews tripId={trip.id} reviews={reviews} />
+            </ScrollReveal>
           </div>
 
           {/* Right Column: Sticky Booking Card */}
           <aside className="w-full lg:w-[380px] xl:w-[420px] shrink-0 lg:sticky lg:top-24">
-            <TripBookingCard trip={trip} />
+            <ScrollReveal>
+              <TripBookingCard trip={trip} />
+            </ScrollReveal>
           </aside>
         </div>
       </main>

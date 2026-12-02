@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { API_BASE_URL } from "@/src/shared/config/api";
+import { getApiUrl } from "@/src/shared/config/api";
 import { generateTripSlug, generateSlug } from "@/src/features/tours/utils/slugify";
 import { SITE } from "@/src/shared/config/site-config";
 
@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let tripRoutes: MetadataRoute.Sitemap = [];
   try {
-    const res = await fetch(`${API_BASE_URL}/api/Trips?PageNumber=1&PageSize=100`, {
+    const res = await fetch(getApiUrl("/api/Trips?PageNumber=1&PageSize=100"), {
       next: { revalidate: 3600 },
     });
     if (res.ok) {
@@ -80,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
-    const res = await fetch(`${API_BASE_URL}/api/Blogs?PageNumber=1&PageSize=100`, {
+    const res = await fetch(getApiUrl("/api/Blogs?PageNumber=1&PageSize=100"), {
       next: { revalidate: 3600 },
     });
     if (res.ok) {

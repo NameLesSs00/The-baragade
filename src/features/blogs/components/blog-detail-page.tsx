@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useGetBlogQuery } from "@/src/features/blogs/api/get-blog";
 import { useGetBlogsQuery } from "@/src/features/blogs/api/get-blogs";
 import { BlogDetailHero } from "./blog-detail/blog-detail-hero";
@@ -19,6 +20,21 @@ interface BlogDetailPageProps {
   slug: string;
   initialBlog?: Blog | null;
   initialRecentBlogs?: Blog[];
+}
+
+function ScrollReveal({ children }: { children: ReactNode }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      viewport={{ once: true, margin: "-60px" }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 export function BlogDetailPage({
@@ -93,45 +109,51 @@ export function BlogDetailPage({
       <ReadingProgressBar />
 
       {/* Clean Editorial Header */}
-      <BlogDetailHero
-        title={currentBlog.title}
-        imageUrl={currentBlog.imageUrl}
-        readingTimeMinutes={readingTimeMinutes}
-      />
+      <ScrollReveal>
+        <BlogDetailHero
+          title={currentBlog.title}
+          imageUrl={currentBlog.imageUrl}
+          readingTimeMinutes={readingTimeMinutes}
+        />
+      </ScrollReveal>
 
       {/* Main 2-Column Content Layout */}
       <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12 xl:gap-16">
-          <BlogDetailContent blog={currentBlog} />
+          <ScrollReveal>
+            <BlogDetailContent blog={currentBlog} />
+          </ScrollReveal>
           <BlogDetailSidebar blog={currentBlog} />
         </div>
       </main>
 
       {/* Bottom Related Stories (Up to 3 cards) */}
       {currentRecent.length > 0 && (
-        <section className="border-t border-[#dfe9e6] bg-[#f7f4ee] py-12 sm:py-16">
-          <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 flex items-center justify-between gap-4">
-              <h2 className="text-xl sm:text-2xl font-black text-[var(--color-deep-ocean)] tracking-tight">
-                {t("related.title")}
-              </h2>
+        <ScrollReveal>
+          <section className="border-t border-[#dfe9e6] bg-[#f7f4ee] py-12 sm:py-16">
+            <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+              <div className="mb-8 flex items-center justify-between gap-4">
+                <h2 className="text-xl sm:text-2xl font-black text-[var(--color-deep-ocean)] tracking-tight">
+                  {t("related.title")}
+                </h2>
 
-              <Link
-                href="/blogs"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--color-ocean)] hover:text-[var(--color-ocean-hover)] hover:underline"
-              >
-                <span>{t("related.viewAll")}</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
+                <Link
+                  href="/blogs"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--color-ocean)] hover:text-[var(--color-ocean-hover)] hover:underline"
+                >
+                  <span>{t("related.viewAll")}</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {currentRecent.slice(0, 3).map((item) => (
-                <BlogCard key={item.id} blog={item} />
-              ))}
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {currentRecent.slice(0, 3).map((item) => (
+                  <BlogCard key={item.id} blog={item} />
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </ScrollReveal>
       )}
     </div>
   );

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 
 import { SITE } from "@/src/shared/config/site-config";
 
@@ -23,6 +23,7 @@ const socialItemVariants: Variants = {
 
 export function ContactSocial() {
   const t = useTranslations("ContactPage.social");
+  const shouldReduceMotion = useReducedMotion();
 
   const socialLinks = SITE.social;
 
@@ -37,8 +38,8 @@ export function ContactSocial() {
 
         <motion.div
           variants={socialContainerVariants}
-          initial="hidden"
-          whileInView="show"
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView={shouldReduceMotion ? undefined : "show"}
           viewport={{ once: true, margin: "-40px" }}
           className="flex items-center gap-2.5"
         >

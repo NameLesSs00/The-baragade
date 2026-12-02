@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { MessageSquare, Phone, Send, User } from "lucide-react";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
 import { SITE, whatsappUrl } from "@/src/shared/config/site-config";
@@ -16,6 +16,7 @@ export function ContactForm() {
   const [form, setForm] = useState({ name: "", whatsapp: "", message: "" });
   const t = useTranslations("ContactPage.form");
   const heroT = useTranslations("ContactPage.hero");
+  const shouldReduceMotion = useReducedMotion();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -32,8 +33,8 @@ export function ContactForm() {
   return (
     <motion.div
       variants={formVariants}
-      initial="hidden"
-      whileInView="show"
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView={shouldReduceMotion ? undefined : "show"}
       viewport={{ once: true, margin: "-80px" }}
       className="rounded-[24px] border border-[#e1e9e5] bg-white p-5 shadow-[0_12px_36px_rgba(18,55,57,0.06)] sm:rounded-[28px] sm:p-8 lg:p-10"
     >

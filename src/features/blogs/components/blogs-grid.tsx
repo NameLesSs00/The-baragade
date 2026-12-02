@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 import { useGetBlogsQuery } from "@/src/features/blogs/api/get-blogs";
@@ -9,7 +9,15 @@ import { BlogCard } from "./blog-card";
 
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+  show: (column: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      delay: column * 0.05,
+      ease: "easeOut",
+    },
+  }),
 };
 
 function BlogCardSkeleton() {
@@ -39,6 +47,7 @@ const INITIAL_PAGE_SIZE = 6;
 
 export function BlogsGrid() {
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE_SIZE);
+  const shouldReduceMotion = useReducedMotion();
   const { data: blogs, isLoading, error } = useGetBlogsQuery({ pageSize: 50 });
   const t = useTranslations("BlogsPage.grid");
 
@@ -58,9 +67,10 @@ export function BlogsGrid() {
           : displayedBlogs.map((blog, idx) => (
               <motion.div
                 key={blog.id}
+                custom={idx % 3}
                 variants={cardVariants}
-                initial="hidden"
-                whileInView="show"
+                initial={shouldReduceMotion ? false : "hidden"}
+                whileInView={shouldReduceMotion ? undefined : "show"}
                 viewport={{ once: true, margin: "-40px" }}
               >
                 <BlogCard

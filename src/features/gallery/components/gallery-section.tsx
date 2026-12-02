@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Camera } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { useGalleryImagesQuery } from "@/src/features/gallery/api/get-gallery-images";
 import { GalleryGrid } from "@/src/features/gallery/components/gallery-grid";
@@ -26,6 +27,7 @@ function GallerySkeleton() {
 export function GallerySection() {
   const { data: images, isLoading, isError } = useGalleryImagesQuery();
   const t = useTranslations("GalleryPage");
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="min-h-screen bg-[#fdfcf9]">
@@ -33,9 +35,13 @@ export function GallerySection() {
 
       <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
         {/* Breadcrumb Navigation */}
-        <nav
+        <motion.nav
           aria-label="Breadcrumb"
           className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.5 }}
         >
           <Link href="/" className="transition-colors hover:text-[#075c61]">
             {t("breadcrumb.home")}
@@ -44,7 +50,7 @@ export function GallerySection() {
           <span className="font-semibold text-[#075c61]">
             {t("breadcrumb.gallery")}
           </span>
-        </nav>
+        </motion.nav>
 
         {isLoading && <GallerySkeleton />}
 

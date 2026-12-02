@@ -16,7 +16,8 @@ export const navItems: readonly NavItem[] = [
     menuType: "destinations",
   },
   { label: "All tours", labelKey: "trips", href: "/trips" },
-  { label: "About", labelKey: "about", href: "/about" },
   { label: "Gallery", labelKey: "gallery", href: "/gallery" },
   { label: "Travel guide", labelKey: "blogs", href: "/blogs" },
+  { label: "Contact", labelKey: "contact", href: "/contact-us" },
+  { label: "About", labelKey: "about", href: "/about" },
 ] as const;
