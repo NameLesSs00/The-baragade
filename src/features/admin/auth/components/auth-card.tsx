@@ -32,15 +32,18 @@ export function AuthCard({
 
         {/* Top: Logo & Badge */}
         <div className="relative z-10 flex items-center justify-between">
-          <Link href="/" className="inline-block transition-opacity hover:opacity-90">
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center rounded-2xl border border-white/80 bg-white p-2 shadow-lg transition-opacity hover:opacity-90"
+          >
             <Image
               src="/logo.png"
               alt="Zabargad Tours"
-              width={110}
-              height={122}
+              width={817}
+              height={909}
               priority
               unoptimized
-              className="h-auto w-[96px]"
+              className="h-auto w-[86px] object-contain"
             />
           </Link>
 
@@ -89,14 +92,18 @@ export function AuthCard({
           
           {/* Mobile Logo (only shown on small screens when left banner is hidden) */}
           <div className="mb-8 flex items-center justify-center lg:hidden">
-            <Link href="/">
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-2xl border border-[#e1e9e5] bg-white p-2 shadow-sm"
+            >
               <Image
                 src="/logo.png"
                 alt="Zabargad Tours"
-                width={96}
-                height={107}
+                width={817}
+                height={909}
+                priority
                 unoptimized
-                className="h-auto w-[96px]"
+                className="h-auto w-[104px] object-contain"
               />
             </Link>
           </div>
