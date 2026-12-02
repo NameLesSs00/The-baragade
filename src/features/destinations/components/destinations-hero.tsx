@@ -24,14 +24,21 @@ export function DestinationsHero() {
 
   return (
     <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
-      <Image
-        src="/Distinations/experiences-hero.webp"
-        alt={t("imageAlt")}
-        fill
-        priority
-        className="object-cover object-center"
-        sizes="100vw"
-      />
+      <motion.div
+        initial={{ scale: 1.06 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.1, ease: "easeOut" }}
+        className="absolute inset-0"
+      >
+        <Image
+          src="/Distinations/experiences-hero.webp"
+          alt={t("imageAlt")}
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+      </motion.div>
       {/* Directional gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#063438]/85 via-[#063438]/55 to-[#063438]/20 sm:from-[#063438]/80 sm:via-[#063438]/45 sm:to-transparent" />
 

@@ -7,6 +7,7 @@ import { HomeGallerySection } from "@/src/features/gallery/components/home-galle
 import { CtaSection } from "@/src/features/cta/components/cta-section";
 import { HomeReviewsSection } from "@/src/features/tours/components/home-reviews-section";
 import { createPageMetadata } from "@/src/shared/seo/metadata";
+import { RevealOnView } from "@/src/components/reveal-on-view";
 
 export const metadata = createPageMetadata({
   title: "Hurghada Tours, Desert Safaris & Red Sea Trips",
@@ -19,13 +20,27 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <CategoriesSection />
-      <ToursSection />
-      <HomeGallerySection />
-      <BlogsSection />
-      <FaqSection />
-      <HomeReviewsSection />
-      <CtaSection />
+      <RevealOnView>
+        <CategoriesSection />
+      </RevealOnView>
+      <RevealOnView>
+        <ToursSection />
+      </RevealOnView>
+      <RevealOnView>
+        <HomeGallerySection />
+      </RevealOnView>
+      <RevealOnView>
+        <BlogsSection />
+      </RevealOnView>
+      <RevealOnView>
+        <FaqSection />
+      </RevealOnView>
+      <RevealOnView>
+        <HomeReviewsSection />
+      </RevealOnView>
+      <RevealOnView>
+        <CtaSection />
+      </RevealOnView>
     </>
   );
 }

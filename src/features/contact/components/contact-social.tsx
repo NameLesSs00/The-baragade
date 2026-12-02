@@ -27,15 +27,12 @@ export function ContactSocial() {
   const socialLinks = SITE.social;
 
   return (
-    <div className="rounded-3xl border border-gray-200/80 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="rounded-[22px] border border-[#e1e9e5] bg-white p-5 shadow-[0_8px_24px_rgba(18,55,57,0.05)] sm:p-6">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h3 className="text-sm font-bold text-[#1E232A]">
+          <h3 className="font-heading text-lg font-extrabold tracking-[-0.03em] text-[#123739]">
             {t("title")}
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Connect with us on our social channels for travel stories and offers.
-          </p>
         </div>
 
         <motion.div
@@ -54,7 +51,7 @@ export function ContactSocial() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.name}
-                  className={`flex size-10 items-center justify-center rounded-full bg-slate-100 text-[#1E232A] transition-all duration-300 hover:scale-110 hover:text-white shadow-xs ${item.hoverBg}`}
+                  className="flex size-11 items-center justify-center rounded-full bg-[#edf6f4] text-[#075c61] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#075c61] hover:text-white"
                 >
                   <Icon className="size-4.5" />
                 </Link>

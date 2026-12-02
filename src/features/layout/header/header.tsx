@@ -12,7 +12,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useAnimationControls,
+  useReducedMotion,
+} from "framer-motion";
 
 import { TopHeaderBar } from "./top-header-bar";
 
@@ -58,6 +63,15 @@ const itemVariants = {
   show: { opacity: 1, x: 0 },
 };
 
+const headerEntranceVariants = {
+  hidden: { opacity: 0, y: -42 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.62, ease: "easeOut" as const },
+  },
+};
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<"destinations" | null>(null);
@@ -75,10 +89,22 @@ export function Header() {
   const [mounted, setMounted] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const langDropdownRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const entranceControls = useAnimationControls();
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      entranceControls.set("visible");
+      return;
+    }
+
+    entranceControls.set("hidden");
+    void entranceControls.start("visible");
+  }, [entranceControls, shouldReduceMotion]);
 
   // Track window scroll to elevate sticky header with shadow
   useEffect(() => {
@@ -145,7 +171,10 @@ export function Header() {
   }
 
   return (
-    <header
+    <motion.header
+      initial={false}
+      animate={entranceControls}
+      variants={headerEntranceVariants}
       className={`sticky top-0 z-50 w-full bg-white border-b border-[#edf1ef] transition-shadow duration-200 ${
         isScrolled ? "shadow-[0_4px_20px_rgba(6,62,66,0.06)]" : ""
       }`}
@@ -515,6 +544,6 @@ export function Header() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

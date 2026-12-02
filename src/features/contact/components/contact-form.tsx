@@ -15,6 +15,7 @@ const formVariants: Variants = {
 export function ContactForm() {
   const [form, setForm] = useState({ name: "", whatsapp: "", message: "" });
   const t = useTranslations("ContactPage.form");
+  const heroT = useTranslations("ContactPage.hero");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -34,17 +35,18 @@ export function ContactForm() {
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
-      className="rounded-3xl border border-gray-200/80 bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-8 lg:p-10"
+      className="rounded-[24px] border border-[#e1e9e5] bg-white p-5 shadow-[0_12px_36px_rgba(18,55,57,0.06)] sm:rounded-[28px] sm:p-8 lg:p-10"
     >
       {/* Header */}
       <div className="mb-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F36F21]">
-          Send an Inquiry
+        <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#075c61]">
+          <span className="h-0.5 w-5 rounded-full bg-[#efa153]" />
+          {heroT("subtitle")}
         </span>
-        <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#1E232A] tracking-tight">
+        <h2 className="font-heading mt-3 text-2xl font-extrabold tracking-[-0.04em] text-[#123739] sm:text-3xl">
           {t("title")}
         </h2>
-        <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-500">
+        <p className="mt-2 text-sm leading-relaxed text-[#607476] sm:text-base">
           {t("description")}
         </p>
       </div>
@@ -55,12 +57,12 @@ export function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-name"
-            className="text-xs sm:text-sm font-semibold text-[#374151]"
+            className="text-sm font-bold text-[#123739]"
           >
             {t("fields.name.label")}
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#7b9290]">
               <User size={18} />
             </span>
             <input
@@ -71,7 +73,7 @@ export function ContactForm() {
               value={form.name}
               onChange={handleChange}
               placeholder={t("fields.name.placeholder")}
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50/60 pl-11 pr-4 py-3.5 text-sm text-[#1E232A] placeholder:text-gray-400 outline-none transition-all focus:border-[#F36F21] focus:bg-white focus:ring-4 focus:ring-[#F36F21]/10"
+              className="w-full rounded-[14px] border border-[#d9e3df] bg-[#fafbf8] py-3.5 pl-11 pr-4 text-sm text-[#123739] outline-none transition-colors placeholder:text-[#8b9b99] focus:border-[#075c61] focus:bg-white focus:ring-4 focus:ring-[#075c61]/10"
             />
           </div>
         </div>
@@ -80,12 +82,12 @@ export function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-whatsapp"
-            className="text-xs sm:text-sm font-semibold text-[#374151]"
+            className="text-sm font-bold text-[#123739]"
           >
             {t("fields.whatsapp.label")}
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#7b9290]">
               <Phone size={18} />
             </span>
             <input
@@ -96,7 +98,7 @@ export function ContactForm() {
               value={form.whatsapp}
               onChange={handleChange}
               placeholder={t("fields.whatsapp.placeholder")}
-              className="w-full rounded-2xl border border-gray-200 bg-gray-50/60 pl-11 pr-4 py-3.5 text-sm text-[#1E232A] placeholder:text-gray-400 outline-none transition-all focus:border-[#F36F21] focus:bg-white focus:ring-4 focus:ring-[#F36F21]/10"
+              className="w-full rounded-[14px] border border-[#d9e3df] bg-[#fafbf8] py-3.5 pl-11 pr-4 text-sm text-[#123739] outline-none transition-colors placeholder:text-[#8b9b99] focus:border-[#075c61] focus:bg-white focus:ring-4 focus:ring-[#075c61]/10"
             />
           </div>
         </div>
@@ -105,12 +107,12 @@ export function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-message"
-            className="text-xs sm:text-sm font-semibold text-[#374151]"
+            className="text-sm font-bold text-[#123739]"
           >
             {t("fields.message.label")}
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-4 top-4 text-gray-400">
+            <span className="pointer-events-none absolute left-4 top-4 text-[#7b9290]">
               <MessageSquare size={18} />
             </span>
             <textarea
@@ -121,7 +123,7 @@ export function ContactForm() {
               value={form.message}
               onChange={handleChange}
               placeholder={t("fields.message.placeholder")}
-              className="w-full resize-none rounded-2xl border border-gray-200 bg-gray-50/60 pl-11 pr-4 py-3.5 text-sm text-[#1E232A] placeholder:text-gray-400 outline-none transition-all focus:border-[#F36F21] focus:bg-white focus:ring-4 focus:ring-[#F36F21]/10"
+              className="w-full resize-none rounded-[14px] border border-[#d9e3df] bg-[#fafbf8] py-3.5 pl-11 pr-4 text-sm text-[#123739] outline-none transition-colors placeholder:text-[#8b9b99] focus:border-[#075c61] focus:bg-white focus:ring-4 focus:ring-[#075c61]/10"
             />
           </div>
         </div>
@@ -130,7 +132,7 @@ export function ContactForm() {
         <button
           id="contact-submit-btn"
           type="submit"
-          className="group mt-2 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#F36F21] py-4 text-sm sm:text-base font-semibold text-white shadow-md transition-all hover:bg-[#df5d10] hover:shadow-lg active:scale-98 cursor-pointer"
+          className="group mt-2 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#075c61] px-6 py-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(7,92,97,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#063e42] hover:shadow-[0_12px_24px_rgba(7,92,97,0.24)] active:scale-[0.99] cursor-pointer sm:text-base"
         >
           <WhatsAppIcon className="size-4.5 text-white" />
           <span>{t("submit")}</span>

@@ -8,6 +8,7 @@ import { useState, type FormEvent } from "react";
 
 import { useTripTypesQuery } from "@/src/features/categories/api/get-trip-types";
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
+import { RevealOnView } from "@/src/components/reveal-on-view";
 
 const FALLBACK_ACTIVITIES = [
   { id: 4, name: "Sea trips" },
@@ -75,7 +76,10 @@ export function HeroSection() {
       >
         <div className="mx-auto grid w-full max-w-[1392px] grid-cols-1 items-center gap-[14px] sm:gap-[18px] lg:grid-cols-[0.91fr_1.09fr] lg:gap-[58px] px-[18px] sm:px-[30px] lg:px-12">
           {/* Left Copy Column */}
-          <div className="relative py-6 sm:py-8 lg:py-[52px]">
+          <RevealOnView
+            direction="left"
+            className="relative py-6 sm:py-8 lg:py-[52px]"
+          >
             {/* Decorative Sun Sketch SVG */}
             <svg
               className="pointer-events-none absolute right-0.5 top-0 size-[52px] sm:size-[70px] lg:size-[105px] lg:right-5 lg:top-1 rotate-12 text-[#d78f45] opacity-80"
@@ -133,10 +137,14 @@ export function HeroSection() {
                 {t("ctaSecondary")}
               </Link>
             </div>
-          </div>
+          </RevealOnView>
 
           {/* Right Asymmetric Image Column */}
-          <div className="relative h-[280px] sm:h-[360px] lg:h-[590px] w-full overflow-hidden rounded-[24px_24px_65px_24px] lg:rounded-[32px_32px_110px_32px] bg-[#126b72]">
+          <RevealOnView
+            direction="right"
+            delay={0.1}
+            className="relative h-[280px] sm:h-[360px] lg:h-[590px] w-full overflow-hidden rounded-[24px_24px_65px_24px] lg:rounded-[32px_32px_110px_32px] bg-[#126b72]"
+          >
             <Image
               src="/Hero/orangebay.webp"
               alt={t("imageAlt")}
@@ -169,7 +177,7 @@ export function HeroSection() {
             <div className="absolute bottom-3.5 left-3.5 lg:bottom-[26px] lg:left-[26px] rounded-full bg-white px-[17px] py-[10px] text-xs font-bold text-[#123739] shadow-sm">
               ◉ &nbsp; {t("locationBadge")}
             </div>
-          </div>
+          </RevealOnView>
         </div>
       </section>
 

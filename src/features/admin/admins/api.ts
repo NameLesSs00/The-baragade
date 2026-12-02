@@ -10,12 +10,11 @@ import type {
 export function getAdmins(params: AdminListParams = {}) {
   const qs = new URLSearchParams();
 
-  if (params.pageNumber) qs.set("pageNumber", String(params.pageNumber));
-  if (params.pageSize) qs.set("pageSize", String(params.pageSize));
-  if (params.search) qs.set("search", params.search);
-  if (params.sort) qs.set("sort", params.sort);
+  if (params.pageNumber) qs.set("PageNumber", String(params.pageNumber));
+  if (params.pageSize) qs.set("PageSize", String(params.pageSize));
 
-  return adminFetch(`/api/Admins?${qs.toString()}`).then(response => 
+  const query = qs.toString();
+  return adminFetch(query ? `/api/Admins?${query}` : `/api/Admins`).then((response) =>
     parseApiResponse<{ success: boolean; message: string; data: Admin[] }>(response, "Unable to load admins.")
   );
 }
@@ -32,7 +31,7 @@ export async function createAdmin(payload: CreateAdminDTO) {
     body: JSON.stringify(payload),
   });
 
-  return parseApiResponse<{ success: boolean; message: string; data: { id: number } }>(response, "Unable to create admin.");
+  return parseApiResponse<{ success: boolean; message: string; data: string }>(response, "Unable to create admin.");
 }
 
 export async function updateAdmin(payload: UpdateAdminDTO) {

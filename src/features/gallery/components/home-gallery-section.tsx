@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Camera } from "lucide-react";
 import { useTranslations } from "next-intl";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 
 import { AppImage } from "@/src/shared/components/app-image";
 import { useGalleryImagesQuery } from "@/src/features/gallery/api/get-gallery-images";
@@ -20,7 +25,9 @@ export function HomeGallerySection() {
   const { data: galleryImages, isLoading } = useGalleryImagesQuery(undefined, 15);
   const t = useTranslations("Gallery");
   const [journalIndex, setJournalIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
   const [modalIndex, setModalIndex] = useState<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const images = galleryImages ?? [];
   const total = images.length;
@@ -43,9 +50,62 @@ export function HomeGallerySection() {
   const safeIndex = total > 0 ? journalIndex % total : 0;
   const prevIndex = total > 0 ? (safeIndex - 1 + total) % total : 0;
   const nextIndex = total > 0 ? (safeIndex + 1) % total : 0;
+  const desktopCards =
+    total > 2
+      ? [
+          { image: images[prevIndex], position: "previous" as const },
+          { image: images[safeIndex], position: "active" as const },
+          { image: images[nextIndex], position: "next" as const },
+        ]
+      : total === 2
+        ? [
+            { image: images[safeIndex], position: "active" as const },
+            { image: images[nextIndex], position: "next" as const },
+          ]
+        : total === 1
+          ? [{ image: images[safeIndex], position: "active" as const }]
+          : [];
+  const preloadIndices =
+    total > 1
+      ? Array.from(
+          new Set([
+            prevIndex,
+            nextIndex,
+            (safeIndex - 2 + total) % total,
+            (safeIndex + 2) % total,
+          ]),
+        ).filter((index) => index !== safeIndex)
+      : [];
+  const desktopCardVariants = {
+    enter: (direction: number) => ({
+      opacity: 0,
+      x: direction * 28,
+      scale: 0.96,
+    }),
+    center: { opacity: 1, x: 0, scale: 1 },
+    exit: (direction: number) => ({
+      opacity: 0,
+      x: direction * -24,
+      scale: 0.96,
+    }),
+  };
+  const slideVariants = {
+    enter: (direction: number) => ({
+      opacity: 0,
+      x: direction * 38,
+      scale: 0.88,
+    }),
+    center: { opacity: 1, x: 0, scale: 1 },
+    exit: (direction: number) => ({
+      opacity: 0,
+      x: direction * -38,
+      scale: 0.88,
+    }),
+  };
 
   const stepJournal = (delta: number) => {
     if (total === 0) return;
+    setSlideDirection(delta > 0 ? 1 : -1);
     setJournalIndex((prev) => (prev + delta + total) % total);
   };
 
@@ -55,7 +115,7 @@ export function HomeGallerySection() {
     <section
       id="gallery"
       aria-labelledby="journal-title"
-      className="overflow-hidden bg-[#f6f2e9] py-[64px] sm:py-[76px] lg:py-[112px]"
+      className="relative overflow-hidden bg-[#f6f2e9] py-[64px] sm:py-[76px] lg:py-[112px]"
     >
       <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
         {/* Heading Row (.journal-heading) */}
@@ -136,102 +196,190 @@ export function HomeGallerySection() {
         {!isLoading && total > 0 && (
           <>
             <div
-              className="grid grid-cols-1 items-center gap-4 lg:gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)_minmax(0,1fr)]"
+              className="hidden items-center gap-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)_minmax(0,1fr)] lg:gap-6"
               aria-label="Travel photo journal"
             >
-              {/* Left Preview Card (Previous) */}
-              {total > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => stepJournal(-1)}
-                  aria-label="Previous photograph"
-                  className="group relative hidden aspect-[0.7] lg:aspect-[0.79] w-full overflow-hidden rounded-[16px] bg-[#c2d8d0] text-left isolate cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 md:block"
-                >
-                  <AppImage
-                    src={images[prevIndex].imageUrl}
-                    alt="Previous Egypt travel moment"
-                    fill
-                    sizes="(max-width: 1024px) 20vw, 260px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.035]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#063e42]/55"
-                  />
-                  <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 text-xs lg:text-sm font-bold text-white">
-                    <span>Previous</span>
-                    <span className="text-lg leading-none" aria-hidden="true">←</span>
-                  </div>
-                </button>
-              ) : (
-                <div className="hidden md:block" />
-              )}
-
-              {/* Center Main Card (Active) */}
-              <button
-                type="button"
-                onClick={() => setModalIndex(safeIndex)}
-                aria-label="View full image"
-                className="group relative aspect-[1.24] md:aspect-[1.39] w-full overflow-hidden rounded-[19px] md:rounded-[24px] bg-[#c2d8d0] text-left shadow-[0_12px_28px_rgba(22,60,56,0.12)] isolate cursor-pointer transition-transform duration-200"
+              <AnimatePresence
+                initial={false}
+                mode="popLayout"
+                custom={slideDirection}
               >
-                <AppImage
-                  src={images[safeIndex].imageUrl}
-                  alt={JOURNAL_META.title}
-                  fill
-                  sizes={MAIN_IMAGE_SIZES}
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.035]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-0 size-px overflow-hidden opacity-0"
-                >
+                {desktopCards.map(({ image, position }) => {
+                  const isActive = position === "active";
+                  const columnClass =
+                    position === "previous"
+                      ? "md:col-start-1"
+                      : position === "active"
+                        ? "md:col-start-2"
+                        : "md:col-start-3";
+
+                  return (
+                    <motion.button
+                      key={image.id}
+                      type="button"
+                      custom={slideDirection}
+                      layout={!shouldReduceMotion}
+                      variants={desktopCardVariants}
+                      initial={shouldReduceMotion ? false : "enter"}
+                      animate="center"
+                      exit={shouldReduceMotion ? undefined : "exit"}
+                      transition={{
+                        layout: {
+                          type: "spring",
+                          stiffness: 90,
+                          damping: 22,
+                          mass: 0.85,
+                        },
+                        x: {
+                          type: "spring",
+                          stiffness: 110,
+                          damping: 24,
+                        },
+                        scale: {
+                          type: "spring",
+                          stiffness: 110,
+                          damping: 24,
+                        },
+                        opacity: {
+                          duration: shouldReduceMotion ? 0 : 0.24,
+                          ease: "easeOut",
+                        },
+                      }}
+                      onClick={() =>
+                        isActive
+                          ? setModalIndex(safeIndex)
+                          : stepJournal(position === "previous" ? -1 : 1)
+                      }
+                      aria-label={
+                        isActive
+                          ? "View full image"
+                          : position === "previous"
+                            ? "Previous photograph"
+                            : "Next photograph"
+                      }
+                      className={[
+                        "group relative w-full overflow-hidden bg-[#c2d8d0] text-left isolate cursor-pointer",
+                        isActive
+                          ? "aspect-[1.39] rounded-[24px] shadow-[0_12px_28px_rgba(22,60,56,0.12)]"
+                          : "hidden aspect-[0.7] rounded-[16px] transition-transform duration-200 hover:-translate-y-0.5 md:block lg:aspect-[0.79]",
+                        columnClass,
+                      ].join(" ")}
+                    >
+                      <motion.div
+                        layout={!shouldReduceMotion}
+                        transition={{
+                          layout: {
+                            type: "spring",
+                            stiffness: 90,
+                            damping: 22,
+                            mass: 0.85,
+                          },
+                        }}
+                        className="absolute inset-0"
+                      >
+                        <AppImage
+                          src={image.imageUrl}
+                          alt={isActive ? JOURNAL_META.title : ""}
+                          fill
+                          sizes={isActive ? MAIN_IMAGE_SIZES : "(max-width: 1024px) 20vw, 260px"}
+                          className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.035]"
+                        />
+                      </motion.div>
+                      {isActive ? (
+                        <>
+                          <span className="absolute left-[22px] top-[22px] z-10 rounded-full bg-[#fdfcf9] px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#075c61]">
+                            Featured moment
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-[22px] right-[22px] z-10 grid size-[48px] place-items-center rounded-full bg-white/95 text-[25px] leading-none text-[#075c61] transition-transform duration-200 group-hover:scale-105"
+                          >
+                            ↗
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#063e42]/55"
+                          />
+                          <span className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 text-xs font-bold text-white lg:text-sm">
+                            <span>{position === "previous" ? "Previous" : "Next"}</span>
+                            <span className="text-lg leading-none" aria-hidden="true">
+                              {position === "previous" ? "←" : "→"}
+                            </span>
+                          </span>
+                        </>
+                      )}
+                    </motion.button>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setModalIndex(safeIndex)}
+              aria-label="View full image"
+              className="group relative aspect-[1.24] w-full overflow-hidden rounded-[19px] bg-[#c2d8d0] text-left shadow-[0_12px_28px_rgba(22,60,56,0.12)] isolate cursor-pointer md:hidden"
+            >
+              <div className="absolute inset-0">
+                <AnimatePresence initial={false} custom={slideDirection}>
+                  <motion.div
+                    key={images[safeIndex].id}
+                    custom={slideDirection}
+                    variants={slideVariants}
+                    initial={shouldReduceMotion ? false : "enter"}
+                    animate="center"
+                    exit={shouldReduceMotion ? undefined : "exit"}
+                    transition={{
+                      type: "spring",
+                      stiffness: 95,
+                      damping: 22,
+                      mass: 0.85,
+                      opacity: {
+                        duration: shouldReduceMotion ? 0 : 0.22,
+                        ease: "easeOut",
+                      },
+                    }}
+                    className="absolute inset-0"
+                  >
+                    <AppImage
+                      src={images[safeIndex].imageUrl}
+                      alt={JOURNAL_META.title}
+                      fill
+                      sizes={MAIN_IMAGE_SIZES}
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.035]"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              <span className="absolute left-3.5 top-3.5 z-10 rounded-full bg-[#fdfcf9] px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#075c61] md:left-[22px] md:top-[22px] md:text-[11px]">
+                Featured moment
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute bottom-3.5 right-3.5 z-10 grid size-[42px] place-items-center rounded-full bg-white/95 text-[22px] leading-none text-[#075c61] transition-transform duration-200 group-hover:scale-105 md:bottom-[22px] md:right-[22px] md:size-[48px] md:text-[25px]"
+              >
+                ↗
+              </span>
+            </button>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-0 size-px overflow-hidden opacity-0"
+            >
+              {preloadIndices.map((index) => (
+                <span key={images[index].id} className="relative block size-px">
                   <AppImage
-                    src={images[nextIndex].imageUrl}
+                    src={images[index].imageUrl}
                     alt=""
                     fill
-                    sizes={MAIN_IMAGE_SIZES}
+                    sizes="1px"
+                    loading="eager"
                   />
                 </span>
-
-                <span className="absolute left-3.5 top-3.5 md:left-[22px] md:top-[22px] z-10 rounded-full bg-[#fdfcf9] px-3.5 py-2 text-[10px] md:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#075c61]">
-                  Featured moment
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-3.5 right-3.5 md:bottom-[22px] md:right-[22px] z-10 grid size-[42px] md:size-[48px] place-items-center rounded-full bg-white/95 text-[22px] md:text-[25px] leading-none text-[#075c61] transition-transform duration-200 group-hover:scale-105"
-                >
-                  ↗
-                </span>
-              </button>
-
-              {/* Right Preview Card (Next) */}
-              {total > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => stepJournal(1)}
-                  aria-label="Next photograph"
-                  className="group relative hidden aspect-[0.7] lg:aspect-[0.79] w-full overflow-hidden rounded-[16px] bg-[#c2d8d0] text-left isolate cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 md:block"
-                >
-                  <AppImage
-                    src={images[nextIndex].imageUrl}
-                    alt="Next Egypt travel moment"
-                    fill
-                    sizes="(max-width: 1024px) 20vw, 260px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.035]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#063e42]/55"
-                  />
-                  <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 text-xs lg:text-sm font-bold text-white">
-                    <span>Next</span>
-                    <span className="text-lg leading-none" aria-hidden="true">→</span>
-                  </div>
-                </button>
-              ) : (
-                <div className="hidden md:block" />
-              )}
+              ))}
             </div>
 
             {/* Bottom Controls & Counter Bar (.journal-bottom) */}

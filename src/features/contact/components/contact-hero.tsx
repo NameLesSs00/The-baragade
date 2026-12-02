@@ -33,7 +33,6 @@ export function ContactHero() {
         style={{ objectPosition: "center 45%" }}
         sizes="100vw"
       />
-      {/* Directional gradient overlay to guarantee text contrast while showcasing the hero photography */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25 sm:from-black/75 sm:via-black/45 sm:to-transparent" />
 
       <div className="absolute inset-0 mx-auto flex w-full max-w-[1360px] flex-col justify-center px-5 sm:px-8 lg:px-12">
@@ -45,14 +44,14 @@ export function ContactHero() {
         >
           <motion.h1
             variants={itemVariants}
-            className="text-2xl sm:text-4xl lg:text-[50px] font-black leading-[1.15] text-white tracking-tight drop-shadow-sm"
+            className="text-2xl font-black leading-[1.15] tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-[50px]"
           >
             {t("title")}
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
-            className="mt-3.5 text-sm sm:text-base lg:text-lg font-normal leading-relaxed text-slate-200/90 max-w-[620px]"
+            className="mt-3.5 max-w-[620px] text-sm font-normal leading-relaxed text-slate-200/90 sm:text-base lg:text-lg"
           >
             {t("description")}
           </motion.p>

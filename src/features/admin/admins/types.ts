@@ -23,15 +23,17 @@ export type CreateAdminDTO = {
   firstName: string;
   lastName: string;
   email: string;
-  phone?: string;
-  nationality?: string;
+  phone: string;
+  nationality: string;
   password: string;
-  notes?: string;
-  role?: AdminRole;
+  notes: string;
 };
 
-export type UpdateAdminDTO = Partial<Pick<CreateAdminDTO, "firstName" | "lastName" | "phone" | "nationality" | "notes" | "role">> & {
+export type UpdateAdminDTO = {
   id: number;
+  firstName: string;
+  lastName: string;
+  phone: string;
 };
 
 export type ListWrapper<T> = {

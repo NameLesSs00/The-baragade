@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight, CircleHelp, Loader2, Pencil, Plus, Trash2, X, Check } from "lucide-react";
 import { useMemo, useState, useEffect } from "react";
 import { useAdminsQuery, useCreateAdminMutation, useDeleteAdminMutation, useUpdateAdminMutation } from "./hooks";
-import type { Admin } from "./types";
+import type { Admin, CreateAdminDTO, UpdateAdminDTO } from "./types";
 import { getStoredAuthSession, getUserFromSession } from "@/src/features/admin/auth/storage";
 
 const pageSizes = [10, 20, 50];
@@ -31,8 +31,19 @@ export function AdminAdminsPage() {
     setCurrentUserEmail(getUserFromSession(session).email);
   }, []);
 
-  const admins = adminsQuery.data?.data ?? [];
-  const hasNextPage = (admins?.length ?? 0) >= pageSize;
+  const rawAdmins = adminsQuery.data?.data ?? [];
+  const admins = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return rawAdmins;
+    return rawAdmins.filter(
+      (a) =>
+        `${a.firstName} ${a.lastName}`.toLowerCase().includes(q) ||
+        a.email.toLowerCase().includes(q) ||
+        (a.phone ?? "").toLowerCase().includes(q) ||
+        (a.nationality ?? "").toLowerCase().includes(q)
+    );
+  }, [rawAdmins, search]);
+  const hasNextPage = (rawAdmins?.length ?? 0) >= pageSize;
 
   const queryError = useMemo(() => (adminsQuery.error ? getErrorText(adminsQuery.error, "Unable to load admins.") : ""), [adminsQuery.error]);
 
@@ -216,8 +227,8 @@ function AdminFormModal({ admin, mode, onClose, onCreate, onUpdate, isPending, e
   admin?: Admin;
   mode: "create" | "edit";
   onClose: () => void;
-  onCreate?: (v: any) => void;
-  onUpdate?: (v: any) => void;
+  onCreate?: (v: CreateAdminDTO) => void;
+  onUpdate?: (v: UpdateAdminDTO) => void;
   isPending?: boolean;
   error?: string;
 }) {
@@ -226,21 +237,22 @@ function AdminFormModal({ admin, mode, onClose, onCreate, onUpdate, isPending, e
   const [lastName, setLastName] = useState(admin?.lastName ?? "");
   const [email, setEmail] = useState(admin?.email ?? "");
   const [phone, setPhone] = useState(admin?.phone ?? "");
-  const [role, setRole] = useState(admin?.role ?? "Admin");
+  const [nationality, setNationality] = useState(admin?.nationality ?? "");
   const [password, setPassword] = useState("");
+  const [notes, setNotes] = useState(admin?.notes ?? "");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     if (isEdit) {
-      onUpdate?.({ id: admin!.id, firstName, lastName, phone, role });
+      onUpdate?.({ id: admin!.id, firstName, lastName, phone });
     } else {
-      onCreate?.({ firstName, lastName, email, phone, role, password });
+      onCreate?.({ firstName, lastName, email, phone, nationality, password, notes });
     }
   }
 
   return (
-    <AdminModalFrame eyebrow="Content manager" title={isEdit ? 'Edit admin' : 'Create admin'} onClose={onClose}>
+    <AdminModalFrame eyebrow="Content manager" title={isEdit ? "Edit admin" : "Create admin"} onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-5 p-5">
         {error ? <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : null}
 
@@ -263,34 +275,39 @@ function AdminFormModal({ admin, mode, onClose, onCreate, onUpdate, isPending, e
           </label>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className={isEdit ? "grid grid-cols-1 gap-5" : "grid grid-cols-1 gap-5 sm:grid-cols-2"}>
           <label className="block">
             <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">Phone number</span>
-            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 234 567 890" className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]" />
+            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+20 100 000 0000" className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]" />
           </label>
 
-          <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">Role</span>
-            <select value={role} onChange={(e) => setRole(e.target.value)} className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]">
-              <option value="Admin">Admin</option>
-              <option value="AdminManager">Admin Manager</option>
-              <option value="SuperAdmin">Super Admin</option>
-            </select>
-          </label>
+          {!isEdit ? (
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">Nationality</span>
+              <input value={nationality} onChange={(e) => setNationality(e.target.value)} placeholder="e.g. Egyptian" className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]" />
+            </label>
+          ) : null}
         </div>
 
         {!isEdit ? (
-          <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">Password <span className="text-red-600">*</span></span>
-            <input required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" type="password" className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]" />
-          </label>
+          <>
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">Password <span className="text-red-600">*</span></span>
+              <input required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" type="password" className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]" />
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">Notes</span>
+              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Optional admin notes..." rows={3} className="w-full rounded-lg border border-black/10 p-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]" />
+            </label>
+          </>
         ) : null}
 
         <div className="flex flex-col-reverse gap-2 border-t border-black/5 pt-5 sm:flex-row sm:justify-end">
           <button type="button" className="h-11 rounded-lg border border-black/10 px-4 text-sm font-bold text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)]" onClick={onClose}>Cancel</button>
           <button type="submit" className="flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--color-ocean)] px-4 text-sm font-bold text-white transition hover:bg-[var(--color-deep-ocean)] disabled:cursor-not-allowed disabled:opacity-70" disabled={isPending}>
             {isPending ? <Loader2 className="animate-spin" size={18} /> : <Check size={18} />}
-            <span>{isEdit ? 'Save changes' : 'Create admin'}</span>
+            <span>{isEdit ? "Save changes" : "Create admin"}</span>
           </button>
         </div>
       </form>

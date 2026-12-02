@@ -2,7 +2,12 @@
 
 import type { Trip } from "@/src/features/tours/types/trip";
 import { TourCard } from "@/src/features/tours/components/tour-card";
-import { motion, type Variants } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  type Variants,
+  useReducedMotion,
+} from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Compass, RotateCcw } from "lucide-react";
 
@@ -13,13 +18,22 @@ interface TripsGridProps {
   onResetFilters?: () => void;
 }
 
-const cardVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.96, y: 12 },
-  show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
-};
-
 export function TripsGrid({ trips, isLoading, error, onResetFilters }: TripsGridProps) {
   const t = useTranslations("TripsPage.grid");
+  const shouldReduceMotion = useReducedMotion();
+  const cardVariants: Variants = {
+    hidden: { opacity: 0, scale: 0.985, y: 12 },
+    show: (index: number) => ({
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.42,
+        delay: shouldReduceMotion ? 0 : Math.min(index, 4) * 0.045,
+        ease: "easeOut",
+      },
+    }),
+  };
   
   if (error) {
     return (
@@ -67,18 +81,30 @@ export function TripsGrid({ trips, isLoading, error, onResetFilters }: TripsGrid
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {trips.map((trip) => (
-        <motion.div
-          key={trip.id}
-          variants={cardVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-40px" }}
-        >
-          <TourCard trip={trip} />
-        </motion.div>
-      ))}
+    <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <AnimatePresence mode="popLayout">
+        {trips.map((trip, index) => (
+          <motion.div
+            key={trip.id}
+            custom={index}
+            layout={!shouldReduceMotion}
+            variants={cardVariants}
+            initial={shouldReduceMotion ? "show" : "hidden"}
+            whileInView="show"
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
+            transition={{
+              layout: {
+                type: "spring",
+                stiffness: 160,
+                damping: 24,
+              },
+            }}
+            viewport={{ once: true, margin: "-40px" }}
+          >
+            <TourCard trip={trip} />
+          </motion.div>
+        ))}
+      </AnimatePresence>
     </div>
   );
 }

@@ -1,26 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
-import type { AppLocale } from "@/src/i18n/locales";
+import { useTranslations } from "next-intl";
 
 export function ContactBreadcrumb() {
-  const locale = useLocale() as AppLocale;
   const t = useTranslations("ContactPage.breadcrumb");
 
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-slate-500"
+      className="mb-8 flex items-center justify-center gap-2 text-sm font-medium text-[#607476] sm:mb-12"
     >
       <Link
         href="/"
-        className="transition-colors hover:text-[#F36F21]"
+        className="transition-colors hover:text-[#075c61]"
       >
         {t("home")}
       </Link>
-      <span className="mx-2 text-slate-300">/</span>
-      <span className="font-semibold text-[#F36F21]">{t("contact")}</span>
+      <span aria-hidden="true" className="text-[#aabeba]">/</span>
+      <span aria-current="page" className="font-semibold text-[#075c61]">{t("contact")}</span>
     </nav>
   );
 }

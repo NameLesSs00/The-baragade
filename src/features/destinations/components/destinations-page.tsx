@@ -1,11 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
 import { DestinationCard } from "@/src/features/destinations/components/destination-card";
 import { DestinationsHero } from "@/src/features/destinations/components/destinations-hero";
+
+const gridVariants: Variants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 20, scale: 0.98 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+};
 
 const FALLBACK_DESTINATIONS = [
   {
@@ -86,7 +107,10 @@ export function DestinationsPage() {
 
       <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
         {/* Centered Breadcrumbs */}
-        <nav
+        <motion.nav
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
           aria-label="Breadcrumb"
           className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
         >
@@ -95,21 +119,33 @@ export function DestinationsPage() {
           </Link>
           <span className="mx-2 text-[#aabeba]">/</span>
           <span className="font-semibold text-[#075c61]">Experiences</span>
-        </nav>
+        </motion.nav>
 
-        <div className="grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
-          {isLoading && !destinations
-            ? Array.from({ length: 6 }).map((_, i) => (
-                <DestinationCardSkeleton key={i} />
-              ))
-            : sortedDestinations.map((destination) => (
-                <DestinationCard
-                  key={destination.id}
-                  destination={destination}
-                  variant="page"
-                />
-              ))}
-        </div>
+        {isLoading && !destinations ? (
+          <div className="grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <DestinationCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : (
+          <motion.div
+            variants={gridVariants}
+            initial="hidden"
+            animate="show"
+            className="grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]"
+          >
+            {sortedDestinations.map((destination) => (
+              <motion.div
+                key={destination.id}
+                variants={cardVariants}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+              >
+                <DestinationCard destination={destination} variant="page" />
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
       </main>
     </div>
   );

@@ -1,6 +1,7 @@
 import { Footer } from "@/src/features/layout/footer/footer";
 import { Header } from "@/src/features/layout/header/header";
 import { WhatsAppButton } from "@/src/components/whatsapp-button";
+import { RevealOnView } from "@/src/components/reveal-on-view";
 
 export default function SiteLayout({
   children,
@@ -14,7 +15,9 @@ export default function SiteLayout({
         {children}
       </main>
       <WhatsAppButton />
-      <Footer />
+      <RevealOnView className="w-full">
+        <Footer />
+      </RevealOnView>
     </>
   );
 }

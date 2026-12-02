@@ -62,14 +62,15 @@ export const SITE = {
       secondary: "bookings@zabaragedae.com",
     },
     address: {
-      street: "Hurghada, Red Sea",
+      street: "El Kawthar",
       city: "Hurghada",
       region: "Red Sea",
       country: "Egypt",
       countryCode: "EG",
-      full: "Hurghada, Red Sea, Egypt",
+      full: "Hurghada, El Kawthar, Egypt",
     },
-    mapsUrl: "https://maps.google.com/?q=Hurghada,Red+Sea,Egypt",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Hurghada%20El%20Kawthar%2C%20Egypt",
     geo: {
       latitude: 27.2579,
       longitude: 33.8116,
