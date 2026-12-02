@@ -21,6 +21,7 @@ import { WhatsAppIcon } from "@/src/shared/components/icons";
 import { useCartStore } from "@/src/store/use-cart-store";
 import type { AppLocale } from "@/src/i18n/locales";
 import { SITE } from "@/src/shared/config/site-config";
+import { RevealOnView } from "@/src/components/reveal-on-view";
 
 export default function CheckoutSuccessPage() {
   const locale = useLocale() as AppLocale;
@@ -52,7 +53,7 @@ export default function CheckoutSuccessPage() {
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 text-center">
         
         {/* Celebration Header & Icon */}
-        <div className="flex flex-col items-center gap-4">
+        <RevealOnView className="flex flex-col items-center gap-4">
           <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-[#c6ddd4] bg-[#eaf4ef] text-[#075c61] shadow-[0_12px_28px_rgba(7,92,97,0.12)] sm:h-24 sm:w-24">
             <CheckCircle2 size={46} strokeWidth={2.2} />
             <div className="absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-brand-orange)] text-[var(--color-deep-ocean)] shadow-xs">
@@ -71,11 +72,12 @@ export default function CheckoutSuccessPage() {
               {t("description")}
             </p>
           </div>
-        </div>
+        </RevealOnView>
 
         {/* Official Voucher Ticket Card */}
-        {lastBooking ? (
-          <div className="w-full overflow-hidden rounded-[28px] border border-[#dfe9e6] bg-white text-left shadow-[0_12px_36px_rgba(6,62,66,0.08)]">
+        <RevealOnView className="w-full" delay={0.08}>
+          {lastBooking ? (
+            <div className="w-full overflow-hidden rounded-[28px] border border-[#dfe9e6] bg-white text-left shadow-[0_12px_36px_rgba(6,62,66,0.08)]">
             {/* Voucher Header Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dfe9e6] bg-[#f0f6f3] px-6 py-4.5">
               <div className="flex items-center gap-2">
@@ -217,17 +219,18 @@ export default function CheckoutSuccessPage() {
                 </span>
               </div>
             </div>
-          </div>
-        ) : (
-          <div className="w-full rounded-3xl border border-[#c6ddd4] bg-[#f0f6f3] p-8 text-center shadow-xs">
-            <p className="text-sm font-medium text-[var(--color-muted)]">
-              Your excursion reservation is saved in our system. Please click below to connect with your tour manager on WhatsApp!
-            </p>
-          </div>
-        )}
+            </div>
+          ) : (
+            <div className="w-full rounded-3xl border border-[#c6ddd4] bg-[#f0f6f3] p-8 text-center shadow-xs">
+              <p className="text-sm font-medium text-[var(--color-muted)]">
+                Your excursion reservation is saved in our system. Please click below to connect with your tour manager on WhatsApp!
+              </p>
+            </div>
+          )}
+        </RevealOnView>
 
         {/* Action Buttons: WhatsApp & Home Only (No Print, No IDs) */}
-        <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full justify-center pt-2">
+        <RevealOnView className="flex flex-col sm:flex-row items-center gap-3.5 w-full justify-center pt-2" delay={0.14}>
           {/* Main WhatsApp Confirmation CTA */}
           <button
             type="button"
@@ -247,7 +250,7 @@ export default function CheckoutSuccessPage() {
             <span>{t("backHome")}</span>
             <ArrowRight size={16} />
           </Link>
-        </div>
+        </RevealOnView>
 
       </div>
     </div>

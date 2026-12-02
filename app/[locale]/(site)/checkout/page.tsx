@@ -8,6 +8,7 @@ import { CheckoutForm } from "@/src/features/checkout/components/checkout-form";
 import { CheckoutSummary } from "@/src/features/checkout/components/checkout-summary";
 import { useCartStore } from "@/src/store/use-cart-store";
 import type { AppLocale } from "@/src/i18n/locales";
+import { RevealOnView } from "@/src/components/reveal-on-view";
 
 function CheckoutContent() {
   const { items } = useCartStore();
@@ -19,7 +20,7 @@ function CheckoutContent() {
   if (items.length === 0) {
     return (
       <div className="flex min-h-[75vh] flex-col justify-center bg-[#fdfcf9]">
-        <div className="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
+        <RevealOnView className="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
           <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-[#dfe9e6] bg-[#f0f6f3] text-[var(--color-ocean)] shadow-xs">
             <ShoppingBag size={44} strokeWidth={1.75} />
           </div>
@@ -38,7 +39,7 @@ function CheckoutContent() {
             <span>{t("cta")}</span>
             <ArrowRight size={16} />
           </Link>
-        </div>
+        </RevealOnView>
       </div>
     );
   }
@@ -84,7 +85,7 @@ function CheckoutContent() {
 
       <main className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-8">
         {/* Title Header */}
-        <div className="mb-8 flex flex-col gap-1.5">
+        <RevealOnView className="mb-8 flex flex-col gap-1.5">
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-ocean)]">
             Step 2 of 2
           </span>
@@ -94,16 +95,20 @@ function CheckoutContent() {
           <p className="text-sm text-[var(--color-muted)]">
             Enter your details below to secure your excursion with free cancellation.
           </p>
-        </div>
+        </RevealOnView>
 
         {/* 2-Column Split */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
           {/* Left Side: Form */}
-          <CheckoutForm onDiscountChange={setDiscountEuro} />
+          <RevealOnView className="min-w-0 flex-1">
+            <CheckoutForm onDiscountChange={setDiscountEuro} />
+          </RevealOnView>
 
           {/* Right Side: Sticky Summary */}
           <aside className="w-full lg:w-[400px] xl:w-[420px] shrink-0 lg:sticky lg:top-20">
-            <CheckoutSummary discountEuro={discountEuro} />
+            <RevealOnView>
+              <CheckoutSummary discountEuro={discountEuro} />
+            </RevealOnView>
           </aside>
         </div>
       </main>
