@@ -45,9 +45,12 @@ export function useCreateReviewMutation() {
   return useMutation({
     mutationFn: (payload: CreateReviewPayload) => submitReview(payload, locale),
     onSuccess: (_, variables) => {
-      // Invalidate the reviews query for this trip so it refetches
+      // Invalidate both trip-specific and global homepage reviews queries
       queryClient.invalidateQueries({
         queryKey: ["reviews", "trip", locale, variables.tripId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["reviews", "all", locale],
       });
     },
   });

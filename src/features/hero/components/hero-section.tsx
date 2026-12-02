@@ -102,7 +102,7 @@ export function HeroSection() {
               </Link>
 
               <Link
-                href="/destinations"
+                href="/experiences"
                 className="inline-flex min-h-[46px] sm:min-h-[52px] items-center justify-center rounded-full border border-[#b4c6c0] bg-transparent px-[18px] py-3 sm:px-[25px] sm:py-[14px] text-sm sm:text-base font-bold text-[#075c61] transition-all hover:bg-white hover:-translate-y-px"
               >
                 {t("ctaSecondary")}

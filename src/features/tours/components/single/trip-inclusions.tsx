@@ -19,12 +19,12 @@ export function TripInclusions({ includes, excludes }: TripInclusionsProps) {
   if (!parsedIncludes.length && !parsedExcludes.length) return null;
 
   return (
-    <section className="rounded-3xl border border-slate-100 bg-white p-6 sm:p-8 shadow-[0_4px_25px_rgba(0,0,0,0.03)]">
-      <div className="mb-6 flex items-center gap-3 border-b border-slate-100 pb-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-[#F36F21]">
+    <section className="rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
+      <div className="mb-6 flex items-center gap-3 border-b border-[#dfe9e6] pb-4">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f6f3] text-[var(--color-ocean)]">
           <CheckCircle2 size={18} />
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-[#1E232A]">
+        <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">
           What&apos;s Included &amp; Excluded
         </h2>
       </div>
@@ -43,7 +43,7 @@ export function TripInclusions({ includes, excludes }: TripInclusionsProps) {
                   <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xs">
                     <Check size={12} strokeWidth={3} />
                   </div>
-                  <span className="text-sm font-medium leading-relaxed text-slate-700">
+                  <span className="text-sm font-medium leading-relaxed text-[var(--color-deep-ocean)]">
                     {item}
                   </span>
                 </li>
@@ -65,7 +65,7 @@ export function TripInclusions({ includes, excludes }: TripInclusionsProps) {
                   <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-500">
                     <X size={13} strokeWidth={2.5} />
                   </div>
-                  <span className="text-sm font-medium leading-relaxed text-slate-600">
+                  <span className="text-sm font-medium leading-relaxed text-[var(--color-muted)]">
                     {item}
                   </span>
                 </li>

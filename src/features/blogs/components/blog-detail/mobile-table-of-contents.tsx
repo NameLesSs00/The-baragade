@@ -36,30 +36,30 @@ export function MobileTableOfContents({ sections }: MobileTableOfContentsProps) 
   }
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white shadow-xs overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-[#dfe9e6] bg-white shadow-xs">
       {/* Header Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-slate-50 cursor-pointer"
+        className="flex w-full cursor-pointer items-center justify-between p-4 text-left transition-colors hover:bg-[#f0f6f3]"
       >
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+        <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
           {t("title")}
         </span>
         {isOpen ? (
-          <ChevronUp className="text-[#F36F21]" size={18} />
+          <ChevronUp className="text-[var(--color-ocean)]" size={18} />
         ) : (
-          <ChevronDown className="text-slate-400" size={18} />
+          <ChevronDown className="text-[var(--color-muted)]" size={18} />
         )}
       </button>
 
       {/* Dropdown Content */}
       {isOpen && (
-        <nav className="border-t border-gray-100 p-4 bg-slate-50/40">
+        <nav className="border-t border-[#dfe9e6] bg-[#f7fbfd] p-4">
           <ul className="space-y-2">
             <li>
               <button
                 onClick={scrollToTop}
-                className="w-full text-left text-xs sm:text-sm font-medium text-slate-600 hover:text-[#F36F21] cursor-pointer"
+                className="w-full cursor-pointer text-left text-xs sm:text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-ocean)]"
               >
                 {t("intro")}
               </button>
@@ -69,9 +69,9 @@ export function MobileTableOfContents({ sections }: MobileTableOfContentsProps) 
               <li key={section.id}>
                 <button
                   onClick={() => scrollToSection(section.id)}
-                  className="w-full text-left text-xs sm:text-sm text-slate-600 hover:text-[#F36F21] cursor-pointer"
+                  className="w-full cursor-pointer text-left text-xs sm:text-sm text-[var(--color-muted)] hover:text-[var(--color-ocean)]"
                 >
-                  <span className="text-slate-400 mr-1.5">{idx + 1}.</span>
+                  <span className="mr-1.5 text-[var(--color-muted)]">{idx + 1}.</span>
                   {section.title.replace(/^\d+\.\s*/, "")}
                 </button>
               </li>

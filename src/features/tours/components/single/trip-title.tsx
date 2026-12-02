@@ -28,15 +28,15 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
           {/* Destination Pill */}
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3.5 py-1.5 text-xs font-semibold text-[#F36F21] border border-orange-200/60">
-            <MapPin size={13} className="text-[#F36F21]" />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe9e6] bg-[#f0f6f3] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ocean)]">
+            <MapPin size={13} className="text-[var(--color-ocean)]" />
             <span>{destinationName}, Egypt</span>
           </div>
 
           {/* Tour Type Pill */}
           {trip.tripTypeName && (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3.5 py-1.5 text-xs font-semibold text-[#00A3C4] border border-cyan-200/60">
-              <Compass size={13} className="text-[#00A3C4]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#f1d8b7] bg-[#fff4e4] px-3.5 py-1.5 text-xs font-semibold text-[#a86300]">
+              <Compass size={13} className="text-[#a86300]" />
               <span>{trip.tripTypeName}</span>
             </div>
           )}
@@ -55,16 +55,16 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
           aria-label={mounted && isSaved ? "Remove from saved trips" : "Save trip"}
           className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm ${
             mounted && isSaved
-              ? "border-orange-200 bg-orange-50/90 text-[#F36F21]"
-              : "border-slate-200 bg-white text-slate-700 hover:border-orange-200 hover:text-[#F36F21] hover:bg-orange-50/40"
+              ? "border-[#dfe9e6] bg-[#f0f6f3] text-[var(--color-ocean)]"
+              : "border-[#dfe9e6] bg-white text-[var(--color-muted)] hover:border-[var(--color-ocean)] hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)]"
           }`}
         >
           <Heart
             size={16}
             className={`transition-colors ${
               mounted && isSaved
-                ? "fill-[#F36F21] text-[#F36F21]"
-                : "text-slate-400 group-hover:text-[#F36F21] fill-none"
+                ? "fill-[var(--color-ocean)] text-[var(--color-ocean)]"
+                : "fill-none text-[#8ba9a5] group-hover:text-[var(--color-ocean)]"
             }`}
           />
           <span>{mounted && isSaved ? "Saved" : "Save"}</span>
@@ -72,32 +72,32 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
       </div>
 
       {/* Main Title Heading */}
-      <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-[#1E232A] sm:text-3xl lg:text-4xl">
+      <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-[var(--color-deep-ocean)] sm:text-3xl lg:text-4xl">
         {trip.name}
       </h1>
 
       {/* Rating & Fast Info Line */}
-      <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 pb-2 border-b border-slate-100">
+      <div className="flex flex-wrap items-center gap-4 border-b border-[#dfe9e6] pb-2 text-sm text-[var(--color-muted)]">
         <div className="flex items-center gap-1.5">
-          <Star size={17} className="fill-[#F59E0B] text-[#F59E0B]" />
-          <span className="font-bold text-[#1E232A]">
+          <Star size={17} className="fill-[var(--color-brand-orange)] text-[var(--color-brand-orange)]" />
+          <span className="font-bold text-[var(--color-deep-ocean)]">
             {averageRating > 0 ? averageRating.toFixed(1) : "5.0"}
           </span>
-          <span className="text-slate-400">
+          <span className="text-[var(--color-muted)]">
             ({totalReviews} {totalReviews === 1 ? "review" : "reviews"})
           </span>
         </div>
 
-        <span className="text-slate-300">•</span>
+        <span className="text-[#b4d3ce]">•</span>
 
-        <div className="flex items-center gap-1.5 font-medium text-slate-700">
-          <Clock size={16} className="text-[#F36F21]" />
+        <div className="flex items-center gap-1.5 font-medium text-[var(--color-deep-ocean)]">
+          <Clock size={16} className="text-[var(--color-brand-orange)]" />
           <span>{trip.durationValue} {trip.durationTypeName}</span>
         </div>
 
-        <span className="text-slate-300">•</span>
+        <span className="text-[#b4d3ce]">•</span>
 
-        <div className="flex items-center gap-1.5 font-medium text-slate-700">
+        <div className="flex items-center gap-1.5 font-medium text-[var(--color-deep-ocean)]">
           <ShieldCheck size={16} className="text-emerald-600" />
           <span>Free Cancellation</span>
         </div>

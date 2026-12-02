@@ -29,42 +29,42 @@ export function BlogDetailHero({
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-4 sm:mb-5 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-500"
+          className="mb-4 sm:mb-5 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--color-muted)]"
         >
           <Link
             href="/"
-            className="transition-colors hover:text-[#F36F21]"
+            className="transition-colors hover:text-[var(--color-ocean)]"
           >
             {t("breadcrumb.home")}
           </Link>
-          <ChevronRight size={14} className="text-slate-300" />
+          <ChevronRight size={14} className="text-[#b4d3ce]" />
           <Link
             href="/blogs"
-            className="transition-colors hover:text-[#F36F21]"
+            className="transition-colors hover:text-[var(--color-ocean)]"
           >
             {t("breadcrumb.blogs")}
           </Link>
-          <ChevronRight size={14} className="text-slate-300" />
-          <span className="line-clamp-1 max-w-[260px] sm:max-w-[420px] text-slate-800 font-semibold">
+          <ChevronRight size={14} className="text-[#b4d3ce]" />
+          <span className="line-clamp-1 max-w-[260px] sm:max-w-[420px] text-[var(--color-deep-ocean)] font-semibold">
             {title}
           </span>
         </nav>
 
         {/* Article Headline */}
-        <h1 className="max-w-[980px] text-2xl sm:text-4xl lg:text-[44px] font-black leading-[1.2] tracking-tight text-[#0F2942]">
+        <h1 className="max-w-[980px] text-2xl sm:text-4xl lg:text-[44px] font-black leading-[1.2] tracking-tight text-[var(--color-deep-ocean)]">
           {title}
         </h1>
 
         {/* Meta Line: Real Reading Time */}
-        <div className="mt-4 mb-6 sm:mb-8 flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-500">
-          <Clock size={15} className="text-[#F36F21]" />
+        <div className="mt-4 mb-6 sm:mb-8 flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--color-muted)]">
+          <Clock size={15} className="text-[var(--color-brand-orange)]" />
           <span>
             {readingTimeMinutes} {t("meta.minRead")}
           </span>
         </div>
 
         {/* Centerpiece Hero Photography Card */}
-        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-slate-100 border border-gray-100 shadow-sm">
+        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#dfe9e6] bg-[#f0f6f3] shadow-sm">
           <AppImage
             src={heroImageSrc}
             alt={title}

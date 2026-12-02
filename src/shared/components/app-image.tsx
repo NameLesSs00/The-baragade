@@ -9,6 +9,7 @@ export interface AppImageProps extends Omit<ImageProps, "onError" | "src"> {
   src?: ImageProps["src"] | null;
   fallbackVariant?: "light" | "white";
   fallbackClassName?: string;
+  fallbackLogoClassName?: string;
   onError?: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
 }
 
@@ -18,12 +19,14 @@ export function LogoPlaceholder({
   fill = true,
   width,
   height,
+  logoClassName = "",
 }: {
   variant?: "light" | "white";
   className?: string;
   fill?: boolean;
   width?: number | `${number}`;
   height?: number | `${number}`;
+  logoClassName?: string;
 }) {
   const isWhite = variant === "white";
   const logoSrc = "/logo.png";
@@ -46,13 +49,13 @@ export function LogoPlaceholder({
 
   return (
     <div className={containerClasses} style={inlineStyle} aria-hidden="true">
-      <div className="relative flex flex-col items-center justify-center p-3 text-center transition-transform duration-300">
+      <div className="relative flex w-full flex-col items-center justify-center p-3 text-center transition-transform duration-300">
         <Image
           src={logoSrc}
           alt={SITE.brand.name}
-          width={140}
-          height={48}
-          className="max-h-16 w-auto max-w-[70%] object-contain opacity-75 transition-opacity hover:opacity-90"
+          width={240}
+          height={80}
+          className={`max-h-24 w-auto max-w-[80%] object-contain opacity-75 transition-opacity hover:opacity-90 ${logoClassName}`}
           priority={false}
           unoptimized
         />
@@ -66,6 +69,7 @@ export function AppImage({
   alt,
   fallbackVariant = "light",
   fallbackClassName = "",
+  fallbackLogoClassName,
   className,
   fill,
   width,
@@ -88,9 +92,15 @@ export function AppImage({
         fill={fill}
         width={width}
         height={height}
+        logoClassName={fallbackLogoClassName}
       />
     );
   }
+
+  const isUnoptimizedExternal =
+    typeof src === "string" &&
+    /^https?:\/\//i.test(src) &&
+    !src.includes("hurghadsfariback.premiumasp.net");
 
   return (
     <Image
@@ -100,6 +110,7 @@ export function AppImage({
       fill={fill}
       width={width}
       height={height}
+      unoptimized={isUnoptimizedExternal || rest.unoptimized}
       onError={(event) => {
         setHasError(true);
         onError?.(event);

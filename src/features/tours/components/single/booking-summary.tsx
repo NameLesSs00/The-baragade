@@ -34,14 +34,14 @@ export function BookingSummary({
   const total = adultSubtotal + childSubtotal;
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl bg-slate-50 border border-slate-100 p-5">
-      <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+    <div className="flex flex-col gap-4 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-5">
+      <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--color-muted)]">
         Booking Summary
       </h3>
 
       {/* Trip card row */}
       <div className="flex items-start gap-3">
-        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-slate-200/60 bg-slate-100 shadow-xs">
+        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#dfe9e6] bg-[#f0f6f3] shadow-xs">
           <AppImage
             src={primaryImage?.imageUrl}
             alt={trip.name}
@@ -51,10 +51,10 @@ export function BookingSummary({
           />
         </div>
         <div className="flex flex-col gap-0.5 min-w-0">
-          <p className="text-sm font-bold text-[#1E232A] leading-snug line-clamp-2">
+          <p className="line-clamp-2 text-sm font-bold leading-snug text-[var(--color-deep-ocean)]">
             {trip.name}
           </p>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-xs font-medium text-[var(--color-muted)]">
             {trip.destinationInfo?.name || "Hurghada"}
           </span>
         </div>
@@ -62,7 +62,7 @@ export function BookingSummary({
 
       {/* Date banner */}
       {formattedDate ? (
-        <div className="flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200/70 px-3.5 py-2 text-xs font-bold text-[#F36F21]">
+        <div className="flex items-center gap-2 rounded-xl border border-[#dfe9e6] bg-[#f0f6f3] px-3.5 py-2 text-xs font-bold text-[var(--color-ocean)]">
           <CalendarDays size={14} className="shrink-0" />
           <span>{formattedDate}</span>
         </div>
@@ -75,33 +75,33 @@ export function BookingSummary({
 
       {/* Package lines */}
       <div className="flex flex-col gap-2 pt-1">
-        <div className="flex items-center justify-between text-xs sm:text-sm text-slate-600">
+        <div className="flex items-center justify-between text-xs text-[var(--color-muted)] sm:text-sm">
           <span>
             Adult: {adultCount} ×{" "}
             {trip.adultPrice === 0 ? "Free / Custom" : formatPrice(trip.adultPrice, trip.currencyName)}
           </span>
-          <span className="font-bold text-[#1E232A]">
+          <span className="font-bold text-[var(--color-deep-ocean)]">
             {trip.adultPrice === 0 ? "Contact us" : formatPrice(adultSubtotal, trip.currencyName)}
           </span>
         </div>
 
         {trip.childPrice > 0 && childCount > 0 && (
-          <div className="flex items-center justify-between text-xs sm:text-sm text-slate-600">
+          <div className="flex items-center justify-between text-xs text-[var(--color-muted)] sm:text-sm">
             <span>
               Child: {childCount} × {formatPrice(trip.childPrice, trip.currencyName)}
             </span>
-            <span className="font-bold text-[#1E232A]">
+            <span className="font-bold text-[var(--color-deep-ocean)]">
               {formatPrice(childSubtotal, trip.currencyName)}
             </span>
           </div>
         )}
       </div>
 
-      <div className="h-px w-full bg-slate-200/70" />
+      <div className="h-px w-full bg-[#dfe9e6]" />
 
       {/* Total */}
       <div className="flex items-baseline justify-between">
-        <span className="font-bold text-[#1E232A]">Total Due</span>
+        <span className="font-bold text-[var(--color-deep-ocean)]">Total Due</span>
         <div className="flex flex-col items-end">
           <span className="text-xl font-black text-emerald-600">
             {(trip.adultPrice === 0 && adultCount > 0) || (trip.childPrice === 0 && childCount > 0)
@@ -110,14 +110,14 @@ export function BookingSummary({
                 : "Contact us"
               : formatPrice(total, trip.currencyName)}
           </span>
-          <span className="text-[10px] text-slate-400">All taxes &amp; fees included</span>
+          <span className="text-[10px] text-[var(--color-muted)]">All taxes &amp; fees included</span>
         </div>
       </div>
 
       {/* Trust badges */}
-      <div className="flex flex-col gap-1.5 pt-2 border-t border-slate-200/50 text-[11px] text-slate-500">
+      <div className="flex flex-col gap-1.5 border-t border-[#dfe9e6] pt-2 text-[11px] text-[var(--color-muted)]">
         <div className="flex items-center gap-1.5">
-          <Zap size={12} className="text-[#F36F21] shrink-0" />
+          <Zap size={12} className="shrink-0 text-[var(--color-brand-orange)]" />
           <span>Instant reservation confirmation</span>
         </div>
         <div className="flex items-center gap-1.5">

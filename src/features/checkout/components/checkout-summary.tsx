@@ -25,8 +25,8 @@ export function CheckoutSummary({
 
   if (items.length === 0) {
     return (
-      <div className="flex w-full flex-col gap-4 rounded-3xl border border-slate-100 bg-white p-6 lg:w-[380px] lg:p-7 shadow-xs">
-        <p className="text-sm text-slate-500">{t("empty")}</p>
+      <div className="flex w-full flex-col gap-4 rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-xs lg:w-[380px] lg:p-7">
+        <p className="text-sm text-[var(--color-muted)]">{t("empty")}</p>
       </div>
     );
   }
@@ -36,15 +36,15 @@ export function CheckoutSummary({
   const currencyName = items[0]?.trip.currencyName || "EUR";
 
   return (
-    <div className="flex w-full flex-col gap-6 rounded-3xl border border-slate-100 bg-white p-6 sm:p-7 shadow-[0px_8px_30px_rgba(0,0,0,0.06)] lg:w-[400px] xl:w-[420px]">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+    <div className="flex w-full flex-col gap-6 rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-[0_8px_30px_rgba(6,62,66,0.08)] sm:p-7 lg:w-[400px] xl:w-[420px]">
+      <div className="flex items-center justify-between border-b border-[#dfe9e6] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#F36F21]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f0f6f3] text-[var(--color-ocean)]">
             <ShoppingBag size={17} />
           </div>
-          <h2 className="text-lg font-extrabold text-[#1E232A]">{t("title")}</h2>
+          <h2 className="text-lg font-extrabold text-[var(--color-deep-ocean)]">{t("title")}</h2>
         </div>
-        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
+        <span className="rounded-full bg-[#f0f6f3] px-2.5 py-0.5 text-xs font-bold text-[var(--color-ocean)]">
           {items.length} {items.length === 1 ? "tour" : "tours"}
         </span>
       </div>
@@ -71,9 +71,9 @@ export function CheckoutSummary({
           return (
             <div
               key={item.id}
-              className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3"
+              className="flex items-start gap-3 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-3"
             >
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-slate-200/60 bg-slate-100">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#dfe9e6] bg-[#f0f6f3]">
                 <AppImage
                   src={primaryImage?.imageUrl}
                   alt={item.trip.name}
@@ -83,17 +83,17 @@ export function CheckoutSummary({
                 />
               </div>
               <div className="flex flex-col gap-1 min-w-0 flex-1">
-                <h3 className="font-bold text-xs sm:text-sm text-[#1E232A] line-clamp-1">
+                <h3 className="line-clamp-1 text-xs font-bold text-[var(--color-deep-ocean)] sm:text-sm">
                   {item.trip.name}
                 </h3>
-                <div className="flex items-center gap-3 text-[11px] text-slate-500">
+                <div className="flex items-center gap-3 text-[11px] text-[var(--color-muted)]">
                   <div className="flex items-center gap-1">
-                    <CalendarDays size={12} className="text-[#F36F21]" />
+                    <CalendarDays size={12} className="text-[var(--color-ocean)]" />
                     <span>{formattedDate}</span>
                   </div>
                   <span>•</span>
                   <div className="flex items-center gap-1">
-                    <Users size={12} className="text-[#00A3C4]" />
+                    <Users size={12} className="text-[#a86300]" />
                     <span>{totalTravellers} {totalTravellers === 1 ? "guest" : "guests"}</span>
                   </div>
                 </div>
@@ -104,20 +104,20 @@ export function CheckoutSummary({
       </div>
 
       {/* Item Price Calculation */}
-      <div className="flex flex-col gap-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+      <div className="flex flex-col gap-2.5 border-t border-[#dfe9e6] pt-2 text-xs sm:text-sm">
+        <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
           {t("package")}
         </span>
         
         {items.map((item) => (
-          <div key={`breakdown-${item.id}`} className="flex flex-col gap-1 text-slate-600">
+          <div key={`breakdown-${item.id}`} className="flex flex-col gap-1 text-[var(--color-muted)]">
             {item.adultCount > 0 && (
               <div className="flex items-center justify-between">
                 <span>
                   {t("adult")}: {item.adultCount} ×{" "}
                   {item.trip.adultPrice === 0 ? "Custom" : formatPrice(item.trip.adultPrice, item.trip.currencyName)}
                 </span>
-                <span className="font-semibold text-[#1E232A]">
+                <span className="font-semibold text-[var(--color-deep-ocean)]">
                   {item.trip.adultPrice === 0 ? "Custom" : formatPrice(item.adultCount * item.trip.adultPrice, item.trip.currencyName)}
                 </span>
               </div>
@@ -129,7 +129,7 @@ export function CheckoutSummary({
                   {t("child")}: {item.childCount} ×{" "}
                   {formatPrice(item.trip.childPrice, item.trip.currencyName)}
                 </span>
-                <span className="font-semibold text-[#1E232A]">
+                <span className="font-semibold text-[var(--color-deep-ocean)]">
                   {formatPrice(item.childCount * item.trip.childPrice, item.trip.currencyName)}
                 </span>
               </div>
@@ -138,13 +138,13 @@ export function CheckoutSummary({
         ))}
       </div>
 
-      <div className="h-px w-full bg-slate-100" />
+      <div className="h-px w-full bg-[#dfe9e6]" />
 
       {/* Subtotal, Discount & Grand Total */}
       <div className="flex flex-col gap-2 text-sm">
-        <div className="flex items-center justify-between text-slate-600">
+        <div className="flex items-center justify-between text-[var(--color-muted)]">
           <span>{t("subtotal")}</span>
-          <span className="font-bold text-[#1E232A]">
+          <span className="font-bold text-[var(--color-deep-ocean)]">
             {items.some(item => (item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0))
               ? subtotal > 0
                 ? `${formatPrice(subtotal, currencyName)} + Custom`
@@ -160,10 +160,10 @@ export function CheckoutSummary({
           </div>
         )}
 
-        <div className="flex items-baseline justify-between pt-2 border-t border-slate-100">
+        <div className="flex items-baseline justify-between border-t border-[#dfe9e6] pt-2">
           <div className="flex flex-col">
-            <span className="text-base font-extrabold text-[#1E232A]">{t("total")}</span>
-            <span className="text-[11px] text-slate-400">All local fees included</span>
+            <span className="text-base font-extrabold text-[var(--color-deep-ocean)]">{t("total")}</span>
+            <span className="text-[11px] text-[var(--color-muted)]">All local fees included</span>
           </div>
           <span className="text-2xl font-black text-emerald-600">
             {items.some(item => (item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0))
@@ -176,9 +176,9 @@ export function CheckoutSummary({
       </div>
 
       {/* Trust Badges */}
-      <div className="flex flex-col gap-2 rounded-2xl bg-slate-50 p-4 text-xs text-slate-600 border border-slate-100">
+      <div className="flex flex-col gap-2 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-4 text-xs text-[var(--color-muted)]">
         <div className="flex items-center gap-2">
-          <Zap size={14} className="text-[#F36F21] shrink-0" />
+          <Zap size={14} className="shrink-0 text-[var(--color-brand-orange)]" />
           <span>Instant reservation confirmation</span>
         </div>
         <div className="flex items-center gap-2">
@@ -186,7 +186,7 @@ export function CheckoutSummary({
           <span>Free cancellation up to 24h prior</span>
         </div>
         <div className="flex items-center gap-2">
-          <Lock size={14} className="text-[#00A3C4] shrink-0" />
+          <Lock size={14} className="shrink-0 text-[var(--color-ocean)]" />
           <span>Pay later upon hotel pickup</span>
         </div>
       </div>

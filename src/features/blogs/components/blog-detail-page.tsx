@@ -63,21 +63,21 @@ export function BlogDetailPage({
 
   if (isLoading && !currentBlog) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-white">
-        <div className="h-9 w-9 animate-spin rounded-full border-3 border-[#F36F21] border-t-transparent" />
+      <div className="flex min-h-[60vh] items-center justify-center bg-[#fdfcf9]">
+        <div className="h-9 w-9 animate-spin rounded-full border-3 border-[var(--color-ocean)] border-t-transparent" />
       </div>
     );
   }
 
   if ((error || !currentBlog) && !isLoading) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center bg-white px-4 text-center">
-        <p className="mb-4 text-lg font-bold text-slate-800">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center bg-[#fdfcf9] px-4 text-center">
+        <p className="mb-4 text-lg font-bold text-[var(--color-deep-ocean)]">
           {t("error.title")}
         </p>
         <Link
           href="/blogs"
-          className="inline-flex items-center gap-2 rounded-full bg-[#F36F21] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-transform hover:scale-105"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--color-ocean)] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[var(--color-ocean-hover)]"
         >
           &larr; {t("error.back")}
         </Link>
@@ -88,7 +88,7 @@ export function BlogDetailPage({
   if (!currentBlog) return null;
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 antialiased selection:bg-[#F36F21] selection:text-white">
+    <div className="min-h-screen bg-[#fdfcf9] text-[var(--color-deep-ocean)] antialiased selection:bg-[var(--color-ocean)] selection:text-white">
       {/* Scroll Reading Progress Bar */}
       <ReadingProgressBar />
 
@@ -109,16 +109,16 @@ export function BlogDetailPage({
 
       {/* Bottom Related Stories (Up to 3 cards) */}
       {currentRecent.length > 0 && (
-        <section className="border-t border-gray-100 bg-[#FAFAFA] py-12 sm:py-16">
+        <section className="border-t border-[#dfe9e6] bg-[#f7f4ee] py-12 sm:py-16">
           <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="mb-8 flex items-center justify-between gap-4">
-              <h2 className="text-xl sm:text-2xl font-black text-[#0F2942] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[var(--color-deep-ocean)] tracking-tight">
                 {t("related.title")}
               </h2>
 
               <Link
                 href="/blogs"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F36F21] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--color-ocean)] hover:text-[var(--color-ocean-hover)] hover:underline"
               >
                 <span>{t("related.viewAll")}</span>
                 <ArrowRight size={14} />

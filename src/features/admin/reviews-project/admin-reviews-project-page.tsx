@@ -36,7 +36,10 @@ export function AdminReviewsProjectPage() {
 
   const deleteMutation = useDeleteReviewProjectMutation();
 
-  const reviews = reviewsQuery.data?.data ?? [];
+  const reviews = useMemo(
+    () => reviewsQuery.data?.data ?? [],
+    [reviewsQuery.data],
+  );
   const hasNextPage = reviews.length >= pageSize;
 
   const queryError = useMemo(
@@ -97,99 +100,104 @@ export function AdminReviewsProjectPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Project Reviews</h1>
-        <p className="mt-2 text-gray-600">
-          View and moderate customer reviews submitted through the website.
-        </p>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-ocean)]">
+            Customer feedback
+          </p>
+          <h1 className="mt-2 text-3xl font-bold text-[var(--color-deep-ocean)] sm:text-4xl">
+            Project Reviews
+          </h1>
+          <p className="mt-3 max-w-[680px] text-base leading-[1.7] text-[var(--color-muted)]">
+            View, filter, and moderate customer reviews submitted through the website.
+          </p>
+        </div>
       </div>
 
-      {/* Error */}
       {queryError && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-          <p className="text-sm text-red-800">{queryError}</p>
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
+          <p className="text-sm font-semibold text-red-700">{queryError}</p>
         </div>
       )}
 
-      {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-lg border border-gray-200 bg-white p-6">
-          <div className="flex items-center justify-between">
+      <section className="grid gap-4 sm:grid-cols-3">
+        <div className="rounded-lg border border-black/5 bg-white p-5 shadow-[0_12px_30px_rgba(0,69,96,0.08)]">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-gray-600">
-                Total Reviews
-              </p>
-              <p className="mt-2 text-3xl font-bold text-gray-900">
-                {stats.totalReviews}
+              <p className="text-sm font-semibold text-[var(--color-muted)]">Total reviews</p>
+              <p className="mt-3 text-3xl font-bold text-[var(--color-deep-ocean)]">
+                {reviewsQuery.isLoading ? "-" : stats.totalReviews}
               </p>
             </div>
-            <div className="rounded-full bg-blue-100 p-3">
-              <MessageSquare className="h-6 w-6 text-blue-600" />
-            </div>
+            <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-[#eef6fb] text-[var(--color-ocean)]">
+              <MessageSquare size={21} />
+            </span>
           </div>
         </div>
 
-        <div className="rounded-lg border border-gray-200 bg-white p-6">
-          <div className="flex items-center justify-between">
+        <div className="rounded-lg border border-black/5 bg-white p-5 shadow-[0_12px_30px_rgba(0,69,96,0.08)]">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-gray-600">
-                Average Rating
-              </p>
-              <p className="mt-2 text-3xl font-bold text-gray-900">
-                {stats.averageRating.toFixed(1)}
+              <p className="text-sm font-semibold text-[var(--color-muted)]">Average rating</p>
+              <p className="mt-3 text-3xl font-bold text-[var(--color-deep-ocean)]">
+                {reviewsQuery.isLoading ? "-" : stats.averageRating.toFixed(1)}
               </p>
             </div>
-            <div className="rounded-full bg-yellow-100 p-3">
-              <Star className="h-6 w-6 text-yellow-600" />
-            </div>
+            <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-orange-50 text-[var(--color-ocean)]">
+              <Star size={21} />
+            </span>
           </div>
         </div>
 
-        <div className="rounded-lg border border-gray-200 bg-white p-6">
-          <div className="flex items-center justify-between">
+        <div className="rounded-lg border border-black/5 bg-white p-5 shadow-[0_12px_30px_rgba(0,69,96,0.08)]">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-gray-600">Last 7 Days</p>
-              <p className="mt-2 text-3xl font-bold text-gray-900">
-                {stats.recentCount}
+              <p className="text-sm font-semibold text-[var(--color-muted)]">Last 7 days</p>
+              <p className="mt-3 text-3xl font-bold text-[var(--color-deep-ocean)]">
+                {reviewsQuery.isLoading ? "-" : stats.recentCount}
               </p>
             </div>
-            <div className="rounded-full bg-green-100 p-3">
-              <TrendingUp className="h-6 w-6 text-green-600" />
-            </div>
+            <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-[#eff8ee] text-[#1f8f45]">
+              <TrendingUp size={21} />
+            </span>
           </div>
         </div>
+      </section>
+
+      <div className="overflow-hidden rounded-lg border border-black/5 bg-white shadow-[0_12px_30px_rgba(0,69,96,0.08)]">
+        <ReviewsProjectFilters
+          rating={rating}
+          search={search}
+          onRatingChange={(value) => {
+            setRating(value);
+            setPageNumber(1);
+          }}
+          onSearchChange={(value) => {
+            setSearch(value);
+            setPageNumber(1);
+          }}
+          onClear={handleClearFilters}
+        />
+
+        <ReviewsProjectTable
+          reviews={reviews}
+          isLoading={reviewsQuery.isLoading}
+          onDelete={handleDelete}
+          isDeleting={deleteMutation.isPending}
+        />
       </div>
 
-      {/* Filters */}
-      <ReviewsProjectFilters
-        rating={rating}
-        search={search}
-        onRatingChange={setRating}
-        onSearchChange={setSearch}
-        onClear={handleClearFilters}
-      />
-
-      {/* Table */}
-      <ReviewsProjectTable
-        reviews={reviews}
-        isLoading={reviewsQuery.isLoading}
-        onDelete={handleDelete}
-        isDeleting={deleteMutation.isPending}
-      />
-
-      {/* Pagination */}
       {!reviewsQuery.isLoading && reviews.length > 0 && (
-        <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4">
+        <div className="flex flex-col gap-3 rounded-lg border border-black/5 bg-white px-4 py-3 shadow-[0_12px_30px_rgba(0,69,96,0.06)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-700">Rows per page:</span>
+            <span className="text-sm font-semibold text-[var(--color-muted)]">Rows per page</span>
             <select
               value={pageSize}
               onChange={(e) => {
                 setPageSize(Number(e.target.value));
                 setPageNumber(1);
               }}
-              className="rounded-md border border-gray-300 py-1 pl-3 pr-8 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="h-9 rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[rgba(0,105,147,0.12)]"
             >
               {pageSizes.map((size) => (
                 <option key={size} value={size}>
@@ -200,23 +208,25 @@ export function AdminReviewsProjectPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-700">
+            <span className="mr-2 text-sm font-semibold text-[var(--color-muted)]">
               Page {pageNumber}
             </span>
             <div className="flex gap-1">
               <button
                 onClick={handlePreviousPage}
                 disabled={pageNumber === 1}
-                className="rounded p-1 hover:bg-gray-100 disabled:opacity-50 disabled:hover:bg-transparent"
+                aria-label="Previous page"
+                className="grid size-9 place-items-center rounded-lg border border-black/10 text-[var(--color-deep-ocean)] transition hover:bg-[#f0f7fb] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ChevronLeft className="h-5 w-5 text-gray-600" />
+                <ChevronLeft size={18} />
               </button>
               <button
                 onClick={handleNextPage}
                 disabled={!hasNextPage}
-                className="rounded p-1 hover:bg-gray-100 disabled:opacity-50 disabled:hover:bg-transparent"
+                aria-label="Next page"
+                className="grid size-9 place-items-center rounded-lg border border-black/10 text-[var(--color-deep-ocean)] transition hover:bg-[#f0f7fb] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ChevronRight className="h-5 w-5 text-gray-600" />
+                <ChevronRight size={18} />
               </button>
             </div>
           </div>

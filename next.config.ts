@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "sunnytour.premiumasp.net",
+        hostname: "images.unsplash.com",
         pathname: "/**",
       },
     ],

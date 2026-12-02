@@ -25,10 +25,10 @@ export function RecentPosts({ blogs, currentBlogId }: RecentPostsProps) {
   }
 
   return (
-    <div className="rounded-[24px] bg-white border border-gray-100 p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
+    <div className="rounded-[24px] border border-[#dfe9e6] bg-white p-6 shadow-[0_4px_24px_rgba(6,62,66,0.06)]">
       {/* Header */}
-      <div className="mb-5 flex items-center gap-2 text-[#0F2942]">
-        <Sparkles size={18} className="text-[#F36F21]" />
+      <div className="mb-5 flex items-center gap-2 text-[var(--color-deep-ocean)]">
+        <Sparkles size={18} className="text-[var(--color-brand-orange)]" />
         <h3 className="text-base font-bold tracking-tight">{t("recent.title")}</h3>
       </div>
 
@@ -40,11 +40,12 @@ export function RecentPosts({ blogs, currentBlogId }: RecentPostsProps) {
             className="group flex gap-3.5 transition-all"
           >
             {/* Thumbnail */}
-            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[14px] bg-gray-100">
+            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[14px] bg-[#f0f6f3]">
               <AppImage
                 src={blog.imageUrl}
                 alt={blog.title}
                 fill
+                fallbackLogoClassName="!h-auto !w-[65%] !max-h-none"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                 sizes="80px"
               />
@@ -52,11 +53,11 @@ export function RecentPosts({ blogs, currentBlogId }: RecentPostsProps) {
 
             {/* Content */}
             <div className="flex-1 min-w-0 flex flex-col justify-center">
-              <div className="mb-1 flex items-center gap-1 text-[11px] font-bold text-[#F36F21]">
+              <div className="mb-1 flex items-center gap-1 text-[11px] font-bold text-[var(--color-ocean)]">
                 <Calendar size={11} strokeWidth={2.4} />
                 <span>Jan 15, 2025</span>
               </div>
-              <h4 className="line-clamp-2 text-xs sm:text-[13px] font-bold leading-snug text-[#0F2942] transition-colors group-hover:text-[#F36F21]">
+              <h4 className="line-clamp-2 text-xs sm:text-[13px] font-bold leading-snug text-[var(--color-deep-ocean)] transition-colors group-hover:text-[var(--color-ocean)]">
                 {blog.title}
               </h4>
             </div>

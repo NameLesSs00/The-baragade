@@ -27,12 +27,12 @@ export function QuantitySelector({
   const subtotal = count * unitPrice;
 
   return (
-    <div className="flex items-center justify-between rounded-2xl bg-slate-50 border border-slate-100 px-5 py-4">
+    <div className="flex items-center justify-between rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] px-5 py-4">
       {/* Label */}
       <div className="flex flex-col">
-        <span className="text-sm font-bold text-[#1E232A]">{label}</span>
+        <span className="text-sm font-bold text-[var(--color-deep-ocean)]">{label}</span>
         {sublabel && (
-          <span className="text-xs text-slate-400">{sublabel}</span>
+          <span className="text-xs text-[var(--color-muted)]">{sublabel}</span>
         )}
       </div>
 
@@ -49,13 +49,13 @@ export function QuantitySelector({
             type="button"
             onClick={onDecrement}
             disabled={count <= min}
-            className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xs transition-all hover:border-[#F36F21] hover:text-[#F36F21] active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#dfe9e6] bg-white text-[var(--color-deep-ocean)] shadow-xs transition-all hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:w-9"
             aria-label="Decrease quantity"
           >
             <Minus size={15} strokeWidth={2.5} />
           </button>
 
-          <span className="w-6 text-center text-base font-extrabold text-[#1E232A]">
+          <span className="w-6 text-center text-base font-extrabold text-[var(--color-deep-ocean)]">
             {count}
           </span>
 
@@ -63,7 +63,7 @@ export function QuantitySelector({
             type="button"
             onClick={onIncrement}
             disabled={count >= max}
-            className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-[#F36F21] text-white shadow-xs transition-all hover:bg-[#d95c12] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--color-ocean)] text-white shadow-xs transition-all hover:bg-[var(--color-ocean-hover)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
             aria-label="Increase quantity"
           >
             <Plus size={15} strokeWidth={2.5} />

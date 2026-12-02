@@ -12,23 +12,23 @@ export function BlogsPage() {
   const t = useTranslations("BlogsPage");
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#fdfcf9]">
       <BlogsHero />
 
-      <main className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-slate-500"
+          className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
         >
           <Link
             href="/"
-            className="transition-colors hover:text-[#F36F21]"
+            className="transition-colors hover:text-[#075c61]"
           >
             {t("breadcrumb.home")}
           </Link>
-          <span className="mx-2 text-slate-300">/</span>
-          <span className="font-semibold text-[#F36F21]">{t("breadcrumb.blogs")}</span>
+          <span className="mx-2 text-[#aabeba]">/</span>
+          <span className="font-semibold text-[#075c61]">{t("breadcrumb.blogs")}</span>
         </nav>
 
         {/* Blog Cards Grid */}

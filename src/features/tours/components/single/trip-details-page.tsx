@@ -46,7 +46,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
 
   if (!tripId) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center bg-[#FAFAFA]">
+      <div className="flex min-h-[50vh] items-center justify-center bg-[#fdfcf9]">
         <p className="text-xl font-semibold text-rose-500">Invalid trip URL</p>
       </div>
     );
@@ -54,21 +54,21 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
 
   if (isTripLoading && !trip) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#FAFAFA]">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F36F21] border-t-transparent" />
-        <p className="text-sm font-medium text-slate-500">Loading tour details...</p>
+      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#fdfcf9]">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--color-ocean)] border-t-transparent" />
+        <p className="text-sm font-medium text-[var(--color-muted)]">Loading tour details...</p>
       </div>
     );
   }
 
   if (tripError || !trip) {
     return (
-      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 bg-[#FAFAFA] px-4 text-center">
-        <p className="text-xl font-bold text-slate-800">Unable to load tour details</p>
-        <p className="text-sm text-slate-500">Please check your internet connection or try again.</p>
+      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 bg-[#fdfcf9] px-4 text-center">
+        <p className="text-xl font-bold text-[var(--color-deep-ocean)]">Unable to load tour details</p>
+        <p className="text-sm text-[var(--color-muted)]">Please check your internet connection or try again.</p>
         <button 
           onClick={() => window.location.reload()} 
-          className="rounded-full bg-[#F36F21] px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-[#d95c12] cursor-pointer"
+          className="cursor-pointer rounded-full bg-[var(--color-ocean)] px-6 py-2.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[var(--color-ocean-hover)]"
         >
           Try Again
         </button>
@@ -83,7 +83,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
   const destinationName = trip.destinationInfo?.name || "Hurghada";
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#fdfcf9]">
       <TripHeader tripName={trip.name} destinationName={destinationName} />
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-6 sm:px-6 lg:px-8">

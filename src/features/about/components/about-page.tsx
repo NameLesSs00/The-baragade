@@ -2,288 +2,239 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
 import { motion, type Variants } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { Compass, Euro, HeartHandshake, ShieldCheck } from "lucide-react";
 
-import type { AppLocale } from "@/src/i18n/locales";
-
-// Hero animations
 const heroContainerVariants: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
     },
   },
 };
 
 const heroItemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
 };
 
-const heroImageVariants: Variants = {
-  hidden: { opacity: 0, x: 50 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } },
-};
-
-// Section animations
-const sectionVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-
-const imageVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  show: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: "easeOut" } },
-};
-
-// Card animations
-const cardSlideLeft: Variants = {
-  hidden: { opacity: 0, x: -50 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-
-const cardSlideRight: Variants = {
-  hidden: { opacity: 0, x: 50 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-
-// Offer cards
-const offerContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
-
-const offerCardVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
-
-const offerItems = [
+const STORY_FEATURES = [
   {
-    key: "seaTrips",
-    image: "/AboutUs/vist.png",
+    icon: Compass,
+    title: "Local knowledge",
+    description: "Explore with people who know the Red Sea.",
   },
   {
-    key: "desertSafari",
-    image: "/AboutUs/camel.png",
+    icon: Euro,
+    title: "Clear prices",
+    description: "Compare experiences before you book.",
   },
   {
-    key: "historicalTours",
-    image: "/AboutUs/temp.png",
+    icon: ShieldCheck,
+    title: "Easy planning",
+    description: "Choose trips that suit your holiday.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Personal support",
+    description: "Ask about the details that matter to you.",
   },
 ] as const;
 
 export function AboutPage() {
-  const locale = useLocale() as AppLocale;
   const t = useTranslations("AboutPage");
 
   return (
-    <>
-      <section className="relative overflow-hidden bg-[#004b61]">
-        <div className="relative mx-auto flex h-[135px] w-full max-w-[1440px] items-center justify-between overflow-hidden px-4 sm:h-[210px] sm:px-10 lg:h-[292px] lg:px-[100px]">
+    <div className="bg-[#fdfcf9] text-[#123739]">
+      {/* ─── 1. Full-Bleed Hero (matching Trips & Experiences heroes) ─── */}
+      <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
+        <Image
+          src="/AboutUs/about-hero.webp"
+          alt={t("hero.imageAlt")}
+          fill
+          priority
+          className="object-cover object-[right_75%]"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#063438]/85 via-[#063438]/55 to-[#063438]/20 sm:from-[#063438]/80 sm:via-[#063438]/45 sm:to-transparent" />
+
+        <div className="absolute inset-0 mx-auto flex w-full max-w-[1392px] flex-col justify-center px-5 sm:px-8 lg:px-12">
           <motion.div
             variants={heroContainerVariants}
             initial="hidden"
             animate="show"
-            className="relative z-10 min-w-0 max-w-[220px] sm:max-w-[520px] lg:max-w-[560px]"
+            className="max-w-[760px] text-left"
           >
-            <motion.p
-              variants={heroItemVariants}
-              className="font-montez text-[14px] font-normal leading-[150%] text-[var(--color-faq-accent)] sm:text-[28px] lg:text-[36px]"
-            >
-              {t("hero.subtitle")}
-            </motion.p>
             <motion.h1
               variants={heroItemVariants}
-              className="mt-1 max-w-[210px] text-[17px] font-bold leading-[130%] text-white sm:max-w-[470px] sm:text-[28px] lg:mt-5 lg:max-w-[560px] lg:text-[34px]"
+              className="font-heading text-2xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.15] text-white tracking-tight drop-shadow-sm"
             >
               {t("hero.title")}
             </motion.h1>
+
+            <motion.p
+              variants={heroItemVariants}
+              className="mt-3.5 text-sm sm:text-base lg:text-lg font-normal leading-relaxed text-[#e2eeeb]/95 max-w-[620px]"
+            >
+              {t("hero.description")}
+            </motion.p>
           </motion.div>
-
-          <Image
-            src="/AboutUs/Vector.png"
-            alt=""
-            width={993}
-            height={481}
-            aria-hidden="true"
-            unoptimized
-            className="pointer-events-none absolute left-[38%] top-[6px] hidden w-[330px] opacity-95 sm:block sm:left-[36%] sm:top-[10px] sm:w-[520px] lg:left-[34%] lg:top-[68px] lg:w-[620px]"
-          />
-
-          <motion.img
-            src="/AboutUs/HeroAboutUs.png"
-            alt={t("hero.imageAlt")}
-            variants={heroImageVariants}
-            initial="hidden"
-            animate="show"
-            className="absolute bottom-0 right-0 h-[135px] w-auto sm:right-12 sm:h-[210px] lg:right-[165px] lg:h-[292px]"
-          />
         </div>
       </section>
 
-      <section className="bg-white px-4 pb-12 pt-4 sm:px-8 sm:pb-16 lg:px-0 lg:pb-[42px] lg:pt-[58px]">
-        <div className="mx-auto w-full max-w-[1240px]">
+      {/* ─── 2. Breadcrumb + Our Story & Local Expertise Split ─── */}
+      <section className="pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-[112px]">
+        <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 text-center text-[12px] leading-[160%] text-[#8d929b] lg:mb-[58px] lg:text-sm"
+            className="mb-10 sm:mb-14 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
           >
-            <Link href="/" className="transition-colors hover:text-[var(--color-ocean)]">
+            <Link href="/" className="transition-colors hover:text-[#075c61]">
               {t("breadcrumb.home")}
             </Link>
-            <span> &gt; </span>
-            <span className="font-medium text-[var(--color-ocean)]">
+            <span className="mx-2 text-[#aabeba]">/</span>
+            <span className="font-semibold text-[#075c61]">
               {t("breadcrumb.about")}
             </span>
           </nav>
 
-          <motion.div
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            className="min-w-0 space-y-4 lg:space-y-[26px]"
-          >
-            <h2 className="break-words text-[24px] font-bold leading-[130%] text-[#16181e] sm:text-[30px] lg:text-[34px]">
-              {t("intro.title")}
-            </h2>
-            <p className="max-w-[1240px] break-words text-[16px] font-normal leading-[160%] text-[var(--color-muted)] lg:text-[18px]">
-              {t("intro.description")}
-            </p>
-          </motion.div>
-
-          <div className="mt-10 grid items-start gap-9 lg:mt-[30px] lg:grid-cols-[455px_1fr] lg:gap-[74px]">
-            <motion.div
-              variants={imageVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-100px" }}
-              className="flex justify-center lg:justify-start"
-            >
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-[85px]">
+            {/* Left Asymmetric Photo */}
+            <div className="relative h-[320px] sm:h-[400px] lg:h-[530px] w-full overflow-hidden rounded-[24px_65px_24px_24px] lg:rounded-[32px_90px_32px_32px] bg-[#16656b]">
               <Image
-                src="/AboutUs/ImageAboutus.png"
+                src="/AboutUs/about-story.webp"
                 alt={t("company.imageAlt")}
-                width={520}
-                height={520}
-                className="h-auto w-[270px] sm:w-[390px] lg:w-[455px]"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
-            </motion.div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#052e38]/45 via-transparent to-transparent"
+              />
+              <div className="absolute bottom-5 left-5 right-5 text-[13px] font-medium text-white drop-shadow">
+                Explore the Red Sea at your own pace.
+              </div>
+            </div>
 
-            <div className="min-w-0 space-y-7 lg:max-w-[705px]">
-              <motion.div
-                variants={sectionVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-100px" }}
-                className="space-y-4"
-              >
-                <h2 className="break-words text-[24px] font-bold leading-[130%] text-[#16181e] sm:text-[30px] lg:text-[34px]">
-                  {t("company.title")}
-                </h2>
-                <p className="break-words text-[16px] font-normal leading-[160%] text-[var(--color-muted)] lg:text-[19px]">
-                  {t("company.description.part1")}
-                  <br />
-                  {t("company.description.part2")}
-                </p>
-              </motion.div>
+            {/* Right Copy + 2x2 Feature Grid */}
+            <div>
+              <div className="mb-4 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
+                <span className="h-0.5 w-[17px] rounded-lg bg-[#efa153]" />
+                <span>{t("company.title")}</span>
+              </div>
 
-              <motion.div
-                variants={cardSlideLeft}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-100px" }}
-                className="min-w-0 rounded-[14px] bg-[#f5fbff] px-5 py-5 sm:px-6 lg:px-8 lg:py-6"
-              >
-                <h3 className="break-words text-[22px] font-bold leading-[130%] text-[var(--color-deep-ocean)] sm:text-[28px] lg:text-[34px]">
-                  {t("mission.title")}
-                </h3>
-                <div className="mt-2 h-[5px] w-[94px] bg-[#d9d9d9]" />
-                <p className="mt-7 break-words text-[16px] font-normal leading-[160%] text-[var(--color-muted)] sm:text-[19px] lg:text-[25px]">
-                  {t("mission.description")}
-                </p>
-              </motion.div>
+              <h2 className="font-heading text-[clamp(32px,3.7vw,50px)] font-extrabold leading-[1.14] tracking-[-0.055em] text-[#123739]">
+                {t("intro.title")}
+              </h2>
 
-              <motion.div
-                variants={cardSlideRight}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-100px" }}
-                className="min-w-0 rounded-[14px] bg-[#f5fbff] px-5 py-5 sm:px-6 lg:px-8 lg:py-6"
-              >
-                <h3 className="break-words text-[22px] font-bold leading-[130%] text-[var(--color-deep-ocean)] sm:text-[28px] lg:text-[34px]">
-                  {t("vision.title")}
-                </h3>
-                <div className="mt-2 h-[5px] w-[94px] bg-[#d9d9d9]" />
-                <p className="mt-7 break-words text-[16px] font-normal leading-[160%] text-[var(--color-muted)] sm:text-[19px] lg:text-[25px]">
-                  {t("vision.description")}
-                </p>
-              </motion.div>
+              <p className="mt-5 text-base sm:text-[17px] leading-[1.65] text-[#607476]">
+                {t("company.description.part1")}
+              </p>
+              <p className="mt-4 text-base sm:text-[17px] leading-[1.65] text-[#607476]">
+                {t("company.description.part2")}
+              </p>
+
+              {/* 2x2 Feature Grid */}
+              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-[27px]">
+                {STORY_FEATURES.map((feat) => {
+                  const Icon = feat.icon;
+                  return (
+                    <div key={feat.title} className="flex items-start gap-3.5">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#e7f3f0] text-[#075c61]">
+                        <Icon size={20} strokeWidth={2} />
+                      </span>
+                      <div>
+                        <b className="block text-base font-bold text-[#123739]">
+                          {feat.title}
+                        </b>
+                        <small className="text-sm text-[#607476]">
+                          {feat.description}
+                        </small>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="relative min-h-[376px] overflow-hidden bg-white px-4 pt-[34px] sm:min-h-[430px] sm:px-8 sm:pt-[58px] lg:min-h-[470px] lg:px-0 lg:pt-[76px]">
-        <Image
-          src="/AboutUs/worldAboutus.png"
-          alt=""
-          width={1920}
-          height={470}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-8 h-auto w-[640px] max-w-none -translate-x-1/2 opacity-95 sm:inset-x-0 sm:top-0 sm:h-full sm:w-full sm:translate-x-0 sm:object-cover sm:object-center"
-        />
-        <div className="relative mx-auto w-full max-w-[1240px]">
-          <motion.h2
-            variants={sectionVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            className="text-center text-[24px] font-bold leading-[130%] text-[#2b2d31] sm:text-[30px] lg:text-[34px]"
-          >
-            {t("offers.title")}
-          </motion.h2>
+      {/* ─── 3. Mission & Vision Band (#f0f6f3) ─── */}
+      <section className="bg-[#f0f6f3] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            {/* Mission Card */}
+            <div className="rounded-[22px] border border-[#dfe9e6] bg-white p-7 sm:p-10">
+              <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
+                <span className="h-0.5 w-[17px] rounded-lg bg-[#efa153]" />
+                <span>Purpose</span>
+              </div>
+              <h3 className="font-heading text-2xl sm:text-[32px] font-extrabold tracking-[-0.04em] text-[#123739]">
+                {t("mission.title")}
+              </h3>
+              <p className="mt-4 text-base sm:text-[17px] leading-[1.7] text-[#607476]">
+                {t("mission.description")}
+              </p>
+            </div>
 
-          <motion.div
-            variants={offerContainerVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            className="mt-[38px] grid grid-cols-3 gap-2 sm:mt-[62px] sm:gap-8 lg:mt-[78px]"
-          >
-            {offerItems.map((item) => (
-              <motion.article
-                key={item.key}
-                variants={offerCardVariants}
-                className="mx-auto flex min-w-0 max-w-[255px] flex-col items-center text-center"
-              >
-                <Image
-                  src={item.image}
-                  alt=""
-                  width={125}
-                  height={128}
-                  aria-hidden="true"
-                  unoptimized
-                  className="h-auto w-[68px] sm:w-[100px] lg:w-[125px]"
-                />
-                <h3 className="mt-3 min-h-[34px] break-words text-[13px] font-bold leading-[130%] text-[#2d2f34] sm:min-h-0 sm:text-base lg:text-lg">
-                  {t(`offers.items.${item.key}.title`)}
-                </h3>
-                <p className="mt-2 max-w-[96px] break-words text-[10px] font-normal leading-[135%] text-[#3e424a] sm:mt-3 sm:max-w-[170px] sm:text-sm lg:max-w-[210px] lg:text-base lg:leading-[130%]">
-                  {t(`offers.items.${item.key}.description`)}
-                </p>
-              </motion.article>
-            ))}
-          </motion.div>
+            {/* Vision Card */}
+            <div className="rounded-[22px] border border-[#dfe9e6] bg-white p-7 sm:p-10">
+              <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
+                <span className="h-0.5 w-[17px] rounded-lg bg-[#075c61]" />
+                <span>Direction</span>
+              </div>
+              <h3 className="font-heading text-2xl sm:text-[32px] font-extrabold tracking-[-0.04em] text-[#123739]">
+                {t("vision.title")}
+              </h3>
+              <p className="mt-4 text-base sm:text-[17px] leading-[1.7] text-[#607476]">
+                {t("vision.description")}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
-    </>
+
+      {/* ─── 4. Pre-Footer Teal CTA Banner ─── */}
+      <section className="py-14 sm:py-16 pb-4">
+        <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
+          <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] bg-[#075c61] px-6 py-9 text-white sm:px-12 sm:py-12 lg:flex-row lg:items-center">
+            <div className="relative z-10">
+              <h2 className="font-heading max-w-[650px] text-[clamp(28px,3vw,46px)] font-extrabold leading-[1.15] tracking-[-0.05em]">
+                One holiday. A world of adventures.
+              </h2>
+              <p className="mt-3 text-base text-[#c9e3df]">
+                Find the experience that makes your Red Sea getaway unforgettable.
+              </p>
+            </div>
+
+            <Link
+              href="/trips"
+              className="relative z-10 inline-flex min-h-[52px] shrink-0 items-center gap-3 rounded-full bg-[#efa153] px-[25px] py-[14px] text-[15px] font-bold text-[#123739] transition-all hover:bg-[#ffc080] hover:-translate-y-px"
+            >
+              <span>Find your tour</span>
+              <span className="text-xl leading-none" aria-hidden="true">→</span>
+            </Link>
+
+            {/* Sailboat Sketch SVG */}
+            <svg
+              className="pointer-events-none absolute -bottom-7 right-0 lg:right-[225px] w-[240px] text-[#a6d8d1] opacity-20"
+              viewBox="0 0 240 160"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 110c19-22 38 22 57 0s38 22 57 0 38 22 57 0 38 22 57 0M8 139c19-22 38 22 57 0s38 22 57 0 38 22 57 0M69 92h106l-15 16H85L69 92zM116 17v73m0-73L76 83h40m6-57 40 57h-40" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

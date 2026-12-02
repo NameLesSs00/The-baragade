@@ -11,16 +11,16 @@ export function TripsBreadcrumb() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-slate-500"
+      className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
     >
       <Link
         href="/"
-        className="transition-colors hover:text-[#F36F21]"
+        className="transition-colors hover:text-[#075c61]"
       >
         {t("home")}
       </Link>
-      <span className="mx-2 text-slate-300">/</span>
-      <span className="font-semibold text-[#F36F21]">{t("explore")}</span>
+      <span className="mx-2 text-[#aabeba]">/</span>
+      <span className="font-semibold text-[#075c61]">{t("explore")}</span>
     </nav>
   );
 }

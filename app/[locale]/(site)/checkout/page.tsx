@@ -18,22 +18,22 @@ function CheckoutContent() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-[75vh] bg-[#FAFAFA] flex flex-col justify-center">
+      <div className="flex min-h-[75vh] flex-col justify-center bg-[#fdfcf9]">
         <div className="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
-          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl bg-orange-50 text-[#F36F21] border border-orange-100 shadow-xs">
+          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-[#dfe9e6] bg-[#f0f6f3] text-[var(--color-ocean)] shadow-xs">
             <ShoppingBag size={44} strokeWidth={1.75} />
           </div>
 
-          <h1 className="mb-3 text-2xl sm:text-3xl font-extrabold text-[#1E232A]">
+          <h1 className="mb-3 text-2xl font-extrabold text-[var(--color-deep-ocean)] sm:text-3xl">
             {t("title")}
           </h1>
-          <p className="mb-8 text-sm sm:text-base leading-relaxed text-slate-500 max-w-md">
+          <p className="mb-8 max-w-md text-sm leading-relaxed text-[var(--color-muted)] sm:text-base">
             {t("description")}
           </p>
 
           <Link
             href={`/${locale}/trips`}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#F36F21] px-8 py-4 font-bold text-white shadow-lg shadow-orange-500/25 transition-all hover:bg-[#d95c12] active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[var(--color-ocean)] px-8 py-4 font-bold text-white shadow-lg shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.98]"
           >
             <span>{t("cta")}</span>
             <ArrowRight size={16} />
@@ -44,38 +44,38 @@ function CheckoutContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pb-24">
+    <div className="min-h-screen bg-[#fdfcf9] pb-24">
       {/* Top Breadcrumb Navigation */}
-      <nav className="border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-30 py-3.5 shadow-2xs" aria-label="Breadcrumb">
+      <nav className="sticky top-0 z-30 border-b border-[#dfe9e6] bg-white/85 py-3.5 shadow-2xs backdrop-blur-md" aria-label="Breadcrumb">
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500">
+          <div className="flex items-center gap-2 text-xs font-medium text-[var(--color-muted)] sm:text-sm">
             <Link
               href="/"
-              className="flex items-center gap-1.5 transition-colors hover:text-[#F36F21]"
+              className="flex items-center gap-1.5 transition-colors hover:text-[var(--color-ocean)]"
             >
-              <Home size={14} className="text-slate-400" />
+              <Home size={14} className="text-[#8ba9a5]" />
               <span>Home</span>
             </Link>
             
-            <ChevronRight size={14} className="text-slate-300" />
+            <ChevronRight size={14} className="text-[#b4d3ce]" />
             
             <Link
               href={`/${locale}/cart`}
-              className="transition-colors hover:text-[#F36F21]"
+              className="transition-colors hover:text-[var(--color-ocean)]"
             >
               Cart
             </Link>
             
-            <ChevronRight size={14} className="text-slate-300" />
+            <ChevronRight size={14} className="text-[#b4d3ce]" />
 
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-[var(--color-deep-ocean)]">
               Checkout &amp; Confirmation
             </span>
           </div>
 
           <Link
             href={`/${locale}/cart`}
-            className="text-xs font-semibold text-slate-600 hover:text-[#F36F21] transition-colors"
+            className="text-xs font-semibold text-[var(--color-muted)] transition-colors hover:text-[var(--color-ocean)]"
           >
             ← Back to Cart
           </Link>
@@ -85,13 +85,13 @@ function CheckoutContent() {
       <main className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-8">
         {/* Title Header */}
         <div className="mb-8 flex flex-col gap-1.5">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#F36F21]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-ocean)]">
             Step 2 of 2
           </span>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1E232A]">
+          <h1 className="text-2xl font-extrabold text-[var(--color-deep-ocean)] sm:text-3xl lg:text-4xl">
             Complete Your Reservation
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[var(--color-muted)]">
             Enter your details below to secure your excursion with free cancellation.
           </p>
         </div>

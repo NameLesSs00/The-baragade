@@ -28,13 +28,13 @@ export function TableOfContents({ sections, activeSection }: TableOfContentsProp
   }
 
   return (
-    <div className="rounded-2xl bg-white border border-gray-100 p-5 shadow-xs">
-      <h3 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+    <div className="rounded-2xl border border-[#dfe9e6] bg-white p-5 shadow-xs">
+      <h3 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
         {t("title")}
       </h3>
 
       <nav aria-label="Table of Contents">
-        <ul className="space-y-1 border-l-2 border-gray-100">
+        <ul className="space-y-1 border-l-2 border-[#dfe9e6]">
           {/* Introduction */}
           <li>
             <button
@@ -42,8 +42,8 @@ export function TableOfContents({ sections, activeSection }: TableOfContentsProp
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className={`block w-full -ml-[2px] border-l-2 pl-3 py-1 text-left text-xs sm:text-[13px] transition-colors cursor-pointer ${
                 activeSection === null
-                  ? "border-[#F36F21] font-bold text-[#F36F21]"
-                  : "border-transparent text-slate-600 hover:text-slate-900"
+                  ? "border-[var(--color-ocean)] font-bold text-[var(--color-ocean)]"
+                  : "border-transparent text-[var(--color-muted)] hover:text-[var(--color-deep-ocean)]"
               }`}
             >
               <span className="line-clamp-1">{t("intro")}</span>
@@ -60,8 +60,8 @@ export function TableOfContents({ sections, activeSection }: TableOfContentsProp
                   onClick={() => scrollToSection(section.id)}
                   className={`block w-full -ml-[2px] border-l-2 pl-3 py-1 text-left text-xs sm:text-[13px] transition-colors cursor-pointer ${
                     isActive
-                      ? "border-[#F36F21] font-bold text-[#F36F21]"
-                      : "border-transparent text-slate-600 hover:text-slate-900"
+                      ? "border-[var(--color-ocean)] font-bold text-[var(--color-ocean)]"
+                      : "border-transparent text-[var(--color-muted)] hover:text-[var(--color-deep-ocean)]"
                   }`}
                 >
                   <span className="line-clamp-1">

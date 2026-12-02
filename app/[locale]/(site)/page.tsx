@@ -4,9 +4,8 @@ import { HeroSection } from "@/src/features/hero/components/hero-section";
 import { ToursSection } from "@/src/features/tours/components/tours-section";
 import { BlogsSection } from "@/src/features/blogs/components/blogs-section";
 import { HomeGallerySection } from "@/src/features/gallery/components/home-gallery-section";
-import { WhyUsSection } from "@/src/features/why-us/components/why-us-section";
 import { CtaSection } from "@/src/features/cta/components/cta-section";
-import { ReviewsSection } from "@/src/features/reviews/components/reviews-section";
+import { HomeReviewsSection } from "@/src/features/tours/components/home-reviews-section";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -51,11 +50,10 @@ export default function Home() {
       <HeroSection />
       <CategoriesSection />
       <ToursSection />
-      <WhyUsSection />
       <HomeGallerySection />
       <BlogsSection />
-      <ReviewsSection />
       <FaqSection />
+      <HomeReviewsSection />
       <CtaSection />
     </>
   );

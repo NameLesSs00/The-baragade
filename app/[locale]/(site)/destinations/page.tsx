@@ -1,17 +1,5 @@
-import { DestinationsPage } from "@/src/features/destinations/components/destinations-page";
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Destinations - Discover Egypt's Best Travel Spots",
-  description:
-    "Explore Egypt's top destinations with Zabaragedae. From the Red Sea to Luxor, discover where to go and what to see. Create memories together in Egypt's most beautiful locations.",
-  openGraph: {
-    title: "Egypt Destinations | Zabaragedae",
-    description:
-      "Discover Egypt's best destinations - beaches, pyramids, ancient temples, and more.",
-  },
-};
-
-export default function Page() {
-  return <DestinationsPage />;
+export default function DestinationsRedirectPage() {
+  redirect("/experiences");
 }

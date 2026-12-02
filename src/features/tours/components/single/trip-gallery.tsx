@@ -18,7 +18,7 @@ export function TripGallery({ images }: TripGalleryProps) {
 
   if (!images || images.length === 0 || !activeImage) {
     return (
-      <div className="mb-8 flex h-[350px] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-100 shadow-sm sm:h-[450px]">
+      <div className="mb-8 flex h-[350px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#dfe9e6] bg-white shadow-sm sm:h-[450px]">
         <LogoPlaceholder fill={false} className="size-full" />
       </div>
     );
@@ -48,7 +48,7 @@ export function TripGallery({ images }: TripGalleryProps) {
       <>
         <div
           onClick={() => handleOpenLightbox(activeImage)}
-          className="group relative mb-8 h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-slate-100 shadow-sm sm:h-[450px] lg:h-[520px]"
+          className="group relative mb-8 h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#dfe9e6] shadow-sm sm:h-[450px] lg:h-[520px]"
         >
           <AppImage
             src={activeImage.imageUrl}
@@ -59,7 +59,7 @@ export function TripGallery({ images }: TripGalleryProps) {
             sizes="(max-width: 1440px) 100vw, 1440px"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-all group-hover:bg-[#F36F21]">
+          <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-all group-hover:bg-[var(--color-ocean)]">
             <Maximize2 size={13} />
             <span>View Fullscreen</span>
           </div>
@@ -88,7 +88,7 @@ export function TripGallery({ images }: TripGalleryProps) {
         {/* Main Active Image Showcase (Click to zoom/view lightbox) */}
         <div
           onClick={() => handleOpenLightbox(activeImage)}
-          className="group relative h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-slate-100 shadow-sm sm:h-[420px] lg:h-full lg:flex-[2.2]"
+          className="group relative h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#dfe9e6] shadow-sm sm:h-[420px] lg:h-full lg:flex-[2.2]"
           title="Click to view full image in lightbox"
         >
           <AppImage
@@ -102,14 +102,14 @@ export function TripGallery({ images }: TripGalleryProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
 
           {/* Top Feature Pill */}
-          <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-md backdrop-blur-md">
-            <Sparkles size={14} className="text-[#F36F21]" />
+          <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[var(--color-deep-ocean)] shadow-md backdrop-blur-md">
+            <Sparkles size={14} className="text-[var(--color-brand-orange)]" />
             <span>Verified Experience</span>
           </div>
 
           {/* Bottom Controls: Photo Count + Click to Zoom Pill */}
           <div className="absolute bottom-4 right-4 flex items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-all group-hover:bg-[#F36F21]">
+            <div className="flex items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-all group-hover:bg-[var(--color-ocean)]">
               <Maximize2 size={13} />
               <span className="hidden sm:inline">Click to Zoom</span>
             </div>
@@ -131,8 +131,8 @@ export function TripGallery({ images }: TripGalleryProps) {
                 key={img.id}
                 className={`group relative h-20 sm:h-24 lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border transition-all cursor-pointer focus:outline-none ${
                   isSelected
-                    ? "ring-2 ring-[#F36F21] ring-offset-2 border-transparent shadow-md"
-                    : "border-slate-100 opacity-85 hover:opacity-100 hover:shadow-sm"
+                    ? "ring-2 ring-[var(--color-ocean)] ring-offset-2 border-transparent shadow-md"
+                    : "border-[#dfe9e6] opacity-85 hover:opacity-100 hover:shadow-sm"
                 }`}
                 onClick={() => {
                   setActiveImage(img);

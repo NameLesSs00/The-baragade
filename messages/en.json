@@ -98,30 +98,6 @@
                                 "loading":  "Loading popular destinations...",
                                 "exploreTrips":  "Explore Trips"
                             },
-    "WhyUs":  {
-                  "eyebrow":  "WHY CHOOSE SAFARI HURGHADA",
-                  "titlePrefix":  "More Than a Trip — A Better",
-                  "titleHighlight":  "Experience",
-                  "subtitle":  "Here\u0027s why travelers choose us for their adventures in Hurghada.",
-                  "features":  {
-                                   "localExperts":  {
-                                                        "title":  "Local Experts",
-                                                        "description":  "A friendly, experienced team who know Hurghada inside out."
-                                                    },
-                                   "handpicked":  {
-                                                      "title":  "Handpicked Trips",
-                                                      "description":  "Carefully selected experiences for all travel styles and ages."
-                                                  },
-                                   "support":  {
-                                                   "title":  "Fast Support",
-                                                   "description":  "Quick and helpful assistance before, during, and after your trip."
-                                               },
-                                   "value":  {
-                                                 "title":  "Great Value",
-                                                 "description":  "Top experiences at fair, local prices — no hidden fees."
-                                             }
-                               }
-              },
     "Gallery":  {
                     "eyebrow":  "Postcards from Egypt",
                     "titlePrefix":  "See what adventure",
@@ -210,30 +186,30 @@
                },
     "DestinationsPage":  {
                              "hero":  {
-                                          "subtitle":  "From the turquoise waters of Hurghada and the Red Sea to the timeless wonders of Cairo, Luxor, and Aswan — discover your next unforgettable journey.",
-                                          "title":  "Explore Egypt\u0027s Most Iconic Destinations",
-                                          "imageAlt":  "Egypt travel destinations"
+                                          "subtitle":  "From turquoise island escapes in Hurghada to the ancient wonders of Luxor, Cairo, and Aswan — choose the kind of day you want to remember with Zabargad.",
+                                          "title":  "Experiences Across the Red Sea & Egypt",
+                                          "imageAlt":  "Red Sea boat excursion in Hurghada"
                                       },
                              "breadcrumb":  {
                                                 "home":  "Home",
-                                                "destinations":  "Destinations"
+                                                "destinations":  "Experiences"
                                             },
                              "card":  {
                                           "trips":  "{count} Trips",
                                           "tripsSingular":  "{count} Trip",
-                                          "destinationAlt":  "{name} destination",
+                                          "destinationAlt":  "{name} experience",
                                           "exploreTours":  "Explore Tours"
                                       }
                          },
     "TripsPage":  {
                       "hero":  {
-                                   "subtitle":  "From Red Sea snorkeling, scuba diving, and desert safaris to timeless historical journeys across Cairo, Luxor, and Aswan — book your next adventure today.",
-                                   "title":  "Unforgettable Egypt Tours \u0026 Excursions",
-                                   "imageAlt":  "Egypt tours and pyramids landscape"
+                                   "subtitle":  "Browse our curated collection of sea trips, desert safaris, scuba diving, and cultural day tours from Hurghada with clear pricing and local guides.",
+                                   "title":  "All Hurghada Tours & Egypt Excursions",
+                                   "imageAlt":  "Red Sea and Egypt excursions with Zabargad"
                                },
                       "breadcrumb":  {
                                          "home":  "Home",
-                                         "explore":  "Tours"
+                                         "explore":  "All tours"
                                      },
                       "toolbar":  {
                                       "tripsFound":  "{count} Trips Found",
@@ -269,9 +245,9 @@
                   },
     "GalleryPage":  {
                         "hero":  {
-                                     "title":  "Capturing Egypt Through Our Travelers\u0027 Eyes",
-                                     "subtitle":  "From the timeless golden pyramids of Giza and ancient temples of Luxor to the vibrant coral reefs of Hurghada — explore real, unfiltered memories captured across our unforgettable Egyptian adventures.",
-                                     "imageAlt":  "Panoramic view of the majestic Pyramids of Giza under a clear Egyptian sky"
+                                     "title":  "Postcards & Moments from the Red Sea",
+                                     "subtitle":  "From turquoise island escapes in Hurghada to golden desert sunsets and timeless temples — explore real moments from our Zabargad excursions.",
+                                     "imageAlt":  "Red Sea underwater and island moments with Zabargad"
                                  },
                         "breadcrumb":  {
                                            "home":  "Home",
@@ -285,13 +261,13 @@
                     },
     "BlogsPage":  {
                       "hero":  {
-                                   "subtitle":  "Discover handpicked travel stories, insider Hurghada tips, desert safari guides, and Red Sea adventures crafted by local experts.",
-                                   "title":  "Inspiring Stories \u0026 Local Guides for Egypt",
-                                   "imageAlt":  "Zabaragedae Travel Stories \u0026 Guides"
+                                   "subtitle":  "Ideas, helpful tips, and destination guides from Zabargad to help you make the most of your time in Hurghada and Egypt.",
+                                   "title":  "Travel Guide & Red Sea Stories",
+                                   "imageAlt":  "Zabargad Travel Guide and Red Sea Stories"
                                },
                       "breadcrumb":  {
                                          "home":  "Home",
-                                         "blogs":  "Blogs"
+                                         "blogs":  "Travel guide"
                                      },
                       "search":  {
                                      "placeholder":  "Search"
@@ -312,48 +288,49 @@
                   },
     "AboutPage":  {
                       "hero":  {
-                                   "subtitle":  "Our Story",
-                                   "title":  "Discover Egypt with People Who Know It Best",
-                                   "imageAlt":  "Airplane window view above the clouds"
+                                   "subtitle":  "Our Story · Zabargad",
+                                   "title":  "Discover Egypt with people who know it best.",
+                                   "description":  "From crystal-clear Red Sea island escapes to golden desert safaris and ancient temples, Zabargad brings Hurghada\u0027s most memorable experiences together in one place.",
+                                   "imageAlt":  "Red Sea boat excursion in Hurghada"
                                },
                       "breadcrumb":  {
                                          "home":  "Home",
-                                         "about":  "About Us"
+                                         "about":  "About us"
                                      },
                       "intro":  {
-                                    "title":  "Your Journey Begins With Us",
-                                    "description":  "We create unforgettable travel experiences that bring you closer to the heart of Egypt. From crystal-clear Red Sea adventures and thrilling desert safaris to iconic historical landmarks and scenic Nile cruises, every journey is carefully designed to inspire, excite, and leave you with memories that last a lifetime."
+                                    "title":  "More than a tour. It\u0027s your holiday.",
+                                    "description":  "We bring together Hurghada\u0027s best-loved experiences in one place. From your first question to choosing the right excursion, our aim is to make exploring Egypt simple, transparent, and unforgettable."
                                 },
                       "company":  {
-                                      "title":  "About Our Company",
-                                      "imageAlt":  "Egypt travel collage",
+                                      "title":  "Your local adventure partner",
+                                      "imageAlt":  "Travellers enjoying the Red Sea",
                                       "description":  {
-                                                          "part1":  "We believe that travel is more than just visiting places it\u0027s about stories, moments, and memories that last a lifetime.",
-                                                          "part2":  "Our team is made up of local experts and travel enthusiasts who know every hidden gem, every perfect timing, and every detail that turns a trip into an experience."
+                                                          "part1":  "Travel is more than ticking off landmarks — it is about unhurried moments on turquoise water, warm Bedouin hospitality in the desert, and stories you carry home.",
+                                                          "part2":  "Our local team in Hurghada knows the reefs, desert tracks, and historical routes firsthand, so every trip is timed and organised with care."
                                                       }
                                   },
                       "mission":  {
                                       "title":  "Our Mission",
-                                      "description":  "To provide authentic, safe, and inspiring travel experiences that allow every visitor to explore Egypt with confidence, comfort, and unforgettable memories."
+                                      "description":  "To deliver authentic, safe, and thoughtfully organised Red Sea and Egypt excursions with clear pricing and genuine local care."
                                   },
                       "vision":  {
                                      "title":  "Our Vision",
-                                     "description":  "To become Egypt\u0027s most trusted travel platform by connecting travelers with extraordinary destinations, exceptional service, and meaningful cultural experiences."
+                                     "description":  "To be the Red Sea\u0027s most trusted local excursion partner — connecting curious travellers with unforgettable sea, desert, and cultural journeys."
                                  },
                       "offers":  {
-                                     "title":  "What We Offer?",
+                                     "title":  "What we offer",
                                      "items":  {
                                                    "seaTrips":  {
-                                                                    "title":  "Sea Trips",
-                                                                    "description":  "Snorkeling, islands, crystal-clear waters, and relaxation."
+                                                                    "title":  "Sea Trips & Islands",
+                                                                    "description":  "Snorkeling, island escapes, crystal-clear waters, and full-day boat relaxation."
                                                                 },
                                                    "desertSafari":  {
-                                                                        "title":  "Desert Safari",
-                                                                        "description":  "Adventure, culture, and unforgettable desert views"
+                                                                        "title":  "Desert Safaris",
+                                                                        "description":  "Quad biking, dune buggies, Bedouin villages, and sunset desert views."
                                                                     },
                                                    "historicalTours":  {
                                                                            "title":  "Historical Tours",
-                                                                           "description":  "Explore Egypt\u0027s ancient wonders with expert guides"
+                                                                           "description":  "Explore Luxor, Cairo, and Egypt\u0027s ancient wonders with licensed Egyptologists."
                                                                        }
                                                }
                                  }

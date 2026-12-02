@@ -6,13 +6,19 @@ import type { SubmitReviewFormValues } from "./types";
 
 const reviewsQueryKey = ["public", "reviews-project"] as const;
 
-export function usePublicReviewsQuery(params: {
-  pageNumber: number;
-  pageSize: number;
-}) {
+export function usePublicReviewsQuery(
+  params: {
+    pageNumber: number;
+    pageSize: number;
+  },
+  enabled: boolean = true,
+) {
   return useQuery({
     queryKey: [...reviewsQueryKey, params],
     queryFn: () => getPublicReviews(params),
+    enabled,
+    retry: 1,
+    staleTime: 60000, // 1 minute
   });
 }
 

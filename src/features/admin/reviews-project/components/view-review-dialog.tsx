@@ -20,26 +20,27 @@ export function ViewReviewDialog({ review, onClose }: ViewReviewDialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#123739]/45 p-4 backdrop-blur-[2px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="w-full max-w-2xl rounded-lg bg-white p-6 shadow-xl">
+      <div className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-5 shadow-2xl sm:p-6">
         <div className="mb-4 flex items-start justify-between">
           <div>
-            <h3 className="text-xl font-semibold text-gray-900">
+            <h3 className="text-xl font-bold text-[var(--color-deep-ocean)]">
               Review Details
             </h3>
-            <p className="mt-1 text-sm text-gray-500">
-              ID: {review.id}
+            <p className="mt-1 text-sm font-medium text-[var(--color-muted)]">
+              Review #{review.id}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            aria-label="Close review"
+            className="grid size-9 place-items-center rounded-lg border border-black/10 text-[var(--color-muted)] transition hover:bg-[#f0f7fb] hover:text-[var(--color-deep-ocean)]"
           >
             <X className="h-5 w-5" />
           </button>

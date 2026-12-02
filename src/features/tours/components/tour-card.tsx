@@ -104,7 +104,7 @@ export function TourCard({ trip }: TourCardProps) {
             <Heart
               className={`size-[18px] transition-colors ${
                 mounted && isSaved
-                  ? "fill-[#efa153] text-[#efa153]"
+                  ? "fill-red-500 text-red-500"
                   : "text-white fill-none stroke-[2.1]"
               }`}
             />

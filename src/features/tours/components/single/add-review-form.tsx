@@ -54,9 +54,9 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
   };
 
   return (
-    <div className="rounded-2xl bg-slate-50/60 p-6 sm:p-7 border border-slate-100">
-      <h3 className="text-lg font-bold text-[#1E232A]">Share Your Experience</h3>
-      <p className="mt-1 mb-6 text-xs sm:text-sm text-slate-500">
+    <div className="rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-6 sm:p-7">
+      <h3 className="text-lg font-bold text-[var(--color-deep-ocean)]">Share Your Experience</h3>
+      <p className="mb-6 mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
         Your feedback helps fellow travelers find the best excursions. Required fields are marked{" "}
         <span className="text-[#EF4444] font-bold">*</span>
       </p>
@@ -74,7 +74,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         {/* Rating Select */}
         <div>
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
             Your Overall Rating <span className="text-[#EF4444]">*</span>
           </label>
           <div className="flex items-center gap-1.5">
@@ -98,7 +98,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               </button>
             ))}
             {rating > 0 && (
-              <span className="ml-3 text-xs font-bold text-[#1E232A]">
+              <span className="ml-3 text-xs font-bold text-[var(--color-deep-ocean)]">
                 {rating === 5 ? "Excellent (5/5)" : rating === 4 ? "Very Good (4/5)" : `${rating}/5`}
               </span>
             )}
@@ -108,7 +108,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
         {/* Inputs */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-slate-600">
+            <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
               First Name <span className="text-[#EF4444]">*</span>
             </label>
             <input
@@ -116,12 +116,12 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               required
               value={formData.firstName}
               onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition-all focus:border-[#F36F21] focus:ring-2 focus:ring-[#F36F21]/20"
+              className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
               placeholder="e.g. John"
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-slate-600">
+            <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
               Last Name <span className="text-[#EF4444]">*</span>
             </label>
             <input
@@ -129,12 +129,12 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               required
               value={formData.lastName}
               onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition-all focus:border-[#F36F21] focus:ring-2 focus:ring-[#F36F21]/20"
+              className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
               placeholder="e.g. Doe"
             />
           </div>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <label className="text-xs font-semibold text-slate-600">
+            <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
               Email Address <span className="text-[#EF4444]">*</span>
             </label>
             <input
@@ -142,7 +142,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition-all focus:border-[#F36F21] focus:ring-2 focus:ring-[#F36F21]/20"
+              className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
               placeholder="e.g. john@example.com"
             />
           </div>
@@ -150,7 +150,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
 
         {/* Comment textarea */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold text-slate-600">
+          <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
             Your Review <span className="text-[#EF4444]">*</span>
           </label>
           <textarea
@@ -159,7 +159,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
             value={formData.comment}
             onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
             rows={4}
-            className="w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition-all focus:border-[#F36F21] focus:ring-2 focus:ring-[#F36F21]/20"
+            className="w-full resize-none rounded-xl border border-[#dfe9e6] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
           />
         </div>
 
@@ -167,7 +167,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
           <button
             type="submit"
             disabled={mutation.isPending}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F36F21] px-6 py-3 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-[#d95c12] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-ocean)] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.98] disabled:opacity-50"
           >
             <Send size={15} />
             <span>{mutation.isPending ? "Submitting Review..." : "Submit Review"}</span>

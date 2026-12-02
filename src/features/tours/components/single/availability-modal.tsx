@@ -116,12 +116,12 @@ export function AvailabilityModal({
       }}
     >
       {/* Modal Card */}
-      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[32px] bg-white shadow-2xl sm:max-h-[88vh] sm:max-w-[940px] sm:rounded-[32px] border border-slate-100">
+      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[32px] border border-[#dfe9e6] bg-white shadow-2xl sm:max-h-[88vh] sm:max-w-[940px] sm:rounded-[32px]">
         
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-slate-100 bg-white px-6 py-4.5">
+        <div className="flex items-center justify-between border-b border-[#dfe9e6] bg-white px-6 py-4.5">
           <div className="flex items-center gap-3.5 min-w-0 pr-4">
-            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-50 hidden sm:block">
+            <div className="relative hidden h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#dfe9e6] bg-[#f7fbfd] sm:block">
               <AppImage
                 src={primaryImage?.imageUrl}
                 alt={trip.name}
@@ -131,16 +131,16 @@ export function AvailabilityModal({
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <h2 className="text-base sm:text-lg font-extrabold text-[#1E232A] truncate">
+              <h2 className="truncate text-base font-extrabold text-[var(--color-deep-ocean)] sm:text-lg">
                 {trip.name}
               </h2>
-              <div className="flex items-center gap-2 text-xs text-slate-500">
-                <span className="flex items-center gap-1 font-medium text-[#F36F21]">
+              <div className="flex items-center gap-2 text-xs text-[var(--color-muted)]">
+                <span className="flex items-center gap-1 font-medium text-[var(--color-ocean)]">
                   <MapPin size={12} />
                   <span>{trip.destinationInfo?.name || "Hurghada"}</span>
                 </span>
                 <span>•</span>
-                <span className="font-semibold text-emerald-600">
+                <span className="font-semibold text-emerald-700">
                   {trip.adultPrice > 0 ? `From ${formatPrice(trip.adultPrice, trip.currencyName)} / person` : "Contact us"}
                 </span>
               </div>
@@ -150,7 +150,7 @@ export function AvailabilityModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#1E232A] cursor-pointer"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f6f3] text-[var(--color-muted)] transition-colors hover:bg-[#dfe9e6] hover:text-[var(--color-deep-ocean)]"
             aria-label="Close availability window"
           >
             <X size={18} />
@@ -166,15 +166,15 @@ export function AvailabilityModal({
             {/* Step 1: Calendar */}
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F36F21] text-xs font-bold text-white shadow-xs">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-ocean)] text-xs font-bold text-white shadow-xs">
                   1
                 </span>
-                <h3 className="text-sm sm:text-base font-bold text-[#1E232A]">
+                <h3 className="text-sm font-bold text-[var(--color-deep-ocean)] sm:text-base">
                   Select Departure Date
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 sm:p-5">
+              <div className="rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-4 sm:p-5">
                 <AvailabilityDatePicker
                   availableDays={trip.availableDays}
                   selectedDate={selectedDate}
@@ -187,14 +187,14 @@ export function AvailabilityModal({
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F36F21] text-xs font-bold text-white shadow-xs">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-ocean)] text-xs font-bold text-white shadow-xs">
                     2
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-[#1E232A]">
+                  <h3 className="text-sm font-bold text-[var(--color-deep-ocean)] sm:text-base">
                     Select Travelers
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400">Max 50 guests</span>
+                <span className="text-xs text-[var(--color-muted)]">Max 50 guests</span>
               </div>
 
               <div className="flex flex-col gap-3">
@@ -240,7 +240,7 @@ export function AvailabilityModal({
                   type="button"
                   disabled={!selectedDate}
                   onClick={handleProceedToCheckout}
-                  className="w-full rounded-2xl bg-[#F36F21] py-3.5 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-[#d95c12] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-ocean)] py-3.5 text-center text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight size={16} />
@@ -250,7 +250,7 @@ export function AvailabilityModal({
                   type="button"
                   disabled={!selectedDate || isAdded}
                   onClick={handleAddToCart}
-                  className="w-full rounded-2xl border-2 border-slate-800 bg-white py-3 text-center text-sm font-bold text-slate-800 transition-all hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-[var(--color-deep-ocean)] bg-white py-3 text-center text-sm font-bold text-[var(--color-deep-ocean)] transition-all hover:bg-[#f0f6f3] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {isAdded ? (
                     <>
@@ -269,7 +269,7 @@ export function AvailabilityModal({
           </div>
 
           {/* Right Column: Desktop Summary Sidebar */}
-          <div className="hidden w-full max-w-[340px] shrink-0 flex-col justify-between gap-5 overflow-y-auto border-l border-slate-100 bg-white p-6 sm:p-7 lg:flex">
+          <div className="hidden w-full max-w-[340px] shrink-0 flex-col justify-between gap-5 overflow-y-auto border-l border-[#dfe9e6] bg-white p-6 sm:p-7 lg:flex">
             <BookingSummary
               trip={trip}
               selectedDate={selectedDate}
@@ -282,7 +282,7 @@ export function AvailabilityModal({
                 type="button"
                 disabled={!selectedDate}
                 onClick={handleProceedToCheckout}
-                className="w-full rounded-2xl bg-[#F36F21] py-3.5 text-center text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-[#d95c12] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-ocean)] py-3.5 text-center text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight size={16} />
@@ -292,7 +292,7 @@ export function AvailabilityModal({
                 type="button"
                 disabled={!selectedDate || isAdded}
                 onClick={handleAddToCart}
-                className="w-full rounded-2xl border-2 border-slate-800 bg-white py-3 text-center text-sm font-bold text-slate-800 transition-all hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-[var(--color-deep-ocean)] bg-white py-3 text-center text-sm font-bold text-[var(--color-deep-ocean)] transition-all hover:bg-[#f0f6f3] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isAdded ? (
                   <>

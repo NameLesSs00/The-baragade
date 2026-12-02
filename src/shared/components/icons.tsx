@@ -37,6 +37,7 @@ export function FacebookIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
       <path
+        transform="translate(2 -2.5)"
         fill="currentColor"
         d="M14.1 8.16h2.25V5.02a11.62 11.62 0 0 0-3.28-.18c-3.25 0-5.48 1.99-5.48 5.63v3.13H4v3.52h3.59V24h4.3v-6.88h3.56l.57-3.52h-4.13v-2.79c0-1.02.29-2.65 2.21-2.65Z"
       />

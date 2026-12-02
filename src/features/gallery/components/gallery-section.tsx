@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
-import type { AppLocale } from "@/src/i18n/locales";
+import { Camera } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useGalleryImagesQuery } from "@/src/features/gallery/api/get-gallery-images";
 import { GalleryGrid } from "@/src/features/gallery/components/gallery-grid";
@@ -11,11 +11,11 @@ import { GalleryHero } from "@/src/features/gallery/components/gallery-hero";
 function GallerySkeleton() {
   return (
     <div className="mb-16">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3 lg:gap-8">
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="aspect-[4/3] sm:aspect-[4/3] animate-pulse rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-slate-200/70"
+            className="aspect-[4/3] animate-pulse rounded-[22px] border border-[#dfe9e6] bg-[#dfe9e6]"
           />
         ))}
       </div>
@@ -24,34 +24,32 @@ function GallerySkeleton() {
 }
 
 export function GallerySection() {
-  const locale = useLocale() as AppLocale;
   const { data: images, isLoading, isError } = useGalleryImagesQuery();
   const t = useTranslations("GalleryPage");
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#fdfcf9]">
       <GalleryHero />
 
-      <main className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-        {/* Breadcrumb Navigation - matching Blogs */}
+      <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
+        {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-slate-500"
+          className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
         >
-          <Link
-            href="/"
-            className="transition-colors hover:text-[#F36F21]"
-          >
+          <Link href="/" className="transition-colors hover:text-[#075c61]">
             {t("breadcrumb.home")}
           </Link>
-          <span className="mx-2 text-slate-300">/</span>
-          <span className="font-semibold text-[#F36F21]">{t("breadcrumb.gallery")}</span>
+          <span className="mx-2 text-[#aabeba]">/</span>
+          <span className="font-semibold text-[#075c61]">
+            {t("breadcrumb.gallery")}
+          </span>
         </nav>
 
         {isLoading && <GallerySkeleton />}
 
         {isError && (
-          <div className="rounded-3xl border border-red-100 bg-white p-12 text-center shadow-xs">
+          <div className="rounded-[22px] border border-red-100 bg-white p-12 text-center shadow-xs">
             <p className="text-base font-bold text-red-600">{t("states.error")}</p>
           </div>
         )}
@@ -59,8 +57,23 @@ export function GallerySection() {
         {images && images.length > 0 && <GalleryGrid images={images} />}
 
         {images && images.length === 0 && !isLoading && !isError && (
-          <div className="rounded-3xl border border-gray-200/80 bg-white p-12 text-center shadow-xs">
-            <p className="text-base font-bold text-slate-600">{t("states.empty")}</p>
+          <div className="mx-auto flex max-w-[540px] flex-col items-center rounded-[22px] border border-[#dfe9e6] bg-white px-6 py-14 text-center shadow-[0_12px_36px_rgba(6,62,66,0.05)]">
+            <span className="mb-4 grid size-14 place-items-center rounded-full bg-[#f0f6f3] text-[#075c61]">
+              <Camera size={26} strokeWidth={1.9} />
+            </span>
+            <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-[#123739]">
+              The gallery is currently empty
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#607476]">
+              New photos from our Hurghada and Red Sea excursions will appear here soon.
+            </p>
+            <Link
+              href="/trips"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#075c61] px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-[#08484d] hover:-translate-y-px"
+            >
+              <span>Explore our tours</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         )}
       </main>

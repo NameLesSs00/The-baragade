@@ -110,16 +110,16 @@ export function AvailabilityDatePicker({
           type="button"
           onClick={prevMonth}
           disabled={isPrevDisabled}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-orange-50 hover:text-[#F36F21] disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-30"
           aria-label="Previous month"
         >
           <ChevronLeft size={18} />
         </button>
-        <span className="text-sm font-bold text-[#1E232A]">{monthLabel}</span>
+        <span className="text-sm font-bold text-[var(--color-deep-ocean)]">{monthLabel}</span>
         <button
           type="button"
           onClick={nextMonth}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-orange-50 hover:text-[#F36F21]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)]"
           aria-label="Next month"
         >
           <ChevronRight size={18} />
@@ -129,7 +129,7 @@ export function AvailabilityDatePicker({
       {/* Day headers */}
       <div className="mb-2 grid grid-cols-7 text-center">
         {DAY_NAMES.map((d) => (
-          <span key={d} className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <span key={d} className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
             {d}
           </span>
         ))}
@@ -153,10 +153,10 @@ export function AvailabilityDatePicker({
               disabled={disabled}
               onClick={() => onDateSelect(new Date(year, month, day))}
               className={`mx-auto flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-sm font-bold transition-all cursor-pointer
-                ${selected ? "bg-[#F36F21] text-white shadow-md shadow-orange-500/30 scale-105" : ""}
-                ${!selected && todayCell ? "border-2 border-[#F36F21] text-[#F36F21]" : ""}
-                ${!selected && !todayCell && !disabled ? "text-[#1E232A] hover:bg-orange-50 hover:text-[#F36F21] hover:scale-105" : ""}
-                ${disabled ? "cursor-not-allowed text-slate-300 font-normal line-through opacity-60" : ""}
+                ${selected ? "scale-105 bg-[var(--color-ocean)] text-white shadow-md shadow-[#075c61]/30" : ""}
+                ${!selected && todayCell ? "border-2 border-[var(--color-ocean)] text-[var(--color-ocean)]" : ""}
+                ${!selected && !todayCell && !disabled ? "text-[var(--color-deep-ocean)] hover:scale-105 hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)]" : ""}
+                ${disabled ? "cursor-not-allowed font-normal text-[#b4d3ce] line-through opacity-60" : ""}
               `}
             >
               {day}
@@ -166,20 +166,20 @@ export function AvailabilityDatePicker({
       </div>
 
       {/* Legend & Availability note */}
-      <div className="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
-        <div className="flex items-center gap-1.5 text-[#00A3C4] font-medium">
-          <CalendarCheck size={14} className="text-[#00A3C4] shrink-0" />
+      <div className="mt-4 flex flex-col gap-2 border-t border-[#dfe9e6] pt-3 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-1.5 font-medium text-[var(--color-ocean)]">
+          <CalendarCheck size={14} className="shrink-0 text-[var(--color-ocean)]" />
           <span className="truncate">{availabilityText}</span>
         </div>
 
         <div className="flex items-center gap-3 self-end sm:self-auto">
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#F36F21]" />
+            <span className="h-2 w-2 rounded-full bg-[var(--color-ocean)]" />
             <span>Selected</span>
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-slate-300 line-through" />
-            <span className="text-slate-400">Unavailable</span>
+            <span className="h-2 w-2 rounded-full bg-[#b4d3ce] line-through" />
+            <span className="text-[var(--color-muted)]">Unavailable</span>
           </span>
         </div>
       </div>

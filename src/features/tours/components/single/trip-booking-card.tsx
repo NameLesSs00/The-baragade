@@ -19,19 +19,19 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
 
   return (
     <>
-      <div className="rounded-3xl border border-slate-100 bg-white p-6 sm:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+      <div className="rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-[0_8px_30px_rgba(6,62,66,0.08)] sm:p-7">
         {/* Pricing Header */}
-        <div className="flex items-baseline justify-between border-b border-slate-100 pb-5">
+        <div className="flex items-baseline justify-between border-b border-[#dfe9e6] pb-5">
           <div className="flex flex-col">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
               Starting from
             </span>
             <div className="flex items-baseline gap-1.5 mt-0.5">
-              <span className="text-3xl sm:text-4xl font-extrabold text-[#1E232A]">
+              <span className="text-3xl font-extrabold text-[var(--color-deep-ocean)] sm:text-4xl">
                 {trip.adultPrice === 0 ? "Contact Us" : formatPrice(trip.adultPrice, trip.currencyName)}
               </span>
               {trip.adultPrice > 0 && (
-                <span className="text-sm font-medium text-slate-500">/ person</span>
+                <span className="text-sm font-medium text-[var(--color-muted)]">/ person</span>
               )}
             </div>
           </div>
@@ -42,24 +42,24 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
         </div>
 
         {/* Quick Specs summary */}
-        <div className="flex flex-col gap-3.5 py-5 border-b border-slate-100 text-sm">
+        <div className="flex flex-col gap-3.5 border-b border-[#dfe9e6] py-5 text-sm">
           {/* Duration */}
-          <div className="flex items-center justify-between text-slate-700">
+          <div className="flex items-center justify-between text-[var(--color-muted)]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-50 text-[#F36F21]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f0f6f3] text-[var(--color-ocean)]">
                 <Clock size={16} />
               </div>
               <span className="font-medium">Duration</span>
             </div>
-            <span className="font-semibold text-[#1E232A]">
+            <span className="font-semibold text-[var(--color-deep-ocean)]">
               {trip.durationValue} {trip.durationTypeName}
             </span>
           </div>
 
           {/* Adult Price */}
-          <div className="flex items-center justify-between text-slate-700">
+          <div className="flex items-center justify-between text-[var(--color-muted)]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-50 text-slate-600">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f7fbfd] text-[var(--color-muted)]">
                 <User size={16} />
               </div>
               <span className="font-medium">Adult Ticket</span>
@@ -71,9 +71,9 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
 
           {/* Child Price if available */}
           {trip.childPrice > 0 && (
-            <div className="flex items-center justify-between text-slate-700">
+            <div className="flex items-center justify-between text-[var(--color-muted)]">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-50 text-slate-600">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f7fbfd] text-[var(--color-muted)]">
                   <Users size={16} />
                 </div>
                 <span className="font-medium">Child (3-11 yrs)</span>
@@ -85,14 +85,14 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
           )}
 
           {/* Available Days */}
-          <div className="flex items-center justify-between text-slate-700">
+          <div className="flex items-center justify-between text-[var(--color-muted)]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-50 text-[#00A3C4]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fff4e4] text-[#a86300]">
                 <Calendar size={16} />
               </div>
               <span className="font-medium">Availability</span>
             </div>
-            <span className="font-semibold text-[#1E232A]">
+            <span className="font-semibold text-[var(--color-deep-ocean)]">
               {trip.availableDays.length === 7 ? "Daily" : `${trip.availableDays.length} days/week`}
             </span>
           </div>
@@ -104,7 +104,7 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="w-full rounded-2xl bg-[#F36F21] py-4 text-center text-base font-bold text-white shadow-lg shadow-orange-500/25 transition-all hover:bg-[#d95c12] hover:shadow-orange-500/35 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-ocean)] py-4 text-center text-base font-bold text-white shadow-lg shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.99]"
           >
             <Calendar size={18} />
             <span>Check Dates & Book</span>
@@ -123,9 +123,9 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
         </div>
 
         {/* Guarantees List */}
-        <div className="mt-6 flex flex-col gap-2 rounded-2xl bg-slate-50/80 p-3.5 text-xs text-slate-600">
+        <div className="mt-6 flex flex-col gap-2 rounded-2xl bg-[#f7fbfd] p-3.5 text-xs text-[var(--color-muted)]">
           <div className="flex items-center gap-2">
-            <Zap size={14} className="text-[#F36F21] shrink-0" />
+            <Zap size={14} className="shrink-0 text-[var(--color-brand-orange)]" />
             <span>Instant booking confirmation</span>
           </div>
           <div className="flex items-center gap-2">
@@ -133,7 +133,7 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
             <span>Free cancellation up to 24h prior</span>
           </div>
           <div className="flex items-center gap-2">
-            <Sparkles size={14} className="text-[#00A3C4] shrink-0" />
+            <Sparkles size={14} className="shrink-0 text-[var(--color-ocean)]" />
             <span>Best price guarantee with no hidden fees</span>
           </div>
         </div>

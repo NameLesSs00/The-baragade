@@ -11,7 +11,7 @@ export const navItems: readonly NavItem[] = [
   {
     label: "Experiences",
     labelKey: "destinations",
-    href: "/destinations",
+    href: "/experiences",
     hasMenu: true,
     menuType: "destinations",
   },

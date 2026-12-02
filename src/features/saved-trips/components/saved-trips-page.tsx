@@ -55,45 +55,43 @@ export function SavedTripsPage() {
   const ready = isHydrated && mounted;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#fdfcf9]">
       {/* ─── Hero Header Section ─── */}
       <section
-        style={{ backgroundColor: "#F9FAF4" }}
-        className="relative pt-8 pb-10 sm:pt-10 sm:pb-14 border-b border-gray-100/90 overflow-hidden"
+        className="relative bg-[#f6f2e9] pt-8 pb-10 sm:pt-10 sm:pb-14 border-b border-[#dfe9e6] overflow-hidden"
       >
         <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb Navigation */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex items-center justify-center text-xs sm:text-sm font-medium text-slate-500"
+            className="mb-6 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
           >
             <Link
               href="/"
-              className="transition-colors hover:text-[#F36F21]"
+              className="transition-colors hover:text-[#075c61]"
             >
               {t("breadcrumb.home")}
             </Link>
-            <span className="mx-2 text-slate-300">/</span>
-            <span className="font-semibold text-[#F36F21]">
+            <span className="mx-2 text-[#607476]/50">/</span>
+            <span className="font-semibold text-[#075c61]">
               {t("breadcrumb.savedTrips")}
             </span>
           </nav>
 
           <div className="mx-auto max-w-[780px] text-center">
             {/* Eyebrow Tag */}
-            <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#F36F21] mb-2.5">
+            <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#075c61] mb-2.5">
               {t("hero.eyebrow")}
             </p>
 
-            {/* Headline with 3-Spark Orange Ray */}
-            <h1 className="relative inline-block text-3xl sm:text-4xl lg:text-[46px] font-black tracking-tight text-[#1E232A] leading-tight">
+            {/* Headline */}
+            <h1 className="relative inline-block font-heading text-3xl sm:text-4xl lg:text-[46px] font-black tracking-tight text-[#123739] leading-tight">
               <span className="relative inline-block">
                 {t("hero.title")}
-                {/* 3 Outward-Fanning Spark Rays */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
-                  className="absolute top-0 sm:top-0.5 -right-6 sm:-right-8 w-5 sm:w-6 h-5 sm:h-6 text-[#F36F21] stroke-current pointer-events-none"
+                  className="absolute top-0 sm:top-0.5 -right-6 sm:-right-8 w-5 sm:w-6 h-5 sm:h-6 text-[#efa153] stroke-current pointer-events-none"
                   fill="none"
                   strokeWidth="2.8"
                   strokeLinecap="round"
@@ -105,7 +103,7 @@ export function SavedTripsPage() {
               </span>
             </h1>
 
-            <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#64748B] max-w-[620px] mx-auto">
+            <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#607476] max-w-[620px] mx-auto">
               {t("hero.subtitle")}
             </p>
           </div>
@@ -118,20 +116,20 @@ export function SavedTripsPage() {
           <SavedTripsSkeleton />
         ) : savedTrips.length === 0 ? (
           /* Empty Wishlist State */
-          <div className="mx-auto max-w-xl text-center rounded-3xl border border-gray-200/80 bg-white p-8 sm:p-14 shadow-xs">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-orange-50 text-[#F36F21]">
+          <div className="mx-auto max-w-xl text-center rounded-[22px] border border-[#dfe9e6] bg-white p-8 sm:p-14 shadow-[0_6px_24px_rgba(18,55,57,0.04)]">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#f0f6f3] text-[#075c61] border border-[#dfe9e6]">
               <Heart size={32} className="stroke-[2.2]" />
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#1E232A]">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#123739]">
               {t("empty.title")}
             </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#64748B]">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#607476]">
               {t("empty.description")}
             </p>
             <div className="mt-8">
               <Link
                 href="/trips"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F36F21] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-[#df5d10] hover:shadow-lg active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-[#075c61] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[#08484d] hover:shadow-lg active:scale-95"
               >
                 <Compass size={17} />
                 <span>{t("empty.button")}</span>
@@ -143,12 +141,12 @@ export function SavedTripsPage() {
           /* Populated State with Action Bar & Cards Grid */
           <div>
             {/* Toolbar */}
-            <div className="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-gray-200/80 pb-5">
+            <div className="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#dfe9e6] pb-5">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-[#F36F21]">
-                  <Heart size={16} className="fill-[#F36F21]" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-50 text-red-500">
+                  <Heart size={16} className="fill-red-500" />
                 </div>
-                <span className="text-base sm:text-lg font-bold text-[#1E232A]">
+                <span className="font-heading text-base sm:text-lg font-bold text-[#123739]">
                   {t("actions.savedCount", { count: savedTrips.length })}
                 </span>
               </div>
@@ -156,7 +154,7 @@ export function SavedTripsPage() {
               <div className="flex items-center gap-3">
                 <Link
                   href="/trips"
-                  className="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-2xs hover:border-gray-300 hover:bg-gray-50 transition-colors"
+                  className="rounded-full border border-[#dfe9e6] bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#123739] shadow-2xs hover:border-[#075c61] hover:text-[#075c61] transition-colors"
                 >
                   {t("actions.exploreMore")}
                 </Link>

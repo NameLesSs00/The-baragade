@@ -46,17 +46,17 @@ export function BlogDetailSidebar({ blog }: BlogDetailSidebarProps) {
         />
 
         {/* Compact WhatsApp Consultation Card */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-[#dfe9e6] bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2.5 mb-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#25D366]/15 text-[#25D366]">
               <WhatsAppIcon className="size-4.5" />
             </div>
-            <h4 className="text-sm font-bold text-slate-900">
+            <h4 className="text-sm font-bold text-[var(--color-deep-ocean)]">
               {t("title")}
             </h4>
           </div>
 
-          <p className="text-xs leading-relaxed text-slate-500 mb-4">
+          <p className="mb-4 text-xs leading-relaxed text-[var(--color-muted)]">
             {t("subtitle")}
           </p>
 

@@ -204,7 +204,7 @@ export function Header() {
                         className="absolute left-0 top-full mt-2 w-64 overflow-hidden rounded-2xl border border-[#dfe9e6] bg-white p-2 shadow-[0_12px_36px_rgba(6,62,66,0.1)] z-50"
                       >
                         <Link
-                          href={getLocalizedHref("/destinations")}
+                          href={getLocalizedHref("/experiences")}
                           className="flex items-center justify-between rounded-xl bg-[#f0f6f3] px-3.5 py-2.5 text-sm font-bold text-[#075c61] transition-colors hover:bg-[#e1eeea]"
                           onClick={() => setActiveDropdown(null)}
                         >
@@ -334,7 +334,7 @@ export function Header() {
               strokeWidth={1.7}
               className={
                 mounted && savedTripsCount > 0
-                  ? "fill-[#efa153] text-[#efa153]"
+                  ? "fill-red-500 text-red-500"
                   : "text-[#123739]"
               }
             />
@@ -443,7 +443,7 @@ export function Header() {
                             className="flex flex-col gap-1 overflow-hidden pl-4 pb-2"
                           >
                             <Link
-                              href={getLocalizedHref("/destinations")}
+                              href={getLocalizedHref("/experiences")}
                               onClick={() => setIsOpen(false)}
                               className="flex min-h-9 items-center text-sm font-bold text-[#075c61]"
                             >
@@ -490,7 +490,7 @@ export function Header() {
                   className="flex min-h-11 items-center justify-between text-base font-semibold text-[#123739] hover:text-[#075c61] transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Heart size={18} className={mounted && savedTripsCount > 0 ? "text-[#efa153] fill-[#efa153]" : "text-[#607476]"} />
+                    <Heart size={18} className={mounted && savedTripsCount > 0 ? "text-red-500 fill-red-500" : "text-[#607476]"} />
                     <span>{headerT("openSavedTrips")}</span>
                   </span>
                   {mounted && savedTripsCount > 0 && (

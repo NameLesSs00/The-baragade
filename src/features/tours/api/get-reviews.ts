@@ -63,3 +63,34 @@ export function useTripReviewsQuery(tripId: number) {
     enabled: !!tripId,
   });
 }
+
+async function fetchAllReviews(locale: AppLocale): Promise<Review[]> {
+  const response = await fetch(getApiUrl("/api/Reviews"), {
+    headers: {
+      Accept: "application/json, text/plain, */*",
+      ...getLanguageHeaders(locale),
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch reviews");
+  }
+
+  const json: ReviewsResponse = await response.json();
+
+  if (!json.success) {
+    throw new Error(json.message || "Failed to load reviews");
+  }
+
+  return json.data || [];
+}
+
+export function useAllReviewsQuery() {
+  const locale = useLocale() as AppLocale;
+
+  return useQuery({
+    queryKey: ["reviews", "all", locale],
+    queryFn: () => fetchAllReviews(locale),
+    staleTime: 1000 * 60 * 5,
+  });
+}

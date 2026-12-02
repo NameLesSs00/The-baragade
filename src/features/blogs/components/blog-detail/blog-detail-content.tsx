@@ -19,7 +19,7 @@ function renderContent(text: string) {
   const parts = text.split(/\*\*(.*?)\*\*/g);
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={i} className="font-bold text-[#0F2942]">
+      <strong key={i} className="font-bold text-[var(--color-deep-ocean)]">
         {part}
       </strong>
     ) : (
@@ -60,14 +60,14 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
       </div>
 
       {/* Intro Lead Paragraphs */}
-      <div className="space-y-4 mb-10 text-slate-700">
+      <div className="mb-10 space-y-4 text-[var(--color-muted)]">
         {paragraphs.map((paragraph, index) => (
           <p
             key={index}
             className={
               index === 0
-                ? "text-lg sm:text-[19px] font-medium leading-[1.8] text-[#0F2942]"
-                : "text-base sm:text-[17px] leading-[1.85] text-slate-600"
+                ? "text-lg sm:text-[19px] font-medium leading-[1.8] text-[var(--color-deep-ocean)]"
+                : "text-base sm:text-[17px] leading-[1.85] text-[var(--color-muted)]"
             }
           >
             {renderContent(paragraph)}
@@ -81,14 +81,14 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
           <section
             key={section.id}
             id={`section-${section.id}`}
-            className="scroll-mt-28 border-t border-gray-100 pt-8"
+            className="scroll-mt-28 border-t border-[#dfe9e6] pt-8"
           >
-            <h2 className="mb-4 text-xl sm:text-2xl font-black tracking-tight text-[#0F2942] leading-snug">
+            <h2 className="mb-4 text-xl sm:text-2xl font-black tracking-tight text-[var(--color-deep-ocean)] leading-snug">
               {section.title}
             </h2>
 
             {section.imageUrl && (
-              <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-slate-100 border border-gray-100 shadow-sm">
+              <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#dfe9e6] bg-[#f0f6f3] shadow-sm">
                 <Image
                   src={section.imageUrl}
                   alt={section.title}
@@ -99,7 +99,7 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
               </div>
             )}
 
-            <div className="space-y-4 text-base sm:text-[17px] leading-[1.85] text-slate-600">
+            <div className="space-y-4 text-base sm:text-[17px] leading-[1.85] text-[var(--color-muted)]">
               {section.content.split("\n\n").filter(Boolean).map((p, pIdx) => (
                 <p key={pIdx}>{renderContent(p)}</p>
               ))}
@@ -109,9 +109,9 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
       </div>
 
       {/* Social Share & Navigation Row */}
-      <div className="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#dfe9e6] pt-8 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
-          <span className="text-xs sm:text-sm font-semibold text-slate-500 mr-1">
+          <span className="mr-1 text-xs sm:text-sm font-semibold text-[var(--color-muted)]">
             {t("share.title")}:
           </span>
 
@@ -128,7 +128,7 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
           {/* Copy Link */}
           <button
             onClick={handleCopy}
-            className="relative inline-flex h-9 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:border-[#F36F21] hover:text-[#F36F21] cursor-pointer"
+            className="relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#dfe9e6] bg-white px-3 text-xs font-semibold text-[var(--color-deep-ocean)] shadow-xs transition-colors hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)]"
             aria-label={t("share.copyLink")}
           >
             {copied ? (
@@ -148,7 +148,7 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
         {/* Back to All Blogs Link */}
         <Link
           href="/blogs"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F36F21] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--color-ocean)] hover:text-[var(--color-ocean-hover)] hover:underline"
         >
           <ArrowLeft size={16} />
           <span>{t("share.backToBlogs")}</span>

@@ -46,11 +46,11 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
   const destinationName = item.trip.destinationInfo?.name || item.trip.destination || "Hurghada";
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border border-slate-100 bg-white p-5 sm:p-6 shadow-[0px_4px_25px_rgba(0,0,0,0.03)] sm:flex-row sm:gap-6 transition-all hover:shadow-[0px_8px_30px_rgba(0,0,0,0.05)]">
+    <div className="flex flex-col gap-4 rounded-[22px] border border-[#dfe9e6] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(18,55,57,0.04)] sm:flex-row sm:gap-6 transition-all hover:shadow-[0_12px_32px_rgba(18,55,57,0.08)]">
       {/* Thumbnail Image */}
       <Link
         href={tripUrl}
-        className="group relative h-48 w-full shrink-0 overflow-hidden rounded-2xl sm:h-44 sm:w-48 lg:w-56 border border-slate-100 bg-slate-50"
+        className="group relative h-48 w-full shrink-0 overflow-hidden rounded-2xl sm:h-44 sm:w-48 lg:w-56 border border-[#dfe9e6] bg-[#f6f2e9]"
       >
         <AppImage
           src={primaryImage?.imageUrl}
@@ -67,21 +67,21 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
           <div className="flex flex-col gap-1.5 min-w-0">
             <Link
               href={tripUrl}
-              className="text-lg sm:text-xl font-bold text-[#1E232A] hover:text-[#F36F21] transition-colors line-clamp-2 leading-snug"
+              className="font-heading text-lg sm:text-xl font-bold text-[#123739] hover:text-[#075c61] transition-colors line-clamp-2 leading-snug"
             >
               {item.trip.name}
             </Link>
 
             <div className="flex items-center gap-2 flex-wrap text-xs">
               {/* Destination Pill */}
-              <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 font-semibold text-[#F36F21] border border-orange-200/60">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#f0f6f3] px-2.5 py-1 font-semibold text-[#075c61] border border-[#dfe9e6]">
                 <MapPin size={11} />
                 <span>{destinationName}</span>
               </span>
 
               {/* Duration Pill */}
               {item.trip.durationValue > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-cyan-50 px-2.5 py-1 font-semibold text-[#00A3C4] border border-cyan-200/60">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#f6f2e9] px-2.5 py-1 font-semibold text-[#123739] border border-[#dfe9e6]">
                   <Clock size={11} />
                   <span>{item.trip.durationValue} {item.trip.durationTypeName}</span>
                 </span>
@@ -94,7 +94,7 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
             type="button"
             onClick={() => onRemove(item.id)}
             aria-label={t("removeAria", { name: item.trip.name })}
-            className="flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-500 transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 cursor-pointer shadow-2xs"
+            className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#dfe9e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#607476] transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 cursor-pointer shadow-2xs"
           >
             <Trash2 size={13} />
             <span className="hidden sm:inline">{t("remove")}</span>
@@ -102,16 +102,16 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
         </div>
 
         {/* Departure Date & Guest Breakdown */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600 py-2 border-y border-slate-100/80">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#607476] py-2 border-y border-[#dfe9e6]">
           <div className="flex items-center gap-1.5 font-medium">
-            <CalendarDays size={15} className="text-[#F36F21]" />
+            <CalendarDays size={15} className="text-[#075c61]" />
             <span>{formattedDate}</span>
           </div>
 
-          <span className="text-slate-300">•</span>
+          <span className="text-[#dfe9e6]">•</span>
 
           <div className="flex items-center gap-1.5 font-medium">
-            <Users size={15} className="text-[#00A3C4]" />
+            <Users size={15} className="text-[#efa153]" />
             <span>
               {item.adultCount} Adult{item.adultCount !== 1 ? "s" : ""}
               {item.childCount > 0 ? `, ${item.childCount} Child${item.childCount !== 1 ? "ren" : ""}` : ""}
@@ -121,13 +121,13 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
 
         {/* Pricing & Subtotal */}
         <div className="flex items-baseline justify-between sm:justify-end gap-3 pt-1">
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-[#607476]">
             {item.trip.adultPrice === 0
               ? "Custom pricing"
               : `${formatPrice(item.trip.adultPrice, item.trip.currencyName)} ${t("perPerson")}`}
           </span>
 
-          <span className="text-2xl font-black text-emerald-600">
+          <span className="font-heading text-2xl font-black text-[#075c61]">
             {(item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0)
               ? total > 0
                 ? `${formatPrice(total, item.trip.currencyName)} + Custom`
