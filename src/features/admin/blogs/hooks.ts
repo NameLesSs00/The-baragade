@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createBlog,
   deleteBlog,
@@ -33,56 +34,48 @@ export function useBlogQuery(id: number | null) {
 }
 
 export function useCreateBlogMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: BlogFormValues) => createBlog(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogsQueryKey });
-    },
+  return useAdminMutation((values: BlogFormValues) => createBlog(values), {
+    queryKey: blogsQueryKey,
+    successMessage: "Blog created.",
+    errorMessage: "Unable to create blog.",
   });
 }
 
 export function useUpdateBlogMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, values }: { id: number; values: BlogFormValues }) =>
+  return useAdminMutation(
+    ({ id, values }: { id: number; values: BlogFormValues }) =>
       updateBlog(id, values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogsQueryKey });
+    {
+      queryKey: blogsQueryKey,
+      successMessage: "Blog updated.",
+      errorMessage: "Unable to update blog.",
     },
-  });
+  );
 }
 
 export function useDeleteBlogMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteBlog(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogsQueryKey });
-    },
+  return useAdminMutation((id: number) => deleteBlog(id), {
+    queryKey: blogsQueryKey,
+    successMessage: "Blog deleted.",
+    errorMessage: "Unable to delete blog.",
   });
 }
 
 export function useUploadBlogImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ blogId, file }: { blogId: number; file: File }) =>
+  return useAdminMutation(
+    ({ blogId, file }: { blogId: number; file: File }) =>
       uploadBlogImage(blogId, file),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogsQueryKey });
+    {
+      queryKey: blogsQueryKey,
+      successMessage: "Blog image uploaded.",
+      errorMessage: "Unable to upload blog image.",
     },
-  });
+  );
 }
 
 export function useUploadSectionImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({
+  return useAdminMutation(
+    ({
       blogId,
       file,
       sectionId,
@@ -91,30 +84,26 @@ export function useUploadSectionImageMutation() {
       file: File;
       sectionId: number;
     }) => uploadSectionImage(blogId, sectionId, file),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogsQueryKey });
+    {
+      queryKey: blogsQueryKey,
+      successMessage: "Section image uploaded.",
+      errorMessage: "Unable to upload section image.",
     },
-  });
+  );
 }
 
 export function useDeleteBlogImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (blogId: number) => deleteBlogImage(blogId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogsQueryKey });
-    },
+  return useAdminMutation((blogId: number) => deleteBlogImage(blogId), {
+    queryKey: blogsQueryKey,
+    successMessage: "Blog image deleted.",
+    errorMessage: "Unable to delete blog image.",
   });
 }
 
 export function useDeleteSectionImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (sectionId: number) => deleteSectionImage(sectionId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogsQueryKey });
-    },
+  return useAdminMutation((sectionId: number) => deleteSectionImage(sectionId), {
+    queryKey: blogsQueryKey,
+    successMessage: "Section image deleted.",
+    errorMessage: "Unable to delete section image.",
   });
 }

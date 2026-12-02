@@ -1,8 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   deleteReviewProject,
   getReviewProjectById,
@@ -28,23 +28,10 @@ export function useReviewProjectQuery(id: number | null) {
 }
 
 export function useDeleteReviewProjectMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteReviewProject(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: reviewsProjectQueryKey });
-      toast.success("Review deleted", {
-        description: "The project review has been removed successfully.",
-      });
-    },
-    onError: (error) => {
-      toast.error("Unable to delete review", {
-        description:
-          error instanceof Error
-            ? error.message
-            : "Please try again.",
-      });
-    },
+  return useAdminMutation((id: number) => deleteReviewProject(id), {
+    queryKey: reviewsProjectQueryKey,
+    successMessage: "Review deleted",
+    successDescription: "The project review has been removed successfully.",
+    errorMessage: "Unable to delete review",
   });
 }

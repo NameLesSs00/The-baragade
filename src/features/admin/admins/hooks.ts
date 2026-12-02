@@ -1,6 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createAdmin,
   deleteAdmin,
@@ -21,19 +23,25 @@ export function useAdminQuery(id: number | null) {
 }
 
 export function useCreateAdminMutation() {
-  const qc = useQueryClient();
-
-  return useMutation({ mutationFn: (v: CreateAdminDTO) => createAdmin(v), onSuccess: () => qc.invalidateQueries({ queryKey: adminsQueryKey }) });
+  return useAdminMutation((values: CreateAdminDTO) => createAdmin(values), {
+    queryKey: adminsQueryKey,
+    successMessage: "Admin created.",
+    errorMessage: "Unable to create admin.",
+  });
 }
 
 export function useUpdateAdminMutation() {
-  const qc = useQueryClient();
-
-  return useMutation({ mutationFn: (v: UpdateAdminDTO) => updateAdmin(v), onSuccess: () => qc.invalidateQueries({ queryKey: adminsQueryKey }) });
+  return useAdminMutation((values: UpdateAdminDTO) => updateAdmin(values), {
+    queryKey: adminsQueryKey,
+    successMessage: "Admin updated.",
+    errorMessage: "Unable to update admin.",
+  });
 }
 
 export function useDeleteAdminMutation() {
-  const qc = useQueryClient();
-
-  return useMutation({ mutationFn: (id: number) => deleteAdmin(id), onSuccess: () => qc.invalidateQueries({ queryKey: adminsQueryKey }) });
+  return useAdminMutation((id: number) => deleteAdmin(id), {
+    queryKey: adminsQueryKey,
+    successMessage: "Admin deleted.",
+    errorMessage: "Unable to delete admin.",
+  });
 }

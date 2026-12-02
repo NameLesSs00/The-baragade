@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createDestination,
   deleteDestination,
@@ -66,57 +67,57 @@ export function useDestinationTranslationsQuery(id: number | null) {
 }
 
 export function useCreateDestinationMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: DestinationFormValues) => createDestination(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: destinationsQueryKey });
+  return useAdminMutation(
+    (values: DestinationFormValues) => createDestination(values),
+    {
+      queryKey: destinationsQueryKey,
+      successMessage: "Destination created.",
+      errorMessage: "Unable to create destination.",
     },
-  });
+  );
 }
 
 export function useUpdateDestinationMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: DestinationFormValues) => updateDestination(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: destinationsQueryKey });
+  return useAdminMutation(
+    (values: DestinationFormValues) => updateDestination(values),
+    {
+      queryKey: destinationsQueryKey,
+      successMessage: "Destination updated.",
+      errorMessage: "Unable to update destination.",
     },
-  });
+  );
 }
 
 export function useDeleteDestinationMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteDestination(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: destinationsQueryKey });
+  return useAdminMutation(
+    (id: number) => deleteDestination(id),
+    {
+      queryKey: destinationsQueryKey,
+      successMessage: "Destination deleted.",
+      errorMessage: "Unable to delete destination.",
     },
-  });
+  );
 }
 
 export function useUpdateDestinationImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, imageFile }: { id: number; imageFile: File }) =>
+  return useAdminMutation(
+    ({ id, imageFile }: { id: number; imageFile: File }) =>
       updateDestinationImage(id, imageFile),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: destinationsQueryKey });
+    {
+      queryKey: destinationsQueryKey,
+      successMessage: "Destination image updated.",
+      errorMessage: "Unable to update destination image.",
     },
-  });
+  );
 }
 
 export function useDeleteDestinationImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteDestinationImage(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: destinationsQueryKey });
+  return useAdminMutation(
+    (id: number) => deleteDestinationImage(id),
+    {
+      queryKey: destinationsQueryKey,
+      successMessage: "Destination image deleted.",
+      errorMessage: "Unable to delete destination image.",
     },
-  });
+  );
 }

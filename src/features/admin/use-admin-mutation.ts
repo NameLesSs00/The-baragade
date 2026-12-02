@@ -6,6 +6,7 @@ import { toast } from "sonner";
 interface AdminMutationOptions {
   queryKey: QueryKey;
   successMessage: string;
+  successDescription?: string;
   errorMessage: string;
 }
 
@@ -19,7 +20,9 @@ export function useAdminMutation<TData, TVariables>(
     mutationFn,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: options.queryKey });
-      toast.success(options.successMessage);
+      toast.success(options.successMessage, {
+        description: options.successDescription,
+      });
     },
     onError: (error) => {
       toast.error(options.errorMessage, {

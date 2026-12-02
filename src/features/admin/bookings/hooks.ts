@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   confirmBooking,
   deleteBooking,
@@ -29,34 +30,25 @@ export function useBookingDetailQuery(id: number | null) {
 }
 
 export function useConfirmBookingMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => confirmBooking(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: bookingsQueryKey });
-    },
+  return useAdminMutation((id: number) => confirmBooking(id), {
+    queryKey: bookingsQueryKey,
+    successMessage: "Booking confirmed.",
+    errorMessage: "Unable to confirm booking.",
   });
 }
 
 export function useFinishBookingMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => finishBooking(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: bookingsQueryKey });
-    },
+  return useAdminMutation((id: number) => finishBooking(id), {
+    queryKey: bookingsQueryKey,
+    successMessage: "Booking marked as finished.",
+    errorMessage: "Unable to finish booking.",
   });
 }
 
 export function useDeleteBookingMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteBooking(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: bookingsQueryKey });
-    },
+  return useAdminMutation((id: number) => deleteBooking(id), {
+    queryKey: bookingsQueryKey,
+    successMessage: "Booking deleted.",
+    errorMessage: "Unable to delete booking.",
   });
 }

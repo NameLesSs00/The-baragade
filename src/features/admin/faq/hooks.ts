@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createFaqQuestion,
   deleteFaqQuestion,
@@ -61,34 +62,31 @@ export function useFaqQuestionTranslationsQuery(id: number | null) {
 }
 
 export function useCreateFaqQuestionMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: FaqFormValues) => createFaqQuestion(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: faqQueryKey });
+  return useAdminMutation(
+    (values: FaqFormValues) => createFaqQuestion(values),
+    {
+      queryKey: faqQueryKey,
+      successMessage: "FAQ question created.",
+      errorMessage: "Unable to create FAQ question.",
     },
-  });
+  );
 }
 
 export function useUpdateFaqQuestionMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: FaqFormValues) => updateFaqQuestion(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: faqQueryKey });
+  return useAdminMutation(
+    (values: FaqFormValues) => updateFaqQuestion(values),
+    {
+      queryKey: faqQueryKey,
+      successMessage: "FAQ question updated.",
+      errorMessage: "Unable to update FAQ question.",
     },
-  });
+  );
 }
 
 export function useDeleteFaqQuestionMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteFaqQuestion(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: faqQueryKey });
-    },
+  return useAdminMutation((id: number) => deleteFaqQuestion(id), {
+    queryKey: faqQueryKey,
+    successMessage: "FAQ question deleted.",
+    errorMessage: "Unable to delete FAQ question.",
   });
 }

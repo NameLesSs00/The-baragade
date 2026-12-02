@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createTrip,
   deactivateTrip,
@@ -76,81 +77,75 @@ export function useTripMarkerQuery(
 }
 
 export function useCreateTripMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: TripFormValues) => createTrip(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripsQueryKey });
+  return useAdminMutation(
+    (values: TripFormValues) => createTrip(values),
+    {
+      queryKey: tripsQueryKey,
+      successMessage: "Trip created.",
+      errorMessage: "Unable to create trip.",
     },
-  });
+  );
 }
 
 export function useUpdateTripMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: TripFormValues) => updateTrip(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripsQueryKey });
+  return useAdminMutation(
+    (values: TripFormValues) => updateTrip(values),
+    {
+      queryKey: tripsQueryKey,
+      successMessage: "Trip updated.",
+      errorMessage: "Unable to update trip.",
     },
-  });
+  );
 }
 
 export function useDeactivateTripMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deactivateTrip(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripsQueryKey });
-    },
+  return useAdminMutation((id: number) => deactivateTrip(id), {
+    queryKey: tripsQueryKey,
+    successMessage: "Trip deactivated.",
+    errorMessage: "Unable to deactivate trip.",
   });
 }
 
 export function useReactivateTripMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => reactivateTrip(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripsQueryKey });
-    },
+  return useAdminMutation((id: number) => reactivateTrip(id), {
+    queryKey: tripsQueryKey,
+    successMessage: "Trip reactivated.",
+    errorMessage: "Unable to reactivate trip.",
   });
 }
 
 export function useUploadTripImagesMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ files, id }: { files: File[]; id: number }) =>
+  return useAdminMutation(
+    ({ files, id }: { files: File[]; id: number }) =>
       uploadTripImages(id, files),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripsQueryKey });
+    {
+      queryKey: tripsQueryKey,
+      successMessage: "Trip images uploaded.",
+      errorMessage: "Unable to upload trip images.",
     },
-  });
+  );
 }
 
 export function useDeleteTripImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, imageId }: { id: number; imageId: number }) =>
+  return useAdminMutation(
+    ({ id, imageId }: { id: number; imageId: number }) =>
       deleteTripImage(id, imageId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripsQueryKey });
+    {
+      queryKey: tripsQueryKey,
+      successMessage: "Trip image deleted.",
+      errorMessage: "Unable to delete trip image.",
     },
-  });
+  );
 }
 
 export function useSetPrimaryTripImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, imageId }: { id: number; imageId: number }) =>
+  return useAdminMutation(
+    ({ id, imageId }: { id: number; imageId: number }) =>
       setPrimaryTripImage(id, imageId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripsQueryKey });
+    {
+      queryKey: tripsQueryKey,
+      successMessage: "Primary trip image updated.",
+      errorMessage: "Unable to update primary trip image.",
     },
-  });
+  );
 }

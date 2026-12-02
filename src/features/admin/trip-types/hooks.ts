@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createTripType,
   deleteTripType,
@@ -49,34 +50,25 @@ export function useTripTypeTranslationsQuery(id: number | null) {
 }
 
 export function useCreateTripTypeMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: TripTypeFormValues) => createTripType(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripTypesQueryKey });
-    },
+  return useAdminMutation((values: TripTypeFormValues) => createTripType(values), {
+    queryKey: tripTypesQueryKey,
+    successMessage: "Trip type created.",
+    errorMessage: "Unable to create trip type.",
   });
 }
 
 export function useUpdateTripTypeMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: TripTypeFormValues) => updateTripType(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripTypesQueryKey });
-    },
+  return useAdminMutation((values: TripTypeFormValues) => updateTripType(values), {
+    queryKey: tripTypesQueryKey,
+    successMessage: "Trip type updated.",
+    errorMessage: "Unable to update trip type.",
   });
 }
 
 export function useDeleteTripTypeMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteTripType(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tripTypesQueryKey });
-    },
+  return useAdminMutation((id: number) => deleteTripType(id), {
+    queryKey: tripTypesQueryKey,
+    successMessage: "Trip type deleted.",
+    errorMessage: "Unable to delete trip type.",
   });
 }

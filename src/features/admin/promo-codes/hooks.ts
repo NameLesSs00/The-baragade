@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createPromoCode,
   getPromoCodes,
@@ -34,12 +35,12 @@ export function useNonRelatedTripPromoCodesQuery(params: PromoCodeListParams) {
 }
 
 export function useCreatePromoCodeMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: PromoCodeFormValues) => createPromoCode(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: promoCodesQueryKey });
+  return useAdminMutation(
+    (values: PromoCodeFormValues) => createPromoCode(values),
+    {
+      queryKey: promoCodesQueryKey,
+      successMessage: "Promo code created.",
+      errorMessage: "Unable to create promo code.",
     },
-  });
+  );
 }

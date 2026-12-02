@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   addGalleryImage,
   deleteGalleryImage,
@@ -28,23 +29,20 @@ export function useGalleryImageQuery(id: number | null) {
 }
 
 export function useAddGalleryImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: AddGalleryImageValues) => addGalleryImage(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: galleryQueryKey });
+  return useAdminMutation(
+    (values: AddGalleryImageValues) => addGalleryImage(values),
+    {
+      queryKey: galleryQueryKey,
+      successMessage: "Gallery image added.",
+      errorMessage: "Unable to add gallery image.",
     },
-  });
+  );
 }
 
 export function useDeleteGalleryImageMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteGalleryImage(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: galleryQueryKey });
-    },
+  return useAdminMutation((id: number) => deleteGalleryImage(id), {
+    queryKey: galleryQueryKey,
+    successMessage: "Gallery image deleted.",
+    errorMessage: "Unable to delete gallery image.",
   });
 }

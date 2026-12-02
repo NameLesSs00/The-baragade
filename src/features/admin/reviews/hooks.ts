@@ -1,7 +1,8 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
+import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createReview,
   deleteReview,
@@ -37,23 +38,17 @@ export function useTripReviewAverageQuery(tripId: number | null) {
 }
 
 export function useCreateReviewMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (values: ReviewFormValues) => createReview(values),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: reviewsQueryKey });
-    },
+  return useAdminMutation((values: ReviewFormValues) => createReview(values), {
+    queryKey: reviewsQueryKey,
+    successMessage: "Review created.",
+    errorMessage: "Unable to create review.",
   });
 }
 
 export function useDeleteReviewMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => deleteReview(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: reviewsQueryKey });
-    },
+  return useAdminMutation((id: number) => deleteReview(id), {
+    queryKey: reviewsQueryKey,
+    successMessage: "Review deleted.",
+    errorMessage: "Unable to delete review.",
   });
 }
