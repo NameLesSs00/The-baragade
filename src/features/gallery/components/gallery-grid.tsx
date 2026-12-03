@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { GalleryCard } from "@/src/features/gallery/components/gallery-card";
 import { GalleryLightbox } from "@/src/features/gallery/components/gallery-lightbox";
@@ -29,6 +30,7 @@ const cardVariants: Variants = {
 const BATCH_SIZE = 12;
 
 export function GalleryGrid({ images }: GalleryGridProps) {
+  const t = useTranslations("GalleryPage.states");
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const observerRef = useRef<HTMLDivElement | null>(null);
@@ -121,6 +123,8 @@ export function GalleryGrid({ images }: GalleryGridProps) {
         {hasMore && (
           <div
             ref={observerRef}
+            role="status"
+            aria-label={t("loadingMore")}
             className="mt-12 flex items-center justify-center py-6 text-slate-400"
           >
             <Loader2 className="size-6 animate-spin text-[#F36F21]" />

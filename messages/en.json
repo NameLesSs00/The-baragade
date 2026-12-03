@@ -14,7 +14,11 @@
                    "bookNow":  "Book Now",
                    "planMyTrip":  "Book a tour",
                    "takeAction":  "Take Action",
-                   "menu":  "MENU"
+                   "menu":  "MENU",
+                   "location":  "Hurghada, Red Sea, Egypt",
+                   "topTagline":  "Explore with a local team",
+                   "primaryNavigation":  "Primary navigation",
+                   "mobileNavigation":  "Mobile navigation"
                },
     "LocaleSwitcher":  {
                            "label":  "Change language",
@@ -54,7 +58,14 @@
                                 "anyDestination":  "Any destination",
                                 "dateLabel":  "When are you travelling?",
                                 "minPriceLabel":  "Minimum price",
-                                "submit":  "Find tours"
+                                "submit":  "Find tours",
+                                "fallbackActivities":  {
+                                    "seaTrips":  "Sea trips",
+                                    "desertSafari":  "Desert safari",
+                                    "diving":  "Diving",
+                                    "culturalTours":  "Cultural tours",
+                                    "familyFun":  "Family & fun"
+                                }
                             }
              },
     "Categories":  {
@@ -85,6 +96,7 @@
                   "noTours":  "No tours available at the moment.",
                   "bookNow":  "Book Now",
                   "addToCart":  "Add to Cart",
+                  "checkAvailability":  "Check availability and select a date",
                   "saveTrip":  "Save trip",
                   "unsaveTrip":  "Remove from saved trips",
                   "contactForPrice":  "Contact for price",
@@ -107,7 +119,24 @@
                     "subtitle":  "From the turquoise shallows to the golden desert, explore Egypt through a collection of moments worth travelling for.",
                     "title":  "See what adventure feels like.",
                     "viewMore":  "View All Photos",
-                    "loading":  "Loading gallery..."
+                    "loading":  "Loading gallery...",
+                    "chapter":  "THE RED SEA",
+                    "journalTitle":  "Snippets of our tours",
+                    "journalText":  "Real moments captured across our Hurghada and Egypt excursions.",
+                    "emptyTitle":  "There are no current images",
+                    "emptyDescription":  "New photos from our Hurghada and Red Sea excursions will appear here soon.",
+                    "exploreTours":  "Explore our tours",
+                    "journalAriaLabel":  "Travel photo journal",
+                    "viewFullImage":  "View full image",
+                    "previousPhotograph":  "Previous photograph",
+                    "nextPhotograph":  "Next photograph",
+                    "featuredMoment":  "Featured moment",
+                    "previous":  "Previous",
+                    "next":  "Next",
+                    "viewAllPhotos":  "All photos",
+                    "photoAlt":  "Egypt travel photo {id}",
+                    "tourInformation":  "Photo information",
+                    "closeDialog":  "Close dialog"
                 },
     "Blogs":  {
                   "eyebrow":  "The local travel journal",
@@ -117,12 +146,15 @@
                   "readMore":  "Read article",
                   "error":  "Failed to load blogs. Please try again later.",
                   "empty":  "No blogs available at the moment.",
-                  "defaultDescription":  "Discover insider travel ideas and tips for your next adventure in Hurghada."
+                  "defaultDescription":  "Discover insider travel ideas and tips for your next adventure in Hurghada.",
+                  "defaultCategory":  "Travel guide"
               },
     "FAQ":  {
                 "eyebrow":  "Good to know",
                 "title":  "Before you set off.",
                 "subtitle":  "Answers to the questions travellers often ask when planning their Hurghada holiday.",
+                "empty":  "There are no FAQs available at the moment.",
+                "error":  "Questions could not be loaded. Please try again later.",
                 "ctaButton":  "Need more help?",
                 "viewAll":  "View All FAQs →",
                 "defaults":  {
@@ -168,11 +200,28 @@
                 "button":  "Find your tour"
             },
     "Footer":  {
+                   "eyebrow":  "The Red Sea is calling",
+                   "headline":  "Let’s make your holiday memorable.",
+                   "description":  "Discover an adventure that feels like you, from a relaxing island day to a thrilling desert escape.",
+                   "exploreTours":  "Explore all tours",
+                   "explore":  "Explore",
+                   "helpfulLinks":  "Helpful links",
+                   "getInTouch":  "Get in touch",
+                   "allTours":  "All tours",
+                   "experiences":  "Experiences",
+                   "destinations":  "Destinations",
+                   "travelJournal":  "Travel journal",
+                   "about":  "About us",
+                   "gallery":  "Photo gallery",
+                   "faq":  "Frequently asked questions",
+                   "socialAria":  "Visit us on {name}",
+                   "madeForTravelers":  "Made for curious travellers · Hurghada, Egypt",
                    "companyDescription":  "Your trusted travel partner in Hurghada for desert safaris, sea trips, snorkeling, diving and unforgettable excursions across Egypt.",
                    "quickLinks":  "Quick Links",
                    "tripCategories":  "Trip Categories",
                    "contactUs":  "Contact Us",
-                   "address":  "Hurghada, Red Sea, Egypt",
+                   "socialMedia":  "Social media",
+                   "address":  "Hurghada, El Kawthar, Egypt",
                    "chatOnWhatsApp":  "Chat on WhatsApp",
                    "termsConditions":  "Terms \u0026 Conditions",
                    "poweredBy":  "Powered By",
@@ -194,8 +243,11 @@
                                       },
                              "breadcrumb":  {
                                                 "home":  "Home",
+                                                "ariaLabel":  "Breadcrumb",
                                                 "destinations":  "Experiences"
                                             },
+                             "empty":  "There are no destinations available right now.",
+                             "error":  "Destinations could not be loaded. Please try again later.",
                              "card":  {
                                           "trips":  "{count} Trips",
                                           "tripsSingular":  "{count} Trip",
@@ -204,6 +256,10 @@
                                       }
                          },
     "TripsPage":  {
+                      "metadata":  {
+                                       "title":  "Hurghada Tours & Excursions",
+                                       "description":  "Explore tours from Hurghada, including Red Sea boat trips, desert safaris, snorkeling, diving, and Egypt excursions."
+                                   },
                       "hero":  {
                                    "subtitle":  "Browse our curated collection of sea trips, desert safaris, scuba diving, and cultural day tours from Hurghada with clear pricing and local guides.",
                                    "title":  "All Hurghada Tours & Egypt Excursions",
@@ -211,41 +267,202 @@
                                },
                       "breadcrumb":  {
                                          "home":  "Home",
+                                         "ariaLabel":  "Breadcrumb",
                                          "explore":  "All tours"
                                      },
                       "toolbar":  {
-                                      "tripsFound":  "{count} Trips Found",
-                                      "tripFound":  "{count} Trip Found",
+                                      "tripsFound":  "{count} trips found",
+                                      "tripFound":  "{count} trip found",
                                       "filter":  "Filter",
-                                      "searchPlaceholder":  "Search"
+                                      "searchPlaceholder":  "Search",
+                                      "searchLabel":  "Search tours",
+                                      "clearSearch":  "Clear search"
                                   },
                       "sidebar":  {
                                       "filterTitle":  "Filter",
-                                      "clearAll":  "Clear all filter",
+                                      "clearAll":  "Clear all filters",
                                       "destination":  "Destination",
                                       "anyDestination":  "Any Destination",
                                       "priceRange":  "Price Range",
                                       "min":  "Min",
                                       "max":  "Max",
                                       "to":  "To",
-                                      "tripsTypes":  "Trips Types",
+                                      "tripsTypes":  "Trip types",
                                       "allTrips":  "All Trips"
                                   },
                       "grid":  {
                                    "error":  "Failed to load trips. Please try again later.",
                                    "noTripsTitle":  "No trips found",
-                                   "noTripsDescription":  "Try adjusting your filters to see more results."
+                                   "noTripsDescription":  "Try adjusting your filters to see more results.",
+                                   "resetFilters":  "Reset filters"
                                },
                       "mobileFilters":  {
                                             "title":  "Filters",
+                                            "closeButton":  "Close filters",
                                             "applyButton":  "Apply Filters"
                                         },
+                      "pagination":  {
+                                         "previous":  "Previous page",
+                                         "next":  "Next page",
+                                         "goToPage":  "Go to page {page}"
+                                     },
                       "showMore":  {
                                        "loading":  "Loading...",
                                        "button":  "Show More"
-                                   }
+                                   },
+                      "bookingModal":  {
+                                           "close":  "Close availability window",
+                                           "fromPerPerson":  "From {price} / person",
+                                           "contactUs":  "Contact us",
+                                           "selectDepartureDate":  "Select departure date",
+                                           "selectTravelers":  "Select travelers",
+                                           "maxGuests":  "Max {count} guests",
+                                           "adults":  "Adults",
+                                           "adultAge":  "Age 12+",
+                                           "children":  "Children",
+                                           "childAge":  "Age 3–11",
+                                           "proceedToCheckout":  "Proceed to checkout",
+                                           "addedToCart":  "Added to cart!",
+                                           "addToCart":  "Add to cart",
+                                           "quantity":  {
+                                                            "decrease":  "Decrease quantity",
+                                                            "increase":  "Increase quantity"
+                                                        },
+                                           "datePicker":  {
+                                                              "previousMonth":  "Previous month",
+                                                              "nextMonth":  "Next month",
+                                                              "dailyDepartures":  "Daily departures available",
+                                                              "departsOn":  "Departs on {days}",
+                                                              "selected":  "Selected",
+                                                              "unavailable":  "Unavailable"
+                                                          },
+                                           "summary":  {
+                                                           "title":  "Booking summary",
+                                                           "selectDate":  "Please select a date on the calendar",
+                                                           "adultLine":  "Adults: {count} × {price}",
+                                                           "childLine":  "Children: {count} × {price}",
+                                                           "freeCustom":  "Free / custom",
+                                                           "totalDue":  "Total due",
+                                                           "priceWithContact":  "{price} + Contact us",
+                                                           "taxesFees":  "All taxes and fees included",
+                                                           "instantConfirmation":  "Instant reservation confirmation",
+                                                           "freeCancellation":  "Free cancellation up to 24 hours before"
+                                                       }
+                                   },
+                     "single":  {
+                                    "metadata":  {
+                                                     "fallbackTitle":  "Hurghada Excursion",
+                                                     "fallbackDescription":  "Explore tours and excursions from Hurghada with Zabargad.",
+                                                     "notFoundTitle":  "Trip Not Found",
+                                                     "notFoundDescription":  "This tour could not be found."
+                                                 },
+                                    "states":  {
+                                                   "invalidUrl":  "Invalid trip URL",
+                                                   "loading":  "Loading tour details...",
+                                                   "loadErrorTitle":  "Unable to load tour details",
+                                                   "loadErrorDescription":  "Please check your internet connection or try again.",
+                                                   "retry":  "Try Again",
+                                                   "defaultDestination":  "Hurghada"
+                                               },
+                                    "header":  {
+                                                   "ariaLabel":  "Breadcrumb",
+                                                   "home":  "Home",
+                                                   "tours":  "Tours",
+                                                   "backToTours":  "Back to Tours"
+                                               },
+                                    "title":  {
+                                                  "defaultDestination":  "Hurghada",
+                                                  "country":  "Egypt",
+                                                  "instantConfirmation":  "Instant Confirmation",
+                                                  "removeSaved":  "Remove from saved trips",
+                                                  "save":  "Save trip",
+                                                  "saved":  "Saved",
+                                                  "reviewCount":  "{count, plural, one {# review} other {# reviews}}",
+                                                  "freeCancellation":  "Free Cancellation"
+                                              },
+                                    "quickInfo":  {
+                                                      "defaultDestination":  "Hurghada",
+                                                      "country":  "Egypt",
+                                                      "daily":  "Every Day (Daily)",
+                                                      "destination":  "Destination",
+                                                      "duration":  "Duration",
+                                                      "tourType":  "Tour Type",
+                                                      "defaultTourType":  "Sightseeing & Adventure",
+                                                      "availability":  "Availability",
+                                                      "title":  "Tour Details & Key Specs"
+                                                  },
+                                    "bookingCard":  {
+                                                        "whatsappMessage":  "Hello {brand}! I am interested in booking \"{trip}\". Could you please check availability and pricing for me?",
+                                                        "startingFrom":  "Starting from",
+                                                        "contactUs":  "Contact Us",
+                                                        "perPerson":  "/ person",
+                                                        "bestPrice":  "Best Price",
+                                                        "duration":  "Duration",
+                                                        "adultTicket":  "Adult Ticket",
+                                                        "childTicket":  "Child (3–11 yrs)",
+                                                        "availability":  "Availability",
+                                                        "daily":  "Daily",
+                                                        "daysPerWeek":  "{count, plural, one {# day/week} other {# days/week}}",
+                                                        "checkDatesAndBook":  "Check Dates & Book",
+                                                        "inquireOnWhatsApp":  "Inquire on WhatsApp",
+                                                        "instantConfirmation":  "Instant booking confirmation",
+                                                        "freeCancellation":  "Free cancellation up to 24h prior",
+                                                        "bestPriceGuarantee":  "Best price guarantee with no hidden fees"
+                                                    },
+                                    "descriptionTitle":  "About This Experience",
+                                    "highlightsTitle":  "Tour Highlights",
+                                    "inclusions":  {
+                                                       "title":  "What’s Included & Excluded",
+                                                       "included":  "Included in Experience",
+                                                       "notIncluded":  "Not Included"
+                                                   },
+                                    "gallery":  {
+                                                    "tripPhotoAlt":  "Trip photo",
+                                                    "viewFullscreen":  "View Fullscreen",
+                                                    "clickToView":  "Click to view full image in lightbox",
+                                                    "featuredPhotoAlt":  "Featured trip experience",
+                                                    "verifiedExperience":  "Verified Experience",
+                                                    "clickToZoom":  "Click to Zoom",
+                                                    "photoCount":  "{count, plural, one {# Photo} other {# Photos}}",
+                                                    "viewPhoto":  "View photo {number}",
+                                                    "thumbnailAlt":  "Trip thumbnail {number}",
+                                                    "more":  "more"
+                                                },
+                                    "reviews":  {
+                                                    "title":  "Customer Reviews",
+                                                    "basedOn":  "Based on {count, plural, one {# review} other {# reviews}}",
+                                                    "emptyTitle":  "No reviews yet for this tour.",
+                                                    "emptyDescription":  "Be the first to share your experience!"
+                                                },
+                                    "reviewForm":  {
+                                                       "title":  "Share Your Experience",
+                                                       "description":  "Your feedback helps fellow travelers find the best excursions. Required fields are marked",
+                                                       "ratingLabel":  "Your Overall Rating",
+                                                       "ratingOption":  "Rate {rating} out of 5 stars",
+                                                       "ratingExcellent":  "Excellent ({rating}/5)",
+                                                       "ratingVeryGood":  "Very Good ({rating}/5)",
+                                                       "ratingValue":  "{rating}/5",
+                                                       "firstName":  "First Name",
+                                                       "firstNamePlaceholder":  "e.g. Alex",
+                                                       "lastName":  "Last Name",
+                                                       "lastNamePlaceholder":  "e.g. Smith",
+                                                       "email":  "Email Address",
+                                                       "emailPlaceholder":  "e.g. alex@example.com",
+                                                       "review":  "Your Review",
+                                                       "reviewPlaceholder":  "Write about what you enjoyed most: the guide, boat trip, or transfer experience...",
+                                                       "selectRatingError":  "Please select a star rating before submitting.",
+                                                       "success":  "Thank you! Your review has been submitted successfully.",
+                                                       "submitError":  "Failed to submit your review. Please check your information",
+                                                       "submitting":  "Submitting Review...",
+                                                       "submit":  "Submit Review"
+                                                   }
+                                }
                   },
     "GalleryPage":  {
+                        "metadata":  {
+                                         "title":  "Hurghada & Red Sea Photo Gallery",
+                                         "description":  "Browse photos of Red Sea islands, desert safaris, and excursions from Hurghada."
+                                     },
                         "hero":  {
                                      "title":  "Postcards & Moments from the Red Sea",
                                      "subtitle":  "From turquoise island escapes in Hurghada to golden desert sunsets and timeless temples — explore real moments from our Zabargad excursions.",
@@ -253,22 +470,46 @@
                                  },
                         "breadcrumb":  {
                                            "home":  "Home",
+                                           "ariaLabel":  "Breadcrumb",
                                            "gallery":  "Gallery"
                                        },
                         "states":  {
                                        "loading":  "Loading gallery...",
                                        "error":  "Failed to load gallery images.",
-                                       "empty":  "No images available yet."
-                                   }
+                                       "empty":  "The gallery is currently empty.",
+                                       "emptyDescription":  "New photos from our Hurghada and Red Sea excursions will appear here soon.",
+                                       "exploreTours":  "Explore our tours",
+                                       "loadingMore":  "Loading more photos..."
+                                   },
+                        "card":  {
+                                     "viewPhotoMoment":  "View photo moment #{id}",
+                                     "imageAlt":  "{brand} Egypt travel photo #{id}",
+                                     "viewFullPhoto":  "View full photo"
+                                 },
+                        "lightbox":  {
+                                         "dialogLabel":  "Photo viewer",
+                                         "close":  "Close",
+                                         "previousImage":  "Previous image",
+                                         "nextImage":  "Next image",
+                                         "imageAlt":  "Gallery image {id}",
+                                         "zoomHint":  "Click to zoom in",
+                                         "imageCounter":  "Image {current} of {total}"
+                                     }
                     },
     "BlogsPage":  {
+                      "metadata":  {
+                                       "title":  "Egypt Travel Guides & Tips",
+                                       "description":  "Read practical travel guides and local tips for exploring Hurghada, the Red Sea, and Egypt."
+                                   },
                       "hero":  {
+                                   "eyebrow":  "The local travel journal",
                                    "subtitle":  "Ideas, helpful tips, and destination guides from Zabargad to help you make the most of your time in Hurghada and Egypt.",
                                    "title":  "Travel Guide & Red Sea Stories",
                                    "imageAlt":  "Zabargad Travel Guide and Red Sea Stories"
                                },
                       "breadcrumb":  {
                                          "home":  "Home",
+                                         "ariaLabel":  "Breadcrumb",
                                          "blogs":  "Travel guide"
                                      },
                       "search":  {
@@ -289,6 +530,10 @@
                                }
                   },
     "AboutPage":  {
+                      "metadata":  {
+                                       "title":  "About Zabargad",
+                                       "description":  "Learn about Zabargad and our tours and excursions from Hurghada across the Red Sea and Egypt."
+                                   },
                       "hero":  {
                                    "subtitle":  "Our Story · Zabargad",
                                    "title":  "Discover Egypt with people who know it best.",
@@ -297,6 +542,7 @@
                                },
                       "breadcrumb":  {
                                          "home":  "Home",
+                                         "ariaLabel":  "Breadcrumb",
                                          "about":  "About us"
                                      },
                       "intro":  {
@@ -306,16 +552,37 @@
                       "company":  {
                                       "title":  "Your local adventure partner",
                                       "imageAlt":  "Travellers enjoying the Red Sea",
+                                      "imageCaption":  "Explore the Red Sea at your own pace.",
                                       "description":  {
                                                           "part1":  "Travel is more than ticking off landmarks — it is about unhurried moments on turquoise water, warm Bedouin hospitality in the desert, and stories you carry home.",
                                                           "part2":  "Our local team in Hurghada knows the reefs, desert tracks, and historical routes firsthand, so every trip is timed and organised with care."
-                                                      }
+                                                      },
+                                      "features":  {
+                                                       "localKnowledge":  {
+                                                                              "title":  "Local knowledge",
+                                                                              "description":  "Explore with people who know the Red Sea."
+                                                                          },
+                                                       "clearPrices":  {
+                                                                           "title":  "Clear prices",
+                                                                           "description":  "Compare experiences before you book."
+                                                                       },
+                                                       "easyPlanning":  {
+                                                                            "title":  "Easy planning",
+                                                                            "description":  "Choose trips that suit your holiday."
+                                                                        },
+                                                       "personalSupport":  {
+                                                                               "title":  "Personal support",
+                                                                               "description":  "Ask about the details that matter to you."
+                                                                           }
+                                                   }
                                   },
                       "mission":  {
+                                      "eyebrow":  "Purpose",
                                       "title":  "Our Mission",
                                       "description":  "To deliver authentic, safe, and thoughtfully organised Red Sea and Egypt excursions with clear pricing and genuine local care."
                                   },
                       "vision":  {
+                                     "eyebrow":  "Direction",
                                      "title":  "Our Vision",
                                      "description":  "To be the Red Sea\u0027s most trusted local excursion partner — connecting curious travellers with unforgettable sea, desert, and cultural journeys."
                                  },
@@ -338,6 +605,10 @@
                                  }
                   },
     "ContactPage":  {
+                        "metadata":  {
+                                         "title":  "Contact Us",
+                                         "description":  "Contact Zabargad to plan a desert safari, Red Sea excursion, diving trip, or day tour from Hurghada."
+                                     },
                         "hero":  {
                                      "subtitle":  "Get in Touch",
                                      "title":  "Let\u0027s Start Your Next Adventure",
@@ -346,6 +617,7 @@
                                  },
                         "breadcrumb":  {
                                            "home":  "Home",
+                                           "ariaLabel":  "Breadcrumb",
                                            "contact":  "Contact Us"
                                        },
                         "form":  {
@@ -365,7 +637,8 @@
                                                                     "placeholder":  "Write your message"
                                                                 }
                                                 },
-                                     "submit":  "Send Message"
+                                     "submit":  "Send Message",
+                                     "whatsappMessage":  "Hello {brand}!\n\nNew inquiry from the website:\n• Name: {name}\n• WhatsApp: {whatsapp}\n• Message: {message}"
                                  },
                         "info":  {
                                      "location":  {
@@ -375,12 +648,16 @@
                                      "phone":  {
                                                    "label":  "Call Us"
                                                },
+                                     "whatsapp":  {
+                                                      "label":  "WhatsApp"
+                                                  },
                                      "email":  {
                                                    "label":  "Email"
                                                }
                                  },
                         "map":  {
-                                    "title":  "Map of Hurghada, El Kawthar, Egypt"
+                                    "title":  "Map of Hurghada, El Kawthar, Egypt",
+                                    "location":  "Hurghada, El Kawthar, Egypt"
                                 },
                         "social":  {
                                        "title":  "Follow Us",
@@ -388,12 +665,26 @@
                                                      "facebook":  "Facebook",
                                                      "instagram":  "Instagram",
                                                      "tiktok":  "TikTok",
-                                                     "x":  "X"
+                                                     "x":  "X",
+                                                     "tripadvisor":  "Tripadvisor",
+                                                     "whatsapp":  "WhatsApp"
                                                  }
                                    }
                     },
     "CartPage":  {
+                     "metadata":  {
+                                      "title":  "Shopping Cart",
+                                      "description":  "Review your selected tours, travel dates, and booking total."
+                                  },
+                     "breadcrumb":  {
+                                        "ariaLabel":  "Breadcrumb",
+                                        "home":  "Home",
+                                        "tours":  "Tours",
+                                        "cart":  "Shopping Cart ({count})",
+                                        "addMore":  "← Add More Tours"
+                                    },
                      "header":  {
+                                    "eyebrow":  "Review & Checkout",
                                     "title":  "Booking Cart",
                                     "description":  "Review your selected tours before payment"
                                 },
@@ -404,7 +695,14 @@
                                   "remove":  "Remove",
                                   "removeAria":  "Remove {name} from cart",
                                   "travelers":  "{count, plural, one {# Traveler} other {# Travelers}}",
-                                  "perPerson":  "per person"
+                                  "adultCount":  "{count, plural, one {# Adult} other {# Adults}}",
+                                  "childCount":  "{count, plural, one {# Child} other {# Children}}",
+                                  "perPerson":  "per person",
+                                  "defaultDestination":  "Hurghada",
+                                  "customPricing":  "Custom pricing",
+                                  "custom":  "Custom",
+                                  "priceWithCustom":  "{price} + {custom}",
+                                  "contactUs":  "Contact us"
                               },
                      "summary":  {
                                      "title":  "Booking summary",
@@ -414,7 +712,18 @@
                                      "child":  "Child",
                                      "total":  "Total",
                                      "removeAria":  "Remove {name} from booking summary",
-                                     "checkout":  "Proceed to check out →"
+                                     "checkout":  "Proceed to check out →",
+                                     "itemCount":  "{count, plural, one {# tour} other {# tours}}",
+                                     "custom":  "Custom",
+                                     "priceWithCustom":  "{price} + {custom}",
+                                     "contactUs":  "Contact us",
+                                     "taxesIncluded":  "All local taxes included",
+                                     "continueExploring":  "← Continue exploring tours",
+                                     "trust":  {
+                                                   "instantConfirmation":  "Instant reservation confirmation",
+                                                   "freeCancellation":  "Free cancellation up to 24h prior",
+                                                   "secureCheckout":  "Safe & encrypted checkout"
+                                               }
                                  },
                      "empty":  {
                                    "title":  "Your cart is currently empty",

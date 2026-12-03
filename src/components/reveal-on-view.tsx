@@ -16,6 +16,7 @@ interface RevealOnViewProps {
   className?: string;
   direction?: RevealDirection;
   delay?: number;
+  amount?: number;
 }
 
 const hiddenPositions: Record<
@@ -32,11 +33,12 @@ export function RevealOnView({
   className,
   direction = "up",
   delay = 0,
+  amount = 0.22,
 }: RevealOnViewProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, {
     once: true,
-    amount: 0.22,
+    amount,
     margin: "0px 0px -160px 0px",
   });
   const controls = useAnimationControls();

@@ -17,7 +17,7 @@ export type TripTypeNames = {
   en: string;
   fr: string;
   ru: string;
-  ro: string;
+  ro?: string;
 };
 
 export type TripTypeFormValues = {

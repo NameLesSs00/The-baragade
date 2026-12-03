@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { AppImage } from "@/src/shared/components/app-image";
 import { Trash2, MapPin, CalendarDays, Users, Clock } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/src/i18n/navigation";
 
 import type { CartItem } from "@/src/store/use-cart-store";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
@@ -18,6 +17,8 @@ interface CartItemCardProps {
 
 const dateLocaleByLocale: Record<AppLocale, string> = {
   en: "en-GB",
+  fr: "fr-FR",
+  de: "de-DE",
 };
 
 export function CartItemCard({ item, onRemove }: CartItemCardProps) {
@@ -25,8 +26,6 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
   const t = useTranslations("CartPage.item");
   const primaryImage =
     item.trip.images.find((img) => img.isPrimary) ?? item.trip.images[0];
-  
-  const totalTravellers = item.adultCount + item.childCount;
   
   // Format date nicely
   const [year, month, day] = item.date.split("-").map(Number);
@@ -43,7 +42,8 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
   const total = adultSubtotal + childSubtotal;
 
   const tripUrl = `/trips/${generateTripSlug(item.trip.id, item.trip.name)}`;
-  const destinationName = item.trip.destinationInfo?.name || item.trip.destination || "Hurghada";
+  const destinationName =
+    item.trip.destinationInfo?.name || item.trip.destination || t("defaultDestination");
 
   return (
     <div className="flex flex-col gap-4 rounded-[22px] border border-[#dfe9e6] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(18,55,57,0.04)] sm:flex-row sm:gap-6 transition-all hover:shadow-[0_12px_32px_rgba(18,55,57,0.08)]">
@@ -113,8 +113,10 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
           <div className="flex items-center gap-1.5 font-medium">
             <Users size={15} className="text-[#efa153]" />
             <span>
-              {item.adultCount} Adult{item.adultCount !== 1 ? "s" : ""}
-              {item.childCount > 0 ? `, ${item.childCount} Child${item.childCount !== 1 ? "ren" : ""}` : ""}
+              {t("adultCount", { count: item.adultCount })}
+              {item.childCount > 0
+                ? `, ${t("childCount", { count: item.childCount })}`
+                : ""}
             </span>
           </div>
         </div>
@@ -123,15 +125,18 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
         <div className="flex items-baseline justify-between sm:justify-end gap-3 pt-1">
           <span className="text-xs text-[#607476]">
             {item.trip.adultPrice === 0
-              ? "Custom pricing"
+              ? t("customPricing")
               : `${formatPrice(item.trip.adultPrice, item.trip.currencyName)} ${t("perPerson")}`}
           </span>
 
           <span className="font-heading text-2xl font-black text-[#075c61]">
             {(item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0)
               ? total > 0
-                ? `${formatPrice(total, item.trip.currencyName)} + Custom`
-                : "Contact us"
+                ? t("priceWithCustom", {
+                    price: formatPrice(total, item.trip.currencyName),
+                    custom: t("custom"),
+                  })
+                : t("contactUs")
               : formatPrice(total, item.trip.currencyName)}
           </span>
         </div>

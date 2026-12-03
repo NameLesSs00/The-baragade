@@ -14,6 +14,8 @@ interface CheckoutSummaryProps {
 
 const dateLocaleByLocale: Record<AppLocale, string> = {
   en: "en-GB",
+  fr: "fr-FR",
+  de: "de-DE",
 };
 
 export function CheckoutSummary({

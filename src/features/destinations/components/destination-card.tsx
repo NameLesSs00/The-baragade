@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AppImage } from "@/src/shared/components/app-image";
+import { Link } from "@/src/i18n/navigation";
 import type { ApiDestination } from "@/src/features/destinations/api/get-popular-destinations";
 
 interface DestinationCardProps {

@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { Camera } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { Link } from "@/src/i18n/navigation";
 import { useGalleryImagesQuery } from "@/src/features/gallery/api/get-gallery-images";
 import { GalleryGrid } from "@/src/features/gallery/components/gallery-grid";
 import { GalleryHero } from "@/src/features/gallery/components/gallery-hero";
@@ -36,7 +36,7 @@ export function GallerySection() {
       <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
         {/* Breadcrumb Navigation */}
         <motion.nav
-          aria-label="Breadcrumb"
+          aria-label={t("breadcrumb.ariaLabel")}
           className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +52,11 @@ export function GallerySection() {
           </span>
         </motion.nav>
 
-        {isLoading && <GallerySkeleton />}
+        {isLoading && (
+          <div role="status" aria-label={t("states.loading")}>
+            <GallerySkeleton />
+          </div>
+        )}
 
         {isError && (
           <div className="rounded-[22px] border border-red-100 bg-white p-12 text-center shadow-xs">
@@ -68,16 +72,16 @@ export function GallerySection() {
               <Camera size={26} strokeWidth={1.9} />
             </span>
             <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-[#123739]">
-              The gallery is currently empty
+              {t("states.empty")}
             </h2>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#607476]">
-              New photos from our Hurghada and Red Sea excursions will appear here soon.
+              {t("states.emptyDescription")}
             </p>
             <Link
               href="/trips"
               className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#075c61] px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-[#08484d] hover:-translate-y-px"
             >
-              <span>Explore our tours</span>
+              <span>{t("states.exploreTours")}</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>

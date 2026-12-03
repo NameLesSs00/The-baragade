@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { AppImage } from "@/src/shared/components/app-image";
 import { X, CalendarDays, ArrowRight, ShieldCheck, Zap, Lock, ShoppingBag } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,6 +7,7 @@ import { motion, type Variants } from "framer-motion";
 import { useCartStore } from "@/src/store/use-cart-store";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
 import type { AppLocale } from "@/src/i18n/locales";
+import { Link } from "@/src/i18n/navigation";
 
 // Summary mini cards
 const summaryCardContainerVariants: Variants = {
@@ -29,6 +28,8 @@ const summaryCardVariants: Variants = {
 
 const dateLocaleByLocale: Record<AppLocale, string> = {
   en: "en-GB",
+  fr: "fr-FR",
+  de: "de-DE",
 };
 
 export function CartSummary() {
@@ -58,7 +59,7 @@ export function CartSummary() {
           <h2 className="font-heading text-lg font-extrabold text-[#123739]">{t("title")}</h2>
         </div>
         <span className="rounded-full bg-[#f0f6f3] px-2.5 py-0.5 text-xs font-bold text-[#075c61]">
-          {items.length} {items.length === 1 ? "tour" : "tours"}
+          {t("itemCount", { count: items.length })}
         </span>
       </div>
 
@@ -133,10 +134,10 @@ export function CartSummary() {
               <div className="flex items-center justify-between">
                 <span>
                   {t("adult")}: {item.adultCount} ×{" "}
-                  {item.trip.adultPrice === 0 ? "Custom" : formatPrice(item.trip.adultPrice, item.trip.currencyName)}
+                  {item.trip.adultPrice === 0 ? t("custom") : formatPrice(item.trip.adultPrice, item.trip.currencyName)}
                 </span>
                 <span className="font-semibold text-[#123739]">
-                  {item.trip.adultPrice === 0 ? "Custom" : formatPrice(item.adultCount * item.trip.adultPrice, item.trip.currencyName)}
+                  {item.trip.adultPrice === 0 ? t("custom") : formatPrice(item.adultCount * item.trip.adultPrice, item.trip.currencyName)}
                 </span>
               </div>
             )}
@@ -161,13 +162,16 @@ export function CartSummary() {
       <div className="flex items-baseline justify-between">
         <div className="flex flex-col">
           <span className="text-base font-bold text-[#123739]">{t("total")}</span>
-          <span className="text-[11px] text-[#607476]">All local taxes included</span>
+          <span className="text-[11px] text-[#607476]">{t("taxesIncluded")}</span>
         </div>
         <span className="font-heading text-2xl font-black text-[#075c61]">
           {items.some(item => (item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0))
             ? total > 0 
-              ? `${formatPrice(total, currencyName)} + Custom`
-              : "Contact us"
+              ? t("priceWithCustom", {
+                  price: formatPrice(total, currencyName),
+                  custom: t("custom"),
+                })
+              : t("contactUs")
             : formatPrice(total, currencyName)}
         </span>
       </div>
@@ -186,7 +190,7 @@ export function CartSummary() {
           href="/trips"
           className="text-center text-xs font-semibold text-[#607476] hover:text-[#075c61] transition-colors"
         >
-          ← Continue exploring tours
+          {t("continueExploring")}
         </Link>
       </div>
 
@@ -194,15 +198,15 @@ export function CartSummary() {
       <div className="flex flex-col gap-2 rounded-2xl bg-[#f0f6f3]/70 p-4 text-xs text-[#123739] border border-[#dfe9e6]">
         <div className="flex items-center gap-2">
           <Zap size={14} className="text-[#efa153] shrink-0" />
-          <span>Instant reservation confirmation</span>
+          <span>{t("trust.instantConfirmation")}</span>
         </div>
         <div className="flex items-center gap-2">
           <ShieldCheck size={14} className="text-[#075c61] shrink-0" />
-          <span>Free cancellation up to 24h prior</span>
+          <span>{t("trust.freeCancellation")}</span>
         </div>
         <div className="flex items-center gap-2">
           <Lock size={14} className="text-[#075c61] shrink-0" />
-          <span>Safe &amp; encrypted checkout</span>
+          <span>{t("trust.secureCheckout")}</span>
         </div>
       </div>
     </div>

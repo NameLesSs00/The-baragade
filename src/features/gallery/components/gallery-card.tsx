@@ -1,10 +1,11 @@
 "use client";
 
 import { Maximize2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { AppImage } from "@/src/shared/components/app-image";
 import type { GalleryImage } from "@/src/features/gallery/types/gallery";
-import { SITE } from "@/src/shared/config/site-config";
+import { useSiteSetting } from "@/src/shared/components/site-settings-provider";
 
 interface GalleryCardProps {
   image: GalleryImage;
@@ -12,11 +13,14 @@ interface GalleryCardProps {
 }
 
 export function GalleryCard({ image, onExpand }: GalleryCardProps) {
+  const t = useTranslations("GalleryPage.card");
+  const brandName = useSiteSetting("site.brand.name");
+
   return (
     <div
       role="button"
       tabIndex={0}
-      aria-label={`View photo moment #${image.id}`}
+      aria-label={t("viewPhotoMoment", { id: image.id })}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -30,7 +34,11 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#c2d8d0]">
         <AppImage
           src={image.imageUrl}
-          alt={`${SITE.brand.name} Egypt travel photo #${image.id}`}
+          alt={
+            brandName
+              ? t("imageAlt", { brand: brandName, id: image.id })
+              : t("viewPhotoMoment", { id: image.id })
+          }
           fill
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -47,7 +55,7 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
         {/* Minimal Enlarge Pill Bottom Left */}
         <div className="absolute bottom-4 left-4 hidden translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:block">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdfcf9]/95 px-3.5 py-1.5 text-xs font-bold text-[#075c61] shadow-sm">
-            <span>View full photo ↗</span>
+            <span>{t("viewFullPhoto")} ↗</span>
           </span>
         </div>
       </div>

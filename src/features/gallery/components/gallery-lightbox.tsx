@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { AppImage } from "@/src/shared/components/app-image";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import type { GalleryImage } from "@/src/features/gallery/types/gallery";
 
@@ -26,6 +26,7 @@ export function GalleryLightbox({
   onNext,
   onPrev,
 }: GalleryLightboxProps) {
+  const t = useTranslations("GalleryPage.lightbox");
   const [isZoomed, setIsZoomed] = useState(false);
   const [transformOrigin, setTransformOrigin] = useState("50% 50%");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -103,6 +104,9 @@ export function GalleryLightbox({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("dialogLabel")}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
       onClick={onClose}
     >
@@ -110,7 +114,7 @@ export function GalleryLightbox({
       <button
         onClick={(e) => { e.stopPropagation(); onClose(); }}
         className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:h-12 md:w-12"
-        aria-label="Close"
+        aria-label={t("close")}
       >
         <svg
           width="24"
@@ -134,7 +138,7 @@ export function GalleryLightbox({
         <button
           onClick={(e) => { e.stopPropagation(); onPrev(); }}
           className="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:h-12 md:w-12"
-          aria-label="Previous image"
+          aria-label={t("previousImage")}
         >
           <svg
             width="24"
@@ -159,7 +163,7 @@ export function GalleryLightbox({
         <button
           onClick={(e) => { e.stopPropagation(); onNext(); }}
           className="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:h-12 md:w-12"
-          aria-label="Next image"
+          aria-label={t("nextImage")}
         >
           <svg
             width="24"
@@ -189,7 +193,7 @@ export function GalleryLightbox({
       >
         <AppImage
           src={image.imageUrl}
-          alt={`Gallery image ${image.id}`}
+          alt={t("imageAlt", { id: image.id })}
           fill
           fallbackVariant="white"
           className="select-none object-contain"
@@ -208,12 +212,18 @@ export function GalleryLightbox({
       {/* Zoom hint */}
       {!isZoomed && (
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-xs text-white/60 md:bottom-14">
-          Click to zoom in
+          {t("zoomHint")}
         </div>
       )}
 
       {/* Image counter */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-2 text-sm text-white">
+      <div
+        aria-label={t("imageCounter", {
+          current: currentIndex + 1,
+          total: images.length,
+        })}
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-2 text-sm text-white"
+      >
         {currentIndex + 1} / {images.length}
       </div>
     </div>

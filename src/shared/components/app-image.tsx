@@ -1,9 +1,7 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useState, useEffect } from "react";
-
-import { SITE } from "@/src/shared/config/site-config";
+import { useState } from "react";
 
 export interface AppImageProps extends Omit<ImageProps, "onError" | "src"> {
   src?: ImageProps["src"] | null;
@@ -52,7 +50,7 @@ export function LogoPlaceholder({
       <div className="relative flex w-full flex-col items-center justify-center p-3 text-center transition-transform duration-300">
         <Image
           src={logoSrc}
-          alt={SITE.brand.name}
+          alt=""
           width={240}
           height={80}
           className={`max-h-24 w-auto max-w-[80%] object-contain opacity-75 transition-opacity hover:opacity-90 ${logoClassName}`}
@@ -66,6 +64,16 @@ export function LogoPlaceholder({
 
 export function AppImage({
   src,
+  ...props
+}: AppImageProps) {
+  const sourceKey =
+    typeof src === "string" ? src : JSON.stringify(src ?? null);
+
+  return <AppImageWithFallback key={sourceKey} src={src} {...props} />;
+}
+
+function AppImageWithFallback({
+  src,
   alt,
   fallbackVariant = "light",
   fallbackClassName = "",
@@ -78,11 +86,6 @@ export function AppImage({
   ...rest
 }: AppImageProps) {
   const [hasError, setHasError] = useState(false);
-
-  // Reset error state whenever the image source changes
-  useEffect(() => {
-    setHasError(false);
-  }, [src]);
 
   if (!src || (typeof src === "string" && !src.trim()) || hasError) {
     return (
@@ -105,7 +108,7 @@ export function AppImage({
   return (
     <Image
       src={src}
-      alt={alt || SITE.brand.name}
+      alt={alt || ""}
       className={className}
       fill={fill}
       width={width}

@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "@/src/i18n/navigation";
 
 export function ContactBreadcrumb() {
   const t = useTranslations("ContactPage.breadcrumb");
@@ -10,7 +10,7 @@ export function ContactBreadcrumb() {
 
   return (
     <motion.nav
-      aria-label="Breadcrumb"
+      aria-label={t("ariaLabel")}
       className="mb-8 flex items-center justify-center gap-2 text-sm font-medium text-[#607476] sm:mb-12"
       initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}

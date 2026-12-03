@@ -19,7 +19,7 @@ export type DestinationNames = {
   en: string;
   fr: string;
   ru: string;
-  ro: string;
+  ro?: string;
 };
 
 export type DestinationListParams = {

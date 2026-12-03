@@ -2,12 +2,24 @@
 
 import { useTranslations } from "next-intl";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
-import { whatsappUrl } from "@/src/shared/config/site-config";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getSiteSetting,
+  getWhatsAppUrl,
+} from "@/src/shared/config/site-settings";
 
 export function WhatsAppButton() {
   const headerT = useTranslations("Header");
   const footerT = useTranslations("Footer");
-  
+  const settings = useSiteSettings();
+  const href = getWhatsAppUrl(
+    getSiteSetting(settings, "site.contact.whatsappNumber"),
+  );
+
+  if (!href) {
+    return null;
+  }
+
   return (
     <div className="fixed bottom-6 right-6 z-50 flex items-center gap-4 sm:bottom-8 sm:right-8">
       {/* Tooltip */}
@@ -18,7 +30,7 @@ export function WhatsAppButton() {
       </div>
 
       <a
-        href={whatsappUrl()}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         className="flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 sm:size-16"

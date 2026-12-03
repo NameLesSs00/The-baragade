@@ -20,17 +20,31 @@ import {
 import { WhatsAppIcon } from "@/src/shared/components/icons";
 import { useCartStore } from "@/src/store/use-cart-store";
 import type { AppLocale } from "@/src/i18n/locales";
-import { SITE } from "@/src/shared/config/site-config";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getSiteSetting,
+  getWhatsAppUrl,
+} from "@/src/shared/config/site-settings";
 import { RevealOnView } from "@/src/components/reveal-on-view";
 
 export default function CheckoutSuccessPage() {
   const locale = useLocale() as AppLocale;
   const t = useTranslations("CheckoutSuccessPage");
   const { lastBooking } = useCartStore();
+  const settings = useSiteSettings();
+  const brandName = getSiteSetting(settings, "site.brand.name");
+  const whatsappNumber = getSiteSetting(
+    settings,
+    "site.contact.whatsappNumber",
+  );
 
   const handleWhatsAppClick = () => {
-    const nl = "%0A";
-    let message = `Hello Zabaragedae! I just made a reservation.${nl}${nl}`;
+    if (!whatsappNumber) {
+      return;
+    }
+
+    const nl = "\n";
+    let message = `Hello${brandName ? ` ${brandName}` : ""}! I just made a reservation.${nl}${nl}`;
     if (lastBooking) {
       message += `*Lead Guest:* ${lastBooking.firstName} ${lastBooking.lastName}${nl}`;
       message += `*Email:* ${lastBooking.email}${nl}`;
@@ -45,7 +59,11 @@ export default function CheckoutSuccessPage() {
     }
     message += `Could you please confirm the pickup time and details for my trip?`;
 
-    window.open(`https://wa.me/${SITE.contact.whatsapp}?text=${message}`, "_blank");
+    const href = getWhatsAppUrl(whatsappNumber, message);
+
+    if (href) {
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
   };
 
   return (
@@ -75,14 +93,18 @@ export default function CheckoutSuccessPage() {
         </RevealOnView>
 
         {/* Official Voucher Ticket Card */}
-        <RevealOnView className="w-full" delay={0.08}>
+        <RevealOnView className="w-full" delay={0.08} amount={0.05}>
           {lastBooking ? (
             <div className="w-full overflow-hidden rounded-[28px] border border-[#dfe9e6] bg-white text-left shadow-[0_12px_36px_rgba(6,62,66,0.08)]">
             {/* Voucher Header Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dfe9e6] bg-[#f0f6f3] px-6 py-4.5">
               <div className="flex items-center gap-2">
-                <span className="text-base font-extrabold tracking-tight text-[var(--color-deep-ocean)]">Zabaragedae</span>
-                <span className="text-[#b4d3ce]">•</span>
+                {brandName ? (
+                  <>
+                    <span className="text-base font-extrabold tracking-tight text-[var(--color-deep-ocean)]">{brandName}</span>
+                    <span className="text-[#b4d3ce]">•</span>
+                  </>
+                ) : null}
                 <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">Travel Voucher</span>
               </div>
               <div className="flex items-center gap-2">
@@ -232,14 +254,16 @@ export default function CheckoutSuccessPage() {
         {/* Action Buttons: WhatsApp & Home Only (No Print, No IDs) */}
         <RevealOnView className="flex flex-col sm:flex-row items-center gap-3.5 w-full justify-center pt-2" delay={0.14}>
           {/* Main WhatsApp Confirmation CTA */}
-          <button
-            type="button"
-            onClick={handleWhatsAppClick}
-            className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 font-bold text-white shadow-lg shadow-[#25D366]/20 transition-all hover:bg-[#20bd5a] active:scale-[0.98] sm:w-auto"
-          >
-            <WhatsAppIcon className="size-5 text-white" />
-            <span>Connect on WhatsApp for Pickup Time</span>
-          </button>
+          {whatsappNumber ? (
+            <button
+              type="button"
+              onClick={handleWhatsAppClick}
+              className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 font-bold text-white shadow-lg shadow-[#25D366]/20 transition-all hover:bg-[#20bd5a] active:scale-[0.98] sm:w-auto"
+            >
+              <WhatsAppIcon className="size-5 text-white" />
+              <span>Connect on WhatsApp for Pickup Time</span>
+            </button>
+          ) : null}
 
           {/* Back Home */}
           <Link

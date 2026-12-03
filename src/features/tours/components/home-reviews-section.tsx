@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { MessageSquarePlus, Send, Star, X } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 import {
   usePublicReviewsQuery,
@@ -10,6 +11,7 @@ import {
 } from "@/src/features/reviews/hooks";
 
 export function HomeReviewsSection() {
+  const t = useTranslations("Reviews");
   const { data: reviewsResponse, isLoading } = usePublicReviewsQuery({
     pageNumber: 1,
     pageSize: 50,
@@ -97,7 +99,7 @@ export function HomeReviewsSection() {
             </div>
 
             <h2 className="font-heading text-[clamp(32px,3.7vw,54px)] font-extrabold leading-[1.16] tracking-[-0.06em] text-[#123739]">
-              Stories from our travellers.
+              {t("title")}
             </h2>
 
             <p className="mt-[15px] max-w-[580px] text-[17px] leading-[1.6] text-[#607476]">

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion, type Variants, useReducedMotion } from "framer-motion";
 
-import { SITE } from "@/src/shared/config/site-config";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import { getSiteSocialLinks } from "@/src/shared/config/site-settings";
 
 const socialContainerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -25,7 +26,12 @@ export function ContactSocial() {
   const t = useTranslations("ContactPage.social");
   const shouldReduceMotion = useReducedMotion();
 
-  const socialLinks = SITE.social;
+  const settings = useSiteSettings();
+  const socialLinks = getSiteSocialLinks(settings);
+
+  if (socialLinks.length === 0) {
+    return null;
+  }
 
   return (
     <div className="rounded-[22px] border border-[#e1e9e5] bg-white p-5 shadow-[0_8px_24px_rgba(18,55,57,0.05)] sm:p-6">
@@ -51,7 +57,7 @@ export function ContactSocial() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={item.name}
+                  aria-label={t(`links.${item.name.toLowerCase()}`)}
                   className="flex size-11 items-center justify-center rounded-full bg-[#edf6f4] text-[#075c61] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#075c61] hover:text-white"
                 >
                   <Icon className="size-4.5" />

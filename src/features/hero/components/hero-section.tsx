@@ -1,21 +1,25 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { useTripTypesQuery } from "@/src/features/categories/api/get-trip-types";
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
 import { RevealOnView } from "@/src/components/reveal-on-view";
+import { AppImage } from "@/src/shared/components/app-image";
+import { getApiUrl } from "@/src/shared/config/api";
 
 const FALLBACK_ACTIVITIES = [
-  { id: 4, name: "Sea trips" },
-  { id: 5, name: "Desert safari" },
-  { id: 10, name: "Diving" },
-  { id: 6, name: "Cultural tours" },
-  { id: 11, name: "Family & fun" },
+  { id: 4, labelKey: "seaTrips" },
+  { id: 5, labelKey: "desertSafari" },
+  { id: 10, labelKey: "diving" },
+  { id: 6, labelKey: "culturalTours" },
+  { id: 11, labelKey: "familyFun" },
 ];
 
 function getTomorrowDateValue() {
@@ -29,11 +33,101 @@ function getTomorrowDateValue() {
   return `${year}-${month}-${day}`;
 }
 
+type PublicHeroImage = {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  displayOrder: number;
+};
+
+const AUTOPLAY_INTERVAL_MS = 5500;
+
+const FALLBACK_HERO_SLIDES: PublicHeroImage[] = [
+  {
+    id: "fallback-orangebay",
+    title: "",
+    description: "",
+    imageUrl: "/Hero/orangebay.webp",
+    displayOrder: 1,
+  },
+];
+
+function resolveHeroImageUrl(imageUrl: string) {
+  if (!imageUrl) return "/Hero/orangebay.webp";
+  if (imageUrl.startsWith("/") || /^https?:\/\//i.test(imageUrl)) {
+    return imageUrl;
+  }
+  return getApiUrl(imageUrl);
+}
+
 export function HeroSection() {
   const t = useTranslations("Hero");
+  const locale = useLocale();
+  const apiLanguage = locale === "de" ? "ru" : locale;
   const router = useRouter();
   const { data: tripTypes } = useTripTypesQuery();
   const { data: destinations } = useDestinationsQuery(false);
+
+  const heroImagesQuery = useQuery({
+    queryKey: ["public", "hero-images", apiLanguage],
+    queryFn: async (): Promise<PublicHeroImage[]> => {
+      const response = await fetch(
+        getApiUrl("/api/HeroImage/GetAll?PageNumber=1&PageSize=20"),
+        {
+          headers: {
+            Accept: "application/json, text/plain, */*",
+            "Accept-Language": apiLanguage,
+          },
+        },
+      );
+      if (!response.ok) return [];
+      const body = (await response.json()) as {
+        success?: boolean;
+        data?: PublicHeroImage[];
+      };
+      if (!body?.success || !Array.isArray(body.data)) return [];
+      return [...body.data].sort((a, b) => a.displayOrder - b.displayOrder);
+    },
+    staleTime: 60_000,
+  });
+
+  const slides = useMemo(
+    () =>
+      heroImagesQuery.data && heroImagesQuery.data.length > 0
+        ? heroImagesQuery.data
+        : FALLBACK_HERO_SLIDES,
+    [heroImagesQuery.data],
+  );
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [timerResetTick, setTimerResetTick] = useState(0);
+
+  const safeIndex = activeIndex % slides.length;
+  const activeSlide = slides[safeIndex] ?? FALLBACK_HERO_SLIDES[0];
+
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % slides.length);
+    setTimerResetTick((tick) => tick + 1);
+  }, [slides.length]);
+
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+    setTimerResetTick((tick) => tick + 1);
+  }, [slides.length]);
+
+  const handleSelectSlide = useCallback((index: number) => {
+    setActiveIndex(index);
+    setTimerResetTick((tick) => tick + 1);
+  }, []);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timeoutId = window.setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+    }, AUTOPLAY_INTERVAL_MS);
+    return () => window.clearTimeout(timeoutId);
+  }, [safeIndex, slides.length, timerResetTick]);
 
   const [selectedTypeId, setSelectedTypeId] = useState<string>("");
   const [selectedDestinationId, setSelectedDestinationId] = useState<string>("");
@@ -44,7 +138,10 @@ export function HeroSection() {
   const activities =
     tripTypes && tripTypes.length > 0
       ? tripTypes.map((type) => ({ id: type.id, name: type.name.trim() }))
-      : FALLBACK_ACTIVITIES;
+      : FALLBACK_ACTIVITIES.map((activity) => ({
+          id: activity.id,
+          name: t(`finder.fallbackActivities.${activity.labelKey}`),
+        }));
 
   function handleFinderSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -99,27 +196,42 @@ export function HeroSection() {
               <span>{t("eyebrow")}</span>
             </div>
 
-            {/* Headline */}
-            <h1 className="font-heading max-w-[650px] text-[48px] font-extrabold leading-[1.04] tracking-[-0.075em] text-[#123739] sm:text-[clamp(48px,8vw,74px)] lg:text-[clamp(48px,5.2vw,78px)]">
-              {t("titlePart1")}
-              <br />
-              {t("titlePart2")}{" "}
-              <em className="relative inline-block not-italic text-[#075c61]">
-                {t("titleHighlight")}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2 left-[3%] h-2 w-[92%] -rotate-2 rounded-[50%] border-t-[3px] border-[#efa153]"
-                />
-              </em>
-            </h1>
+            {/* Headline & Description (updates with active slide) */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+              >
+                {activeSlide.title ? (
+                  <h1 className="font-heading max-w-[650px] text-[44px] font-extrabold leading-[1.06] tracking-[-0.06em] text-[#123739] sm:text-[clamp(44px,6.5vw,66px)] lg:text-[clamp(44px,4.5vw,68px)]">
+                    {activeSlide.title}
+                  </h1>
+                ) : (
+                  <h1 className="font-heading max-w-[650px] text-[48px] font-extrabold leading-[1.04] tracking-[-0.075em] text-[#123739] sm:text-[clamp(48px,8vw,74px)] lg:text-[clamp(48px,5.2vw,78px)]">
+                    {t("titlePart1")}
+                    <br />
+                    {t("titlePart2")}{" "}
+                    <em className="relative inline-block not-italic text-[#075c61]">
+                      {t("titleHighlight")}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -bottom-2 left-[3%] h-2 w-[92%] -rotate-2 rounded-[50%] border-t-[3px] border-[#efa153]"
+                      />
+                    </em>
+                  </h1>
+                )}
 
-            {/* Description */}
-            <p className="my-6 max-w-[480px] text-base leading-[1.6] text-[#607476] sm:my-[30px] sm:text-[18px]">
-              {t("description")}
-            </p>
+                <p className="my-6 max-w-[480px] text-base leading-[1.6] text-[#607476] sm:my-[30px] sm:text-[18px]">
+                  {activeSlide.description || t("description")}
+                </p>
+              </motion.div>
+            </AnimatePresence>
 
             {/* Dual Pill CTAs */}
-            <div className="flex flex-wrap gap-3.5">
+            <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/trips"
                 className="inline-flex min-h-[46px] sm:min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#efa153] px-[18px] py-3 sm:px-[25px] sm:py-[14px] text-sm sm:text-base font-bold text-[#123739] transition-all hover:bg-[#ffc080] hover:-translate-y-px"
@@ -143,40 +255,97 @@ export function HeroSection() {
           <RevealOnView
             direction="right"
             delay={0.1}
-            className="relative h-[280px] sm:h-[360px] lg:h-[590px] w-full overflow-hidden rounded-[24px_24px_65px_24px] lg:rounded-[32px_32px_110px_32px] bg-[#126b72]"
+            className="relative w-full"
           >
-            <Image
-              src="/Hero/orangebay.webp"
-              alt={t("imageAlt")}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-center"
-            />
+            <div className="relative h-[280px] sm:h-[360px] lg:h-[590px] w-full overflow-hidden rounded-[24px_24px_65px_24px] lg:rounded-[32px_32px_110px_32px] bg-[#126b72]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSlide.id}
+                  initial={{ opacity: 0.35, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.35 }}
+                  transition={{ duration: 0.55, ease: "easeOut" }}
+                  className="absolute inset-0"
+                >
+                  <AppImage
+                    src={resolveHeroImageUrl(activeSlide.imageUrl)}
+                    alt={activeSlide.title || t("imageAlt")}
+                    fill
+                    priority={safeIndex === 0}
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover object-center"
+                  />
+                </motion.div>
+              </AnimatePresence>
 
-            {/* Bottom Teal Vignette */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#052e38]/40 via-transparent to-transparent"
-            />
+              {/* Bottom Teal Vignette */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#052e38]/70 via-[#052e38]/15 to-transparent"
+              />
 
-            {/* Wave Sketch SVG */}
-            <svg
-              className="pointer-events-none absolute right-6 top-7 w-[85px] text-white opacity-85"
-              viewBox="0 0 120 65"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M6 18c12-14 23 14 36 0s24 14 36 0 24 14 36 0M15 36c12-14 23 14 36 0s24 14 36 0M30 54c12-14 23 14 36 0s24 14 36 0" />
-            </svg>
-
-            {/* Floating Location Pill */}
-            <div className="absolute bottom-3.5 left-3.5 lg:bottom-[26px] lg:left-[26px] rounded-full bg-white px-[17px] py-[10px] text-xs font-bold text-[#123739] shadow-sm">
-              ◉ &nbsp; {t("locationBadge")}
+              {/* Wave Sketch SVG */}
+              <svg
+                className="pointer-events-none absolute right-6 top-7 w-[85px] text-white opacity-85"
+                viewBox="0 0 120 65"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18c12-14 23 14 36 0s24 14 36 0 24 14 36 0M15 36c12-14 23 14 36 0s24 14 36 0M30 54c12-14 23 14 36 0s24 14 36 0" />
+              </svg>
             </div>
+
+            {/* Outside Left & Right Prev / Next Buttons */}
+            {slides.length > 1 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous slide"
+                  className="absolute left-2 top-1/2 z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-[#dfe9e6] bg-white/95 text-[#123739] shadow-[0_8px_24px_rgba(18,55,57,0.16)] backdrop-blur-md transition-all hover:scale-105 hover:border-[#075c61] hover:bg-[#075c61] hover:text-white active:scale-95 sm:size-12 lg:-left-6 cursor-pointer"
+                >
+                  <ChevronLeft size={20} strokeWidth={2.4} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next slide"
+                  className="absolute right-2 top-1/2 z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-[#dfe9e6] bg-white/95 text-[#123739] shadow-[0_8px_24px_rgba(18,55,57,0.16)] backdrop-blur-md transition-all hover:scale-105 hover:border-[#075c61] hover:bg-[#075c61] hover:text-white active:scale-95 sm:size-12 lg:-right-6 cursor-pointer"
+                >
+                  <ChevronRight size={20} strokeWidth={2.4} />
+                </button>
+
+                {/* Slide Dots below image */}
+                <div
+                  className="mt-3 flex items-center justify-center gap-1.5"
+                  role="tablist"
+                  aria-label="Hero slide indicators"
+                >
+                  {slides.map((slide, idx) => {
+                    const isActive = idx === safeIndex;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => handleSelectSlide(idx)}
+                        aria-label={`Go to slide ${idx + 1}`}
+                        aria-selected={isActive}
+                        role="tab"
+                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                          isActive
+                            ? "w-6 bg-[#075c61]"
+                            : "w-2 bg-[#075c61]/25 hover:bg-[#075c61]/55"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </>
+            ) : null}
           </RevealOnView>
         </div>
       </section>

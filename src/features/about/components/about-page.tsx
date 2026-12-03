@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Compass, Euro, HeartHandshake, ShieldCheck } from "lucide-react";
+import { Link } from "@/src/i18n/navigation";
 
 const heroContainerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -21,31 +21,31 @@ const heroItemVariants: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
 };
 
-const STORY_FEATURES = [
-  {
-    icon: Compass,
-    title: "Local knowledge",
-    description: "Explore with people who know the Red Sea.",
-  },
-  {
-    icon: Euro,
-    title: "Clear prices",
-    description: "Compare experiences before you book.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Easy planning",
-    description: "Choose trips that suit your holiday.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Personal support",
-    description: "Ask about the details that matter to you.",
-  },
-] as const;
-
 export function AboutPage() {
   const t = useTranslations("AboutPage");
+  const ctaT = useTranslations("Cta");
+  const storyFeatures = [
+    {
+      icon: Compass,
+      title: t("company.features.localKnowledge.title"),
+      description: t("company.features.localKnowledge.description"),
+    },
+    {
+      icon: Euro,
+      title: t("company.features.clearPrices.title"),
+      description: t("company.features.clearPrices.description"),
+    },
+    {
+      icon: ShieldCheck,
+      title: t("company.features.easyPlanning.title"),
+      description: t("company.features.easyPlanning.description"),
+    },
+    {
+      icon: HeartHandshake,
+      title: t("company.features.personalSupport.title"),
+      description: t("company.features.personalSupport.description"),
+    },
+  ];
 
   return (
     <div className="bg-[#fdfcf9] text-[#123739]">
@@ -89,7 +89,7 @@ export function AboutPage() {
       <section className="pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-[112px]">
         <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
           <nav
-            aria-label="Breadcrumb"
+            aria-label={t("breadcrumb.ariaLabel")}
             className="mb-10 sm:mb-14 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
           >
             <Link href="/" className="transition-colors hover:text-[#075c61]">
@@ -116,7 +116,7 @@ export function AboutPage() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#052e38]/45 via-transparent to-transparent"
               />
               <div className="absolute bottom-5 left-5 right-5 text-[13px] font-medium text-white drop-shadow">
-                Explore the Red Sea at your own pace.
+                {t("company.imageCaption")}
               </div>
             </div>
 
@@ -140,7 +140,7 @@ export function AboutPage() {
 
               {/* 2x2 Feature Grid */}
               <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-[27px]">
-                {STORY_FEATURES.map((feat) => {
+                {storyFeatures.map((feat) => {
                   const Icon = feat.icon;
                   return (
                     <div key={feat.title} className="flex items-start gap-3.5">
@@ -172,7 +172,7 @@ export function AboutPage() {
             <div className="rounded-[22px] border border-[#dfe9e6] bg-white p-7 sm:p-10">
               <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
                 <span className="h-0.5 w-[17px] rounded-lg bg-[#efa153]" />
-                <span>Purpose</span>
+                <span>{t("mission.eyebrow")}</span>
               </div>
               <h3 className="font-heading text-2xl sm:text-[32px] font-extrabold tracking-[-0.04em] text-[#123739]">
                 {t("mission.title")}
@@ -186,7 +186,7 @@ export function AboutPage() {
             <div className="rounded-[22px] border border-[#dfe9e6] bg-white p-7 sm:p-10">
               <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
                 <span className="h-0.5 w-[17px] rounded-lg bg-[#075c61]" />
-                <span>Direction</span>
+                <span>{t("vision.eyebrow")}</span>
               </div>
               <h3 className="font-heading text-2xl sm:text-[32px] font-extrabold tracking-[-0.04em] text-[#123739]">
                 {t("vision.title")}
@@ -205,10 +205,10 @@ export function AboutPage() {
           <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] bg-[#075c61] px-6 py-9 text-white sm:px-12 sm:py-12 lg:flex-row lg:items-center">
             <div className="relative z-10">
               <h2 className="font-heading max-w-[650px] text-[clamp(28px,3vw,46px)] font-extrabold leading-[1.15] tracking-[-0.05em]">
-                One holiday. A world of adventures.
+                {ctaT("title")}
               </h2>
               <p className="mt-3 text-base text-[#c9e3df]">
-                Find the experience that makes your Red Sea getaway unforgettable.
+                {ctaT("description")}
               </p>
             </div>
 
@@ -216,7 +216,7 @@ export function AboutPage() {
               href="/trips"
               className="relative z-10 inline-flex min-h-[52px] shrink-0 items-center gap-3 rounded-full bg-[#efa153] px-[25px] py-[14px] text-[15px] font-bold text-[#123739] transition-all hover:bg-[#ffc080] hover:-translate-y-px"
             >
-              <span>Find your tour</span>
+              <span>{ctaT("button")}</span>
               <span className="text-xl leading-none" aria-hidden="true">→</span>
             </Link>
 

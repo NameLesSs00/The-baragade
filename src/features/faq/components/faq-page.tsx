@@ -8,7 +8,11 @@ import { useTranslations } from "next-intl";
 
 import { useQuestionsQuery, type Question } from "@/src/features/faq/api/get-questions";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
-import { whatsappUrl } from "@/src/shared/config/site-config";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getSiteSetting,
+  getWhatsAppUrl,
+} from "@/src/shared/config/site-settings";
 
 function FaqSkeleton() {
   return (
@@ -28,6 +32,11 @@ export function FaqPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const t = useTranslations("FaqPage");
   const faqT = useTranslations("FAQ");
+  const settings = useSiteSettings();
+  const whatsappHref = getWhatsAppUrl(
+    getSiteSetting(settings, "site.contact.whatsappNumber"),
+    "Hello! I have a question about your tours and activities.",
+  );
   const { data: questions, isLoading } = useQuestionsQuery();
 
   const defaultQuestions: Question[] = [
@@ -248,6 +257,7 @@ export function FaqPage() {
             </section>
           </div>
 
+          {whatsappHref ? (
           <div className="relative mt-16 overflow-hidden rounded-3xl border border-[#dfe9e6] bg-gradient-to-br from-[#edf6f3] via-white to-[#f7f4ee] p-6 shadow-[0_12px_35px_rgba(6,62,66,0.06)] sm:mt-20 sm:p-10 lg:p-12">
             <svg
               aria-hidden="true"
@@ -284,7 +294,7 @@ export function FaqPage() {
               </div>
 
               <a
-                href={whatsappUrl("Hello! I have a question about your tours and activities.")}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-[#1ebe5d] hover:shadow-lg hover:scale-105 active:scale-95"
@@ -294,6 +304,7 @@ export function FaqPage() {
               </a>
             </div>
           </div>
+          ) : null}
         </div>
       </main>
     </div>

@@ -1,7 +1,7 @@
 export const locales = [
   "en",
-  // "fr",
-  // "de",
+  "fr",
+  "de",
   // "pl",
 ] as const;
 
@@ -16,8 +16,8 @@ export type ApiLanguage = (typeof apiLanguages)[number];
 
 export const apiLanguageByLocale: Record<AppLocale, ApiLanguage> = {
   en: "en",
-  // fr: "fr",
-  // de: "ru", // API doesn't support "de"; "ru" is the agreed fallback
+  fr: "fr",
+  de: "ru", // API doesn't support "de"; use its agreed fallback
   // pl: "ro", // API doesn't support "pl"; "ro" is the agreed fallback
 };
 

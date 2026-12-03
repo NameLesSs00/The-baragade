@@ -1,13 +1,23 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { TripsPage } from "@/src/features/tours/components/trips-page";
 import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata = createPageMetadata({
-  title: "Hurghada Tours & Excursions",
-  description:
-    "Explore tours from Hurghada, including Red Sea boat trips, desert safaris, snorkeling, diving, and Egypt excursions.",
-  path: "/trips",
-});
+interface PageProps {
+  params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "TripsPage.metadata" });
+
+  return createPageMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/trips",
+  });
+}
 
 export default function Page() {
   return (

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { Camera } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -12,12 +11,7 @@ import {
 
 import { AppImage } from "@/src/shared/components/app-image";
 import { useGalleryImagesQuery } from "@/src/features/gallery/api/get-gallery-images";
-
-const JOURNAL_META = {
-  chapter: "THE RED SEA",
-  title: "Snippets of our tours",
-  text: "Real moments captured across our Hurghada and Egypt excursions.",
-};
+import { Link } from "@/src/i18n/navigation";
 
 const MAIN_IMAGE_SIZES = "(max-width: 768px) 100vw, 60vw";
 
@@ -177,16 +171,16 @@ export function HomeGallerySection() {
               <Camera size={26} strokeWidth={1.9} />
             </span>
             <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#123739]">
-              There are no current images
+              {t("emptyTitle")}
             </h3>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#607476]">
-              New photos from our Hurghada and Red Sea excursions will appear here soon.
+              {t("emptyDescription")}
             </p>
             <Link
               href="/trips"
               className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#075c61] px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-[#08484d] hover:-translate-y-px"
             >
-              <span>Explore our tours</span>
+              <span>{t("exploreTours")}</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -197,7 +191,7 @@ export function HomeGallerySection() {
           <>
             <div
               className="hidden items-center gap-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)_minmax(0,1fr)] lg:gap-6"
-              aria-label="Travel photo journal"
+              aria-label={t("journalAriaLabel")}
             >
               <AnimatePresence
                 initial={false}
@@ -252,10 +246,10 @@ export function HomeGallerySection() {
                       }
                       aria-label={
                         isActive
-                          ? "View full image"
+                          ? t("viewFullImage")
                           : position === "previous"
-                            ? "Previous photograph"
-                            : "Next photograph"
+                              ? t("previousPhotograph")
+                              : t("nextPhotograph")
                       }
                       className={[
                         "group relative w-full overflow-hidden bg-[#c2d8d0] text-left isolate cursor-pointer",
@@ -279,7 +273,7 @@ export function HomeGallerySection() {
                       >
                         <AppImage
                           src={image.imageUrl}
-                          alt={isActive ? JOURNAL_META.title : ""}
+                          alt={isActive ? t("photoAlt", { id: image.id }) : ""}
                           fill
                           sizes={isActive ? MAIN_IMAGE_SIZES : "(max-width: 1024px) 20vw, 260px"}
                           className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.035]"
@@ -288,7 +282,7 @@ export function HomeGallerySection() {
                       {isActive ? (
                         <>
                           <span className="absolute left-[22px] top-[22px] z-10 rounded-full bg-[#fdfcf9] px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#075c61]">
-                            Featured moment
+                            {t("featuredMoment")}
                           </span>
                           <span
                             aria-hidden="true"
@@ -304,7 +298,7 @@ export function HomeGallerySection() {
                             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#063e42]/55"
                           />
                           <span className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 text-xs font-bold text-white lg:text-sm">
-                            <span>{position === "previous" ? "Previous" : "Next"}</span>
+                            <span>{position === "previous" ? t("previous") : t("next")}</span>
                             <span className="text-lg leading-none" aria-hidden="true">
                               {position === "previous" ? "←" : "→"}
                             </span>
@@ -320,7 +314,7 @@ export function HomeGallerySection() {
             <button
               type="button"
               onClick={() => setModalIndex(safeIndex)}
-              aria-label="View full image"
+              aria-label={t("viewFullImage")}
               className="group relative aspect-[1.24] w-full overflow-hidden rounded-[19px] bg-[#c2d8d0] text-left shadow-[0_12px_28px_rgba(22,60,56,0.12)] isolate cursor-pointer md:hidden"
             >
               <div className="absolute inset-0">
@@ -346,7 +340,7 @@ export function HomeGallerySection() {
                   >
                     <AppImage
                       src={images[safeIndex].imageUrl}
-                      alt={JOURNAL_META.title}
+                      alt={t("photoAlt", { id: images[safeIndex].id })}
                       fill
                       sizes={MAIN_IMAGE_SIZES}
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.035]"
@@ -355,7 +349,7 @@ export function HomeGallerySection() {
                 </AnimatePresence>
               </div>
               <span className="absolute left-3.5 top-3.5 z-10 rounded-full bg-[#fdfcf9] px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#075c61] md:left-[22px] md:top-[22px] md:text-[11px]">
-                Featured moment
+                {t("featuredMoment")}
               </span>
               <span
                 aria-hidden="true"
@@ -396,12 +390,12 @@ export function HomeGallerySection() {
               {/* Caption */}
               <div aria-live="polite" aria-atomic="true">
                 <span className="block text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#075c61]">
-                  {JOURNAL_META.chapter}
+                  {t("chapter")}
                 </span>
                 <h3 className="font-heading my-1 text-[23px] md:text-[27px] font-extrabold leading-[1.2] text-[#123739]">
-                  {JOURNAL_META.title}
+                  {t("journalTitle")}
                 </h3>
-                <p className="text-sm text-[#607476]">{JOURNAL_META.text}</p>
+                <p className="text-sm text-[#607476]">{t("journalText")}</p>
               </div>
 
               {/* Actions & Arrows */}
@@ -412,13 +406,13 @@ export function HomeGallerySection() {
                     onClick={() => setModalIndex(safeIndex)}
                     className="whitespace-nowrap bg-transparent py-1 text-[11px] md:text-[13px] font-bold text-[#075c61] hover:underline cursor-pointer"
                   >
-                    View full image <span className="ml-1" aria-hidden="true">↗</span>
+                    {t("viewFullImage")} <span className="ml-1" aria-hidden="true">↗</span>
                   </button>
                   <Link
                     href="/gallery"
                     className="hidden sm:inline-block whitespace-nowrap py-1 text-[13px] font-bold text-[#607476] hover:text-[#075c61] hover:underline"
                   >
-                    All photos →
+                    {t("viewAllPhotos")} →
                   </Link>
                 </div>
 
@@ -426,7 +420,7 @@ export function HomeGallerySection() {
                   <div className="flex gap-2.5">
                     <button
                       type="button"
-                      aria-label="Previous photograph"
+                      aria-label={t("previousPhotograph")}
                       onClick={() => stepJournal(-1)}
                       className="grid size-[44px] md:size-[48px] place-items-center rounded-full border border-[#afc0b9] bg-transparent text-[#075c61] transition-colors hover:border-[#063e42] hover:bg-[#063e42] hover:text-white cursor-pointer"
                     >
@@ -443,7 +437,7 @@ export function HomeGallerySection() {
 
                     <button
                       type="button"
-                      aria-label="Next photograph"
+                      aria-label={t("nextPhotograph")}
                       onClick={() => stepJournal(1)}
                       className="grid size-[44px] md:size-[48px] place-items-center rounded-full border border-[#075c61] bg-[#075c61] text-white transition-colors hover:border-[#063e42] hover:bg-[#063e42] cursor-pointer"
                     >
@@ -470,7 +464,7 @@ export function HomeGallerySection() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Tour information"
+          aria-label={t("tourInformation")}
           onClick={() => setModalIndex(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#03292d]/80 p-4 backdrop-blur-[2px]"
         >
@@ -480,7 +474,7 @@ export function HomeGallerySection() {
           >
             <button
               type="button"
-              aria-label="Close dialog"
+              aria-label={t("closeDialog")}
               onClick={() => setModalIndex(null)}
               className="absolute right-3 top-3 z-10 grid size-[42px] place-items-center rounded-full border border-[#dfe9e6] bg-white text-[22px] leading-none text-[#123739] transition hover:bg-[#f0f6f3] cursor-pointer"
             >
@@ -490,7 +484,7 @@ export function HomeGallerySection() {
             <div className="relative h-[min(55vh,420px)] w-full bg-[#c2d8d0]">
               <AppImage
                 src={images[modalIndex].imageUrl}
-                alt={JOURNAL_META.title}
+                alt={t("photoAlt", { id: images[modalIndex].id })}
                 fill
                 sizes="570px"
                 className="object-cover"
@@ -499,7 +493,7 @@ export function HomeGallerySection() {
 
             <div className="p-7">
               <h2 className="font-heading mb-5 text-[30px] font-extrabold leading-[1.16] tracking-[-0.045em] text-[#123739]">
-                {JOURNAL_META.title}
+                {t("journalTitle")}
               </h2>
 
               <div className="flex items-center justify-between gap-4">
@@ -508,7 +502,7 @@ export function HomeGallerySection() {
                   onClick={() => setModalIndex((modalIndex - 1 + total) % total)}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#bccdcb] bg-transparent px-[18px] py-[11px] text-sm font-bold text-[#075c61] transition-colors hover:bg-[#edf6f4] cursor-pointer"
                 >
-                  ← Previous
+                  ← {t("previous")}
                 </button>
 
                 <span className="text-sm font-medium text-[#607476] tabular-nums">
@@ -520,7 +514,7 @@ export function HomeGallerySection() {
                   onClick={() => setModalIndex((modalIndex + 1) % total)}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#075c61] px-[18px] py-[11px] text-sm font-bold text-white transition-colors hover:bg-[#08484d] cursor-pointer"
                 >
-                  Next →
+                  {t("next")} →
                 </button>
               </div>
             </div>

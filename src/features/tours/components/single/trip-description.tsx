@@ -1,12 +1,14 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Info } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface TripDescriptionProps {
   description: string;
 }
 
 export function TripDescription({ description }: TripDescriptionProps) {
+  const t = useTranslations("TripsPage.single");
   if (!description) return null;
 
   return (
@@ -16,7 +18,7 @@ export function TripDescription({ description }: TripDescriptionProps) {
           <Info size={18} />
         </div>
         <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">
-          About This Experience
+          {t("descriptionTitle")}
         </h2>
       </div>
 

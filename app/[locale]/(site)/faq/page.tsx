@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/src/shared/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Frequently Asked Questions",
   description:
-    "Find answers about booking tours with Zabargad, payments, cancellations, pickups, and trips from Hurghada.",
+    "Find answers about booking tours, payments, cancellations, pickups, and trips from Hurghada.",
   path: "/faq",
 });
 

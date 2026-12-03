@@ -1,39 +1,87 @@
+"use client";
+
 import { MapPin, Clock, Calendar, Compass, ShieldCheck } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import type { Trip } from "@/src/features/tours/types/trip";
+import { formatTripDuration } from "@/src/features/tours/utils/format-trip-duration";
+
+const WEEKDAY_INDEX: Record<string, number> = {
+  sunday: 0,
+  dimanche: 0,
+  sonntag: 0,
+  воскресенье: 0,
+  monday: 1,
+  lundi: 1,
+  montag: 1,
+  понедельник: 1,
+  tuesday: 2,
+  mardi: 2,
+  dienstag: 2,
+  вторник: 2,
+  wednesday: 3,
+  mercredi: 3,
+  mittwoch: 3,
+  среда: 3,
+  thursday: 4,
+  jeudi: 4,
+  donnerstag: 4,
+  четверг: 4,
+  friday: 5,
+  vendredi: 5,
+  freitag: 5,
+  пятница: 5,
+  saturday: 6,
+  samedi: 6,
+  samstag: 6,
+  суббота: 6,
+};
 
 interface TripQuickInfoProps {
   trip: Trip;
 }
 
 export function TripQuickInfo({ trip }: TripQuickInfoProps) {
-  const destinationName = trip.destinationInfo?.name || "Hurghada";
+  const locale = useLocale();
+  const t = useTranslations("TripsPage.single.quickInfo");
+  const destinationName = trip.destinationInfo?.name || t("defaultDestination");
   const daysString =
-    trip.availableDays.length === 7 ? "Every Day (Daily)" : trip.availableDays.join(", ");
+    trip.availableDays.length === 7
+      ? t("daily")
+      : trip.availableDays
+          .map((day) => {
+            const dayIndex = WEEKDAY_INDEX[day.trim().toLocaleLowerCase()];
+            return dayIndex === undefined
+              ? day
+              : new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
+                  new Date(Date.UTC(2024, 0, 7 + dayIndex)),
+                );
+          })
+          .join(", ");
 
   const items = [
     {
-      label: "Destination",
-      value: `${destinationName}, Egypt`,
+      label: t("destination"),
+      value: `${destinationName}, ${t("country")}`,
       icon: MapPin,
       bgColor: "bg-[#f0f6f3]",
       textColor: "text-[var(--color-ocean)]",
     },
     {
-      label: "Duration",
-      value: `${trip.durationValue} ${trip.durationTypeName}`,
+      label: t("duration"),
+      value: formatTripDuration(trip.durationValue, trip.durationTypeName, locale),
       icon: Clock,
       bgColor: "bg-[#fff4e4]",
       textColor: "text-[#a86300]",
     },
     {
-      label: "Tour Type",
-      value: trip.tripTypeName || "Sightseeing & Adventure",
+      label: t("tourType"),
+      value: trip.tripTypeName || t("defaultTourType"),
       icon: Compass,
       bgColor: "bg-[#f0f6f3]",
       textColor: "text-[var(--color-ocean)]",
     },
     {
-      label: "Availability",
+      label: t("availability"),
       value: daysString,
       icon: Calendar,
       bgColor: "bg-emerald-50",
@@ -48,7 +96,7 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
           <ShieldCheck size={18} />
         </div>
         <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">
-          Tour Details & Key Specs
+          {t("title")}
         </h2>
       </div>
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Camera, Sparkles, Maximize2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { TripImage } from "@/src/features/tours/types/trip";
 import { GalleryLightbox } from "@/src/features/gallery/components/gallery-lightbox";
 import { AppImage, LogoPlaceholder } from "@/src/shared/components/app-image";
@@ -12,6 +12,7 @@ interface TripGalleryProps {
 }
 
 export function TripGallery({ images }: TripGalleryProps) {
+  const t = useTranslations("TripsPage.single.gallery");
   const initialPrimary = images.find((img) => img.isPrimary) || images[0];
   const [activeImage, setActiveImage] = useState<TripImage | undefined>(initialPrimary);
   const [lightboxImage, setLightboxImage] = useState<TripImage | null>(null);
@@ -52,7 +53,7 @@ export function TripGallery({ images }: TripGalleryProps) {
         >
           <AppImage
             src={activeImage.imageUrl}
-            alt="Trip photo"
+            alt={t("tripPhotoAlt")}
             fill
             priority
             className="object-cover object-[center_60%] transition-transform duration-700 group-hover:scale-105"
@@ -61,7 +62,7 @@ export function TripGallery({ images }: TripGalleryProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-all group-hover:bg-[var(--color-ocean)]">
             <Maximize2 size={13} />
-            <span>View Fullscreen</span>
+            <span>{t("viewFullscreen")}</span>
           </div>
         </div>
 
@@ -89,11 +90,11 @@ export function TripGallery({ images }: TripGalleryProps) {
         <div
           onClick={() => handleOpenLightbox(activeImage)}
           className="group relative h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#dfe9e6] shadow-sm sm:h-[420px] lg:h-full lg:flex-[2.2]"
-          title="Click to view full image in lightbox"
+          title={t("clickToView")}
         >
           <AppImage
             src={activeImage.imageUrl}
-            alt="Featured trip experience"
+            alt={t("featuredPhotoAlt")}
             fill
             priority
             className="object-cover object-[center_60%] transition-all duration-500 group-hover:scale-105"
@@ -104,18 +105,18 @@ export function TripGallery({ images }: TripGalleryProps) {
           {/* Top Feature Pill */}
           <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[var(--color-deep-ocean)] shadow-md backdrop-blur-md">
             <Sparkles size={14} className="text-[var(--color-brand-orange)]" />
-            <span>Verified Experience</span>
+            <span>{t("verifiedExperience")}</span>
           </div>
 
           {/* Bottom Controls: Photo Count + Click to Zoom Pill */}
           <div className="absolute bottom-4 right-4 flex items-center gap-2">
             <div className="flex items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-all group-hover:bg-[var(--color-ocean)]">
               <Maximize2 size={13} />
-              <span className="hidden sm:inline">Click to Zoom</span>
+              <span className="hidden sm:inline">{t("clickToZoom")}</span>
             </div>
             <div className="flex items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md">
               <Camera size={13} />
-              <span>{images.length} Photos</span>
+              <span>{t("photoCount", { count: images.length })}</span>
             </div>
           </div>
         </div>
@@ -141,11 +142,11 @@ export function TripGallery({ images }: TripGalleryProps) {
                   }
                 }}
                 onDoubleClick={() => handleOpenLightbox(img)}
-                aria-label="View photo"
+                aria-label={t("viewPhoto", { number: index + 1 })}
               >
                 <AppImage
                   src={img.imageUrl}
-                  alt="Trip thumbnail"
+                  alt={t("thumbnailAlt", { number: index + 1 })}
                   fill
                   className="object-cover object-[center_60%] transition-transform duration-500 group-hover:scale-110"
                   sizes="(max-width: 1024px) 25vw, 15vw"
@@ -160,7 +161,7 @@ export function TripGallery({ images }: TripGalleryProps) {
                 {isLastThumbnail && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 text-white font-bold backdrop-blur-[1px] transition-all group-hover:bg-black/70">
                     <span className="text-base sm:text-lg">+{remainingCount}</span>
-                    <span className="text-[10px] sm:text-xs font-medium tracking-wide">more</span>
+                    <span className="text-[10px] sm:text-xs font-medium tracking-wide">{t("more")}</span>
                   </div>
                 )}
               </div>

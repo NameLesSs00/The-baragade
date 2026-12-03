@@ -49,7 +49,7 @@ export function BlogsHero() {
           >
             <span className="inline-block h-0.5 w-4 rounded-full bg-[#efa153]" />
             <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#efa153]">
-              The local travel journal
+              {t("eyebrow")}
             </span>
           </motion.div>
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
-import { useQuestionsQuery, type Question } from "@/src/features/faq/api/get-questions";
+import { useQuestionsQuery } from "@/src/features/faq/api/get-questions";
 
 function FaqSkeleton() {
   return (
@@ -20,22 +20,8 @@ function FaqSkeleton() {
 }
 
 export function FaqSection() {
-  const locale = useLocale();
   const t = useTranslations("FAQ");
-  const { data: questions, isLoading } = useQuestionsQuery({ pageSize: 6 });
-
-  const defaultQuestions: Question[] = [
-    { id: 1, text: t("defaults.q1"), answer: t("defaults.a1") },
-    { id: 2, text: t("defaults.q2"), answer: t("defaults.a2") },
-    { id: 3, text: t("defaults.q3"), answer: t("defaults.a3") },
-    { id: 4, text: t("defaults.q4"), answer: t("defaults.a4") },
-    { id: 5, text: t("defaults.q5"), answer: t("defaults.a5") },
-    { id: 6, text: t("defaults.q6"), answer: t("defaults.a6") },
-  ];
-
-  // Use API questions if available; otherwise fallback to localized default questions
-  const activeQuestions: Question[] =
-    questions && questions.length > 0 ? questions : defaultQuestions;
+  const { data: questions, isLoading, isError } = useQuestionsQuery({ pageSize: 6 });
 
   return (
     <section id="faq" className="section py-16 sm:py-20 lg:py-[94px] bg-white">
@@ -50,9 +36,7 @@ export function FaqSection() {
             </div>
             
             <h2 className="font-heading text-[clamp(32px,3.3vw,48px)] font-extrabold leading-[1.16] tracking-[-0.045em] text-[#142f33]">
-              Before you
-              <br />
-              set off.
+              {t("title")}
             </h2>
             
             <p className="sub mt-[15px] max-w-[620px] text-[17px] leading-[1.6] text-[#5a6e70]">
@@ -72,8 +56,10 @@ export function FaqSection() {
           <div className="faqitems flex flex-col">
             {isLoading && !questions ? (
               <FaqSkeleton />
-            ) : (
-              activeQuestions.map((item, index) => (
+            ) : isError && !questions ? (
+              <p className="text-sm text-[#607476]">{t("error")}</p>
+            ) : questions && questions.length > 0 ? (
+              questions?.map((item, index) => (
                 <details
                   key={item.id}
                   className={`group border-b border-[#e2e9e7] py-[19px] ${index === 0 ? 'pt-0' : ''}`}
@@ -90,6 +76,8 @@ export function FaqSection() {
                   </p>
                 </details>
               ))
+            ) : (
+              <p className="text-sm text-[#607476]">{t("empty")}</p>
             )}
           </div>
           

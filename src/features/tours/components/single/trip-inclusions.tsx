@@ -1,4 +1,5 @@
 import { Check, X, CheckCircle2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface TripInclusionsProps {
   includes: string[];
@@ -6,6 +7,7 @@ interface TripInclusionsProps {
 }
 
 export function TripInclusions({ includes, excludes }: TripInclusionsProps) {
+  const t = useTranslations("TripsPage.single.inclusions");
   const parsedIncludes = includes
     .flatMap((item) => item.split("•"))
     .map((item) => item.trim())
@@ -25,7 +27,7 @@ export function TripInclusions({ includes, excludes }: TripInclusionsProps) {
           <CheckCircle2 size={18} />
         </div>
         <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">
-          What&apos;s Included &amp; Excluded
+          {t("title")}
         </h2>
       </div>
 
@@ -35,7 +37,7 @@ export function TripInclusions({ includes, excludes }: TripInclusionsProps) {
           <div className="rounded-2xl border border-emerald-100/80 bg-emerald-50/40 p-5 sm:p-6">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-emerald-100/70 px-3.5 py-1 text-xs font-bold text-emerald-800">
               <Check size={14} strokeWidth={2.5} />
-              <span>Included in Experience</span>
+              <span>{t("included")}</span>
             </div>
             <ul className="flex flex-col gap-3">
               {parsedIncludes.map((item, i) => (
@@ -57,7 +59,7 @@ export function TripInclusions({ includes, excludes }: TripInclusionsProps) {
           <div className="rounded-2xl border border-rose-100/80 bg-rose-50/30 p-5 sm:p-6">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-rose-100/70 px-3.5 py-1 text-xs font-bold text-rose-800">
               <X size={14} strokeWidth={2.5} />
-              <span>Not Included</span>
+              <span>{t("notIncluded")}</span>
             </div>
             <ul className="flex flex-col gap-3">
               {parsedExcludes.map((item, i) => (

@@ -12,7 +12,7 @@ import { RevealOnView } from "@/src/components/reveal-on-view";
 export const metadata = createPageMetadata({
   title: "Hurghada Tours, Desert Safaris & Red Sea Trips",
   description:
-    "Book desert safaris, Red Sea island trips, snorkeling, diving, and excursions from Hurghada with Zabargad, a local Egypt tour operator.",
+    "Book desert safaris, Red Sea island trips, snorkeling, diving, and excursions from Hurghada with a local Egypt tour operator.",
   path: "/",
 });
 

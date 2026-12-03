@@ -16,10 +16,12 @@ function buildDestinationFormData(values: DestinationFormValues) {
     formData.append("Id", String(values.id));
   }
 
-  const englishName = (values.name || values.names?.en || "").trim();
+  const englishName = (values.names?.en || values.name || "").trim();
+  const frenchName = (values.names?.fr || englishName).trim();
+  const germanName = (values.names?.ru || englishName).trim();
   formData.append("Name.En", englishName);
-  formData.append("Name.Fr", englishName);
-  formData.append("Name.Ru", englishName);
+  formData.append("Name.Fr", frenchName);
+  formData.append("Name.Ru", germanName);
   formData.append("Name.Ro", englishName);
   formData.append("IsFeatured", String(values.isFeatured));
 

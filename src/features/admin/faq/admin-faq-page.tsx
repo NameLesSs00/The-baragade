@@ -11,7 +11,9 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { FormEvent, type ReactNode, useMemo, useState } from "react";
+import { FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
+import { AdminDeletePopup } from "@/src/features/admin/shared/admin-delete-popup";
+import { adminLanguageOptions } from "@/src/features/admin/shared/languages";
 
 import {
   useCreateFaqQuestionMutation,
@@ -315,13 +317,39 @@ function FaqFormFields({
   onClose: () => void;
   question?: FaqQuestion;
 }) {
+  const isEdit = mode === "edit";
   const createMutation = useCreateFaqQuestionMutation();
   const updateMutation = useUpdateFaqQuestionMutation();
-  const [text, setText] = useState(initialText);
-  const [answer, setAnswer] = useState(initialAnswer);
+  const translationsQuery = useFaqQuestionTranslationsQuery(
+    isEdit && question ? question.id : null,
+  );
+  const [texts, setTexts] = useState<{ en: string; fr: string; ru: string }>({
+    en: initialText,
+    fr: "",
+    ru: "",
+  });
+  const [answers, setAnswers] = useState<{ en: string; fr: string; ru: string }>({
+    en: initialAnswer,
+    fr: "",
+    ru: "",
+  });
   const [fieldError, setFieldError] = useState("");
 
-  const isEdit = mode === "edit";
+  useEffect(() => {
+    if (translationsQuery.data) {
+      setTexts({
+        en: translationsQuery.data.text.en || initialText,
+        fr: translationsQuery.data.text.fr || "",
+        ru: translationsQuery.data.text.ru || "",
+      });
+      setAnswers({
+        en: translationsQuery.data.answer.en || initialAnswer,
+        fr: translationsQuery.data.answer.fr || "",
+        ru: translationsQuery.data.answer.ru || "",
+      });
+    }
+  }, [translationsQuery.data, initialText, initialAnswer]);
+
   const submitMutation = isEdit ? updateMutation : createMutation;
   const submitError = getErrorText(submitMutation.error, "");
 
@@ -329,15 +357,25 @@ function FaqFormFields({
     event.preventDefault();
     setFieldError("");
 
-    if (!text.trim() || !answer.trim()) {
-      setFieldError("Both question text and answer are required.");
+    const enText = texts.en.trim();
+    const enAnswer = answers.en.trim();
+    if (!enText || !enAnswer) {
+      setFieldError("Both English question text and answer are required.");
       return;
     }
 
     const values: FaqFormValues = {
       id: question?.id,
-      text: text.trim(),
-      answer: answer.trim(),
+      text: {
+        en: enText,
+        fr: texts.fr.trim() || enText,
+        ru: texts.ru.trim() || enText,
+      },
+      answer: {
+        en: enAnswer,
+        fr: answers.fr.trim() || enAnswer,
+        ru: answers.ru.trim() || enAnswer,
+      },
     };
 
     submitMutation.mutate(values, {
@@ -354,35 +392,66 @@ function FaqFormFields({
       title={isEdit ? `FAQ ${question?.id}` : "Add FAQ"}
     >
       <form className="space-y-5 p-5" onSubmit={handleSubmit}>
-        <div>
-          <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-              Question <span className="text-red-600">*</span>
-            </span>
-            <input
-              className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-              onChange={(event) => setText(event.target.value)}
-              placeholder="e.g. What is the cancellation policy?"
-              required
-              value={text}
-            />
-          </label>
-        </div>
+        <p className="text-[11px] font-medium text-[#607476]">
+          Empty FR/DE fields fall back to EN.
+        </p>
 
-        <div>
-          <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-              Answer <span className="text-red-600">*</span>
-            </span>
-            <textarea
-              className="min-h-32 w-full resize-y rounded-lg border border-black/10 px-3 py-3 text-sm leading-[1.6] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-              onChange={(event) => setAnswer(event.target.value)}
-              placeholder="Detailed answer for travelers..."
-              required
-              value={answer}
-            />
-          </label>
-        </div>
+        {adminLanguageOptions.map((lang) => (
+          <div
+            key={lang.value}
+            className="space-y-3 rounded-xl border border-[#dfe9e6] bg-[#fdfcf9] p-4"
+          >
+            <div className="flex items-center gap-2 text-xs font-bold text-[#123739]">
+              <img
+                src={lang.flagUrl}
+                alt={lang.label}
+                className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
+              />
+              <span>
+                {lang.displayCode} · {lang.label}
+              </span>
+              {lang.value === "en" ? (
+                <span className="text-red-600">*</span>
+              ) : null}
+            </div>
+
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--color-deep-ocean)]">
+                Question
+              </span>
+              <input
+                className="h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+                onChange={(event) =>
+                  setTexts((prev) => ({
+                    ...prev,
+                    [lang.value]: event.target.value,
+                  }))
+                }
+                placeholder={`Question (${lang.displayCode})`}
+                required={lang.value === "en"}
+                value={texts[lang.value]}
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--color-deep-ocean)]">
+                Answer
+              </span>
+              <textarea
+                className="min-h-24 w-full resize-y rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm leading-[1.6] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+                onChange={(event) =>
+                  setAnswers((prev) => ({
+                    ...prev,
+                    [lang.value]: event.target.value,
+                  }))
+                }
+                placeholder={`Answer (${lang.displayCode})`}
+                required={lang.value === "en"}
+                value={answers[lang.value]}
+              />
+            </label>
+          </div>
+        ))}
 
         {fieldError || submitError ? (
           <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -428,8 +497,8 @@ function FaqModalFrame({
   title: string;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="max-h-full w-full max-w-[860px] overflow-y-auto rounded-lg bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+      <section className="flex h-full w-full max-w-[780px] flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
@@ -468,45 +537,13 @@ function ConfirmDeletePanel({
   question: FaqQuestion;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="w-full max-w-[420px] rounded-lg bg-white p-5 shadow-2xl">
-        <h2 className="text-xl font-bold text-[var(--color-deep-ocean)]">
-          Delete FAQ
-        </h2>
-        <p className="mt-3 text-sm leading-[1.7] text-[var(--color-muted)]">
-          This will remove FAQ {question.id}. This action cannot be undone.
-        </p>
-
-        {error ? (
-          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </p>
-        ) : null}
-
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            className="h-10 rounded-lg border border-black/10 px-4 text-sm font-bold text-[var(--color-deep-ocean)]"
-            disabled={isDeleting}
-            onClick={onCancel}
-            type="button"
-          >
-            Cancel
-          </button>
-          <button
-            className="flex h-10 items-center justify-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70"
-            disabled={isDeleting}
-            onClick={onConfirm}
-            type="button"
-          >
-            {isDeleting ? (
-              <Loader2 className="animate-spin" size={17} />
-            ) : (
-              <Trash2 size={17} />
-            )}
-            <span>Delete</span>
-          </button>
-        </div>
-      </section>
-    </div>
+    <AdminDeletePopup
+      title="Delete FAQ"
+      message={`Do you really want to delete FAQ #${question.id}? This action cannot be undone.`}
+      error={error}
+      isPending={isDeleting}
+      onCancel={onCancel}
+      onConfirm={onConfirm}
+    />
   );
 }

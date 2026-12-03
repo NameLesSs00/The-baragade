@@ -168,8 +168,8 @@ export function TourCard({ trip }: TourCardProps) {
               <button
                 type="button"
                 onClick={handleCartClick}
-                aria-label="Add to cart / check dates"
-                title="Add to cart / select departure date"
+                aria-label={t("checkAvailability")}
+                title={t("checkAvailability")}
                 className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer active:scale-95 ${
                   isInCart
                     ? "border-[#075c61] bg-[#f0f6f3] text-[#075c61]"

@@ -1,16 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
-import type { AppLocale } from "@/src/i18n/locales";
+import { useTranslations } from "next-intl";
+import { Link } from "@/src/i18n/navigation";
 
 export function TripsBreadcrumb() {
-  const locale = useLocale() as AppLocale;
   const t = useTranslations("TripsPage.breadcrumb");
   
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={t("ariaLabel")}
       className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
     >
       <Link

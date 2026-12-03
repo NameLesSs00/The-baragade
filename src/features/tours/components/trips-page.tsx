@@ -189,6 +189,7 @@ export function TripsPage() {
                     </h2>
                     <button
                       onClick={() => setIsMobileFiltersOpen(false)}
+                      aria-label={t("mobileFilters.closeButton")}
                       className="flex size-9 items-center justify-center rounded-full bg-slate-100 text-[#1E232A] transition-colors hover:bg-slate-200 cursor-pointer"
                     >
                       <X size={18} />
@@ -238,6 +239,7 @@ export function TripsPage() {
                       setCurrentPage((p) => Math.max(1, p - 1));
                       window.scrollTo({ top: 380, behavior: "smooth" });
                     }}
+                    aria-label={t("pagination.previous")}
                     disabled={currentPage === 1}
                     className="flex size-10 items-center justify-center rounded-full border border-gray-200 bg-white text-[#1E232A] shadow-xs transition-colors hover:border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >
@@ -253,6 +255,7 @@ export function TripsPage() {
                             setCurrentPage(page);
                             window.scrollTo({ top: 380, behavior: "smooth" });
                           }}
+                          aria-label={t("pagination.goToPage", { page })}
                           className={`flex size-10 items-center justify-center rounded-full text-xs font-bold transition-all cursor-pointer ${
                             currentPage === page
                               ? "bg-[#075c61] text-white shadow-md shadow-[#075c61]/20"
@@ -269,6 +272,7 @@ export function TripsPage() {
                       setCurrentPage((p) => Math.min(totalPages, p + 1));
                       window.scrollTo({ top: 380, behavior: "smooth" });
                     }}
+                    aria-label={t("pagination.next")}
                     disabled={currentPage === totalPages}
                     className="flex size-10 items-center justify-center rounded-full border border-gray-200 bg-white text-[#1E232A] shadow-xs transition-colors hover:border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >

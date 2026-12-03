@@ -1,27 +1,53 @@
-import Link from "next/link";
+"use client";
+
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { BrandLogo } from "@/src/shared/components/brand-logo";
-import { mailtoHref, SITE, telHref } from "@/src/shared/config/site-config";
-
-const exploreLinks = [
-  { label: "All tours", href: "/trips" },
-  { label: "Experiences", href: "/experiences" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Travel journal", href: "/blogs" },
-];
-
-const companyLinks = [
-  { label: "About us", href: "/about" },
-  { label: "Photo gallery", href: "/gallery" },
-  { label: "Frequently asked questions", href: "/faq" },
-  { label: "Contact us", href: "/contact-us" },
-];
+import { Link } from "@/src/i18n/navigation";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getHttpUrl,
+  getMailtoHref,
+  getSiteSetting,
+  getSiteSocialLinks,
+  getTelHref,
+} from "@/src/shared/config/site-settings";
 
 const footerLinkClass =
   "inline-flex w-fit items-center gap-1 py-1.5 text-sm text-[#c3dad6] transition-colors hover:text-white";
 
 export function Footer() {
+  const t = useTranslations("Footer");
+  const settings = useSiteSettings();
+  const brandName = getSiteSetting(settings, "site.brand.name");
+  const address = getSiteSetting(settings, "site.contact.address.full");
+  const mapsUrl = getHttpUrl(
+    getSiteSetting(settings, "site.contact.mapsUrl"),
+  );
+  const phone = getSiteSetting(settings, "site.contact.phones.primary");
+  const phoneDisplay = getSiteSetting(
+    settings,
+    "site.contact.phones.primaryDisplay",
+  );
+  const phoneHref = getTelHref(phone);
+  const email = getSiteSetting(settings, "site.contact.emails.primary");
+  const emailHref = getMailtoHref(email);
+  const socialLinks = getSiteSocialLinks(settings);
+  const exploreLinks = [
+    { label: t("allTours"), href: "/trips" },
+    { label: t("experiences"), href: "/experiences" },
+    { label: t("destinations"), href: "/destinations" },
+    { label: t("travelJournal"), href: "/blogs" },
+  ];
+
+  const companyLinks = [
+    { label: t("about"), href: "/about" },
+    { label: t("gallery"), href: "/gallery" },
+    { label: t("faq"), href: "/faq" },
+    { label: t("contactUs"), href: "/contact-us" },
+  ];
+
   return (
     <footer className="mt-14 w-full bg-[#063438] pb-6 text-[#c3dad6] sm:mt-20">
       <div className="mx-auto w-full max-w-[1392px] px-[18px] pt-10 sm:px-[30px] sm:pt-12 lg:px-12 lg:pt-16">
@@ -29,14 +55,13 @@ export function Footer() {
           <div>
             <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#a7d8cf]">
               <span className="h-0.5 w-[17px] rounded-lg bg-[#efa153]" />
-              <span>The Red Sea is calling</span>
+              <span>{t("eyebrow")}</span>
             </div>
             <h2 className="max-w-[650px] font-heading text-[28px] font-extrabold leading-[1.16] tracking-[-0.06em] text-white sm:text-[35px]">
-              Let&apos;s make your holiday memorable.
+              {t("headline")}
             </h2>
             <p className="mt-2.5 max-w-[650px] text-[15px] leading-[1.7] text-[#c3dad6]">
-              Discover an adventure that feels like you, from a relaxing island
-              day to a thrilling desert escape.
+              {t("description")}
             </p>
           </div>
 
@@ -44,7 +69,7 @@ export function Footer() {
             href="/trips"
             className="inline-flex min-h-[50px] shrink-0 items-center gap-2.5 rounded-full bg-[#efa153] px-6 py-3 text-sm font-bold text-[#123739] transition-colors hover:bg-[#075c61] hover:text-white"
           >
-            <span>Explore all tours</span>
+            <span>{t("exploreTours")}</span>
             <ArrowUpRight size={17} />
           </Link>
         </div>
@@ -53,35 +78,42 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <BrandLogo variant="dark" href="/" />
             <p className="mt-5 max-w-[310px] text-sm leading-6 text-[#c3dad6]">
-              Your starting point for sea trips, desert adventures, and cultural
-              discoveries on Egypt&apos;s Red Sea coast.
+              {t("companyDescription")}
             </p>
 
-            <div className="mt-5 flex items-center gap-2.5" aria-label="Social media">
-              {SITE.social.map((item) => {
-                const Icon = item.icon;
+            {socialLinks.length > 0 ? (
+              <div
+                className="mt-5 flex items-center gap-2.5"
+                role="group"
+                aria-label={t("socialMedia")}
+              >
+                {socialLinks.map((item) => {
+                  const Icon = item.icon;
 
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit us on ${item.name}`}
-                    className={`flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-all hover:-translate-y-0.5 hover:text-white ${item.hoverBg}`}
-                  >
-                    <Icon className="size-[17px]" />
-                  </a>
-                );
-              })}
-            </div>
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t("socialAria", {
+                        name: item.name.toLowerCase(),
+                      })}
+                      className={`flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-all hover:-translate-y-0.5 hover:text-white ${item.hoverBg}`}
+                    >
+                      <Icon className="size-[17px]" />
+                    </a>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
 
           <div>
             <h3 className="mb-4 font-heading text-[15px] font-bold text-white">
-              Explore
+              {t("explore")}
             </h3>
-            <nav className="flex flex-col" aria-label="Explore">
+            <nav className="flex flex-col" aria-label={t("explore")}>
               {exploreLinks.map((item) => (
                 <Link className={footerLinkClass} href={item.href} key={item.href}>
                   {item.label}
@@ -92,9 +124,9 @@ export function Footer() {
 
           <div>
             <h3 className="mb-4 font-heading text-[15px] font-bold text-white">
-              Helpful links
+              {t("helpfulLinks")}
             </h3>
-            <nav className="flex flex-col" aria-label="Helpful links">
+            <nav className="flex flex-col" aria-label={t("helpfulLinks")}>
               {companyLinks.map((item) => (
                 <Link className={footerLinkClass} href={item.href} key={item.href}>
                   {item.label}
@@ -103,43 +135,57 @@ export function Footer() {
             </nav>
           </div>
 
-          <div>
-            <h3 className="mb-4 font-heading text-[15px] font-bold text-white">
-              Get in touch
-            </h3>
-            <address className="flex flex-col gap-3 not-italic">
-              <a
-                href={SITE.contact.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-2.5 text-sm leading-6 text-[#c3dad6] transition-colors hover:text-white"
-              >
-                <MapPin className="mt-1 shrink-0 text-[#efa153]" size={16} />
-                <span>{SITE.contact.address.full}</span>
-              </a>
-              <a
-                href={telHref(SITE.contact.phones.primary)}
-                className="flex items-center gap-2.5 text-sm text-[#c3dad6] transition-colors hover:text-white"
-              >
-                <Phone className="shrink-0 text-[#efa153]" size={16} />
-                <span>{SITE.contact.phones.primaryDisplay}</span>
-              </a>
-              <a
-                href={mailtoHref(SITE.contact.emails.primary)}
-                className="flex items-center gap-2.5 break-all text-sm text-[#c3dad6] transition-colors hover:text-white"
-              >
-                <Mail className="shrink-0 text-[#efa153]" size={16} />
-                <span>{SITE.contact.emails.primary}</span>
-              </a>
-            </address>
-          </div>
+          {((address && mapsUrl) || (phoneDisplay && phoneHref) || (email && emailHref)) ? (
+            <div>
+              <h3 className="mb-4 font-heading text-[15px] font-bold text-white">
+                {t("getInTouch")}
+              </h3>
+              <address className="flex flex-col gap-3 not-italic">
+                {address && mapsUrl ? (
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2.5 text-sm leading-6 text-[#c3dad6] transition-colors hover:text-white"
+                  >
+                    <MapPin
+                      className="mt-1 shrink-0 text-[#efa153]"
+                      size={16}
+                    />
+                    <span>{address}</span>
+                  </a>
+                ) : null}
+                {phoneDisplay && phoneHref ? (
+                  <a
+                    href={phoneHref}
+                    className="flex items-center gap-2.5 text-sm text-[#c3dad6] transition-colors hover:text-white"
+                  >
+                    <Phone className="shrink-0 text-[#efa153]" size={16} />
+                    <span>{phoneDisplay}</span>
+                  </a>
+                ) : null}
+                {email && emailHref ? (
+                  <a
+                    href={emailHref}
+                    className="flex items-center gap-2.5 break-all text-sm text-[#c3dad6] transition-colors hover:text-white"
+                  >
+                    <Mail className="shrink-0 text-[#efa153]" size={16} />
+                    <span>{email}</span>
+                  </a>
+                ) : null}
+              </address>
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/15 pt-5 text-xs text-[#a7c2be] sm:mt-12 sm:flex-row sm:gap-4">
-          <span>
-            © {new Date().getFullYear()} {SITE.brand.name}. All rights reserved.
-          </span>
-          <span>Made for curious travellers · Hurghada, Egypt</span>
+          {brandName ? (
+            <span>
+              © {new Date().getFullYear()} {brandName}.{" "}
+              {t("allRightsReserved")}
+            </span>
+          ) : null}
+          <span>{t("madeForTravelers")}</span>
         </div>
       </div>
     </footer>

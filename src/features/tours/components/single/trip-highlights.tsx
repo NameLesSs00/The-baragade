@@ -1,10 +1,12 @@
 import { Sparkles, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface TripHighlightsProps {
   highlights: string[];
 }
 
 export function TripHighlights({ highlights }: TripHighlightsProps) {
+  const t = useTranslations("TripsPage.single");
   const parsedHighlights = highlights
     .flatMap((item) => item.split("•"))
     .map((item) => item.trim())
@@ -19,7 +21,7 @@ export function TripHighlights({ highlights }: TripHighlightsProps) {
           <Sparkles size={18} />
         </div>
         <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">
-          Tour Highlights
+          {t("highlightsTitle")}
         </h2>
       </div>
 

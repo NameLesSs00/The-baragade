@@ -11,7 +11,7 @@ export type LocalizedText = {
   en: string;
   fr: string;
   ru: string;
-  ro: string;
+  ro?: string;
 };
 
 export type DestinationInfo = {

@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
 import { DestinationCard } from "@/src/features/destinations/components/destination-card";
 import { DestinationsHero } from "@/src/features/destinations/components/destinations-hero";
+import { Link } from "@/src/i18n/navigation";
 
 const gridVariants: Variants = {
   hidden: { opacity: 0 },
@@ -28,57 +28,6 @@ const cardVariants: Variants = {
   },
 };
 
-const FALLBACK_DESTINATIONS = [
-  {
-    id: 2,
-    name: "Hurghada",
-    imageUrl:
-      "https://sunnytour.premiumasp.net/images/destinations/71a9e90e-d2a5-486b-9520-9013c7bba806.webp",
-    tripsCount: 0,
-    isFeatured: true,
-  },
-  {
-    id: 5,
-    name: "Cairo",
-    imageUrl:
-      "https://sunnytour.premiumasp.net/images/destinations/f038fe06-62a9-44ec-a73c-f890adce752b.webp",
-    tripsCount: 0,
-    isFeatured: true,
-  },
-  {
-    id: 6,
-    name: "Luxor",
-    imageUrl:
-      "https://sunnytour.premiumasp.net/images/destinations/a7fa59fd-78a4-4568-b804-39b8039cc9cb.webp",
-    tripsCount: 0,
-    isFeatured: true,
-  },
-  {
-    id: 4,
-    name: "Aswan",
-    imageUrl:
-      "https://sunnytour.premiumasp.net/images/destinations/c74ac07e-7c06-455d-95bf-513738b41ee5.webp",
-    tripsCount: 0,
-    isFeatured: true,
-  },
-  {
-    id: 3,
-    name: "Giza",
-    imageUrl:
-      "https://sunnytour.premiumasp.net/images/destinations/760463d9-4275-49e5-af44-fd37f0a94f70.webp",
-    tripsCount: 0,
-    isFeatured: false,
-  },
-  {
-    id: 7,
-    name: "El Gouna",
-    imageUrl:
-      "https://sunnytour.premiumasp.net/images/destinations/ab9c8da6-98c5-41c5-90a7-837c13aa2f62.webp",
-    tripsCount: 0,
-    isFeatured: true,
-  },
-];
-
 function DestinationCardSkeleton() {
   return (
     <div className="h-[260px] sm:h-[300px] lg:h-[330px] w-full animate-pulse rounded-[18px] sm:rounded-[22px] bg-[#dfe9e6]" />
@@ -86,15 +35,10 @@ function DestinationCardSkeleton() {
 }
 
 export function DestinationsPage() {
-  const { data: destinations, isLoading } = useDestinationsQuery(false);
+  const { data: destinations, isLoading, isError } = useDestinationsQuery(false);
   const t = useTranslations("DestinationsPage");
 
-  const rawDestinations =
-    destinations && destinations.length > 0
-      ? destinations
-      : FALLBACK_DESTINATIONS;
-
-  const sortedDestinations = [...rawDestinations].sort((a, b) => {
+  const sortedDestinations = [...(destinations ?? [])].sort((a, b) => {
     if (a.id === 2 || /hurghada/i.test(a.name)) return -1;
     if (b.id === 2 || /hurghada/i.test(b.name)) return 1;
     if (a.isFeatured === b.isFeatured) return a.name.localeCompare(b.name);
@@ -111,14 +55,16 @@ export function DestinationsPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          aria-label="Breadcrumb"
+          aria-label={t("breadcrumb.ariaLabel")}
           className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
         >
           <Link href="/" className="transition-colors hover:text-[#075c61]">
             {t("breadcrumb.home")}
           </Link>
           <span className="mx-2 text-[#aabeba]">/</span>
-          <span className="font-semibold text-[#075c61]">Experiences</span>
+          <span className="font-semibold text-[#075c61]">
+            {t("breadcrumb.destinations")}
+          </span>
         </motion.nav>
 
         {isLoading && !destinations ? (
@@ -127,7 +73,9 @@ export function DestinationsPage() {
               <DestinationCardSkeleton key={i} />
             ))}
           </div>
-        ) : (
+        ) : isError && !destinations ? (
+          <p className="py-12 text-center text-[#607476]">{t("error")}</p>
+        ) : sortedDestinations.length > 0 ? (
           <motion.div
             variants={gridVariants}
             initial="hidden"
@@ -145,6 +93,8 @@ export function DestinationsPage() {
               </motion.div>
             ))}
           </motion.div>
+        ) : (
+          <p className="py-12 text-center text-[#607476]">{t("empty")}</p>
         )}
       </main>
     </div>

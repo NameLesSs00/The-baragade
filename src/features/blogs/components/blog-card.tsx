@@ -1,19 +1,16 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { AppImage } from "@/src/shared/components/app-image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { generateSlug } from "@/src/features/tours/utils/slugify";
 import type { Blog } from "@/src/features/admin/blogs/types";
+import { Link } from "@/src/i18n/navigation";
 
 interface BlogCardProps {
   blog: Blog;
-  fallbackDate?: string;
 }
 
-export function BlogCard({ blog, fallbackDate }: BlogCardProps) {
-  const locale = useLocale();
+export function BlogCard({ blog }: BlogCardProps) {
   const t = useTranslations("Blogs");
 
   // Clean description snippet of markdown / HTML tags
@@ -23,7 +20,7 @@ export function BlogCard({ blog, fallbackDate }: BlogCardProps) {
     .trim();
 
   // Extract category or use default
-  const category = blog.blogSections?.[0]?.title || "Travel guide";
+  const category = blog.blogSections?.[0]?.title || t("defaultCategory");
 
   const slug = generateSlug(blog.id, blog.title);
 

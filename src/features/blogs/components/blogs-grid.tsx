@@ -34,15 +34,6 @@ function BlogCardSkeleton() {
   );
 }
 
-const FALLBACK_DATES = [
-  "Jan 15, 2025",
-  "Jan 8, 2025",
-  "Jan 2, 2025",
-  "Dec 26, 2024",
-  "Dec 18, 2024",
-  "Dec 10, 2024",
-];
-
 const INITIAL_PAGE_SIZE = 6;
 
 export function BlogsGrid() {
@@ -73,16 +64,19 @@ export function BlogsGrid() {
                 whileInView={shouldReduceMotion ? undefined : "show"}
                 viewport={{ once: true, margin: "-40px" }}
               >
-                <BlogCard
-                  blog={blog}
-                  fallbackDate={FALLBACK_DATES[idx % FALLBACK_DATES.length]}
-                />
+                <BlogCard blog={blog} />
               </motion.div>
             ))}
       </div>
 
       {/* Empty State */}
-      {!isLoading && (error || !blogs || blogs.length === 0) && (
+      {!isLoading && error && (
+        <div role="alert" className="py-20 text-center text-base sm:text-lg text-slate-500">
+          {t("error")}
+        </div>
+      )}
+
+      {!isLoading && !error && (!blogs || blogs.length === 0) && (
         <div className="py-20 text-center text-base sm:text-lg text-slate-500">
           {t("empty")}
         </div>

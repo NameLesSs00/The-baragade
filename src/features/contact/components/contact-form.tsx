@@ -5,7 +5,11 @@ import { useTranslations } from "next-intl";
 import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { MessageSquare, Phone, Send, User } from "lucide-react";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
-import { SITE, whatsappUrl } from "@/src/shared/config/site-config";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getSiteSetting,
+  getWhatsAppUrl,
+} from "@/src/shared/config/site-settings";
 
 const formVariants: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -17,6 +21,13 @@ export function ContactForm() {
   const t = useTranslations("ContactPage.form");
   const heroT = useTranslations("ContactPage.hero");
   const shouldReduceMotion = useReducedMotion();
+  const settings = useSiteSettings();
+  const brandName = getSiteSetting(settings, "site.brand.name");
+  const whatsappNumber = getSiteSetting(
+    settings,
+    "site.contact.whatsappNumber",
+  );
+  const whatsappHref = getWhatsAppUrl(whatsappNumber);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -26,9 +37,22 @@ export function ContactForm() {
     e.preventDefault();
     if (!form.name.trim() || !form.whatsapp.trim() || !form.message.trim()) return;
 
-    const message = `Hello ${SITE.brand.name}!\n\nNew Inquiry from Website:\n• Name: ${form.name.trim()}\n• WhatsApp: ${form.whatsapp.trim()}\n• Message: ${form.message.trim()}`;
-    window.open(whatsappUrl(message), "_blank");
+    const message = t("whatsappMessage", {
+      brand: brandName ?? "",
+      name: form.name.trim(),
+      whatsapp: form.whatsapp.trim(),
+      message: form.message.trim(),
+    });
+    const href = getWhatsAppUrl(whatsappNumber, message);
+
+    if (href) {
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
   };
+
+  if (!whatsappHref) {
+    return null;
+  }
 
   return (
     <motion.div

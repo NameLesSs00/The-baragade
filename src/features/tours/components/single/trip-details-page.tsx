@@ -6,6 +6,7 @@ import type { Trip } from "@/src/features/tours/types/trip";
 import { extractIdFromSlug, generateSlug } from "@/src/features/tours/utils/slugify";
 import { useEffect, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 import { TripHeader } from "./trip-header";
 import { TripGallery } from "./trip-gallery";
@@ -42,6 +43,7 @@ function hasItems(items: string[] | undefined) {
 }
 
 export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
+  const t = useTranslations("TripsPage.single.states");
   const tripId = extractIdFromSlug(slug);
 
   const { data: trip, isLoading: isTripLoading, error: tripError } = useTripQuery(
@@ -67,7 +69,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
   if (!tripId) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center bg-[#fdfcf9]">
-        <p className="text-xl font-semibold text-rose-500">Invalid trip URL</p>
+        <p className="text-xl font-semibold text-rose-500">{t("invalidUrl")}</p>
       </div>
     );
   }
@@ -76,7 +78,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#fdfcf9]">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--color-ocean)] border-t-transparent" />
-        <p className="text-sm font-medium text-[var(--color-muted)]">Loading tour details...</p>
+        <p className="text-sm font-medium text-[var(--color-muted)]">{t("loading")}</p>
       </div>
     );
   }
@@ -84,13 +86,13 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
   if (tripError || !trip) {
     return (
       <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 bg-[#fdfcf9] px-4 text-center">
-        <p className="text-xl font-bold text-[var(--color-deep-ocean)]">Unable to load tour details</p>
-        <p className="text-sm text-[var(--color-muted)]">Please check your internet connection or try again.</p>
+        <p className="text-xl font-bold text-[var(--color-deep-ocean)]">{t("loadErrorTitle")}</p>
+        <p className="text-sm text-[var(--color-muted)]">{t("loadErrorDescription")}</p>
         <button 
           onClick={() => window.location.reload()} 
           className="cursor-pointer rounded-full bg-[var(--color-ocean)] px-6 py-2.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[var(--color-ocean-hover)]"
         >
-          Try Again
+          {t("retry")}
         </button>
       </div>
     );
@@ -100,7 +102,8 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
     ? reviews.reduce((acc, r) => acc + r.rate, 0) / reviews.length
     : 0;
 
-  const destinationName = trip.destinationInfo?.name || "Hurghada";
+  const destinationName =
+    trip.destinationInfo?.name || t("defaultDestination");
 
   return (
     <div className="min-h-screen bg-[#fdfcf9]">

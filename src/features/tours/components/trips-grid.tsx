@@ -73,7 +73,7 @@ export function TripsGrid({ trips, isLoading, error, onResetFilters }: TripsGrid
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#075c61] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#064a4e] hover:shadow-md active:scale-95 cursor-pointer"
           >
             <RotateCcw size={14} />
-            <span>Reset Filters</span>
+            <span>{t("resetFilters")}</span>
           </button>
         )}
       </div>

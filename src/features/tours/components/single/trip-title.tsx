@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { MapPin, Star, Clock, Compass, Heart, ShieldCheck, Zap } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import type { Trip } from "@/src/features/tours/types/trip";
 import { useSavedTripsStore } from "@/src/store/use-saved-trips-store";
+import { formatTripDuration } from "@/src/features/tours/utils/format-trip-duration";
 
 interface TripTitleProps {
   trip: Trip;
@@ -12,6 +14,8 @@ interface TripTitleProps {
 }
 
 export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps) {
+  const locale = useLocale();
+  const t = useTranslations("TripsPage.single.title");
   const [mounted, setMounted] = useState(false);
   const isSaved = useSavedTripsStore((state) => state.isTripSaved(trip.id));
   const toggleSaveTrip = useSavedTripsStore((state) => state.toggleSaveTrip);
@@ -20,7 +24,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
     setMounted(true);
   }, []);
 
-  const destinationName = trip.destinationInfo?.name || "Hurghada";
+  const destinationName = trip.destinationInfo?.name || t("defaultDestination");
 
   return (
     <div className="flex flex-col gap-6">
@@ -30,7 +34,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
           {/* Destination Pill */}
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe9e6] bg-[#f0f6f3] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ocean)]">
             <MapPin size={13} className="text-[var(--color-ocean)]" />
-            <span>{destinationName}, Egypt</span>
+            <span>{destinationName}, {t("country")}</span>
           </div>
 
           {/* Tour Type Pill */}
@@ -44,7 +48,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
           {/* Instant Confirmation Pill */}
           <div className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
             <Zap size={12} className="text-emerald-600" />
-            <span>Instant Confirmation</span>
+            <span>{t("instantConfirmation")}</span>
           </div>
         </div>
 
@@ -52,7 +56,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
         <button
           type="button"
           onClick={() => toggleSaveTrip(trip)}
-          aria-label={mounted && isSaved ? "Remove from saved trips" : "Save trip"}
+          aria-label={mounted && isSaved ? t("removeSaved") : t("save")}
           className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm ${
             mounted && isSaved
               ? "border-[#dfe9e6] bg-[#f0f6f3] text-[var(--color-ocean)]"
@@ -67,7 +71,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
                 : "fill-none text-[#8ba9a5] group-hover:text-[var(--color-ocean)]"
             }`}
           />
-          <span>{mounted && isSaved ? "Saved" : "Save"}</span>
+          <span>{mounted && isSaved ? t("saved") : t("save")}</span>
         </button>
       </div>
 
@@ -84,7 +88,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
             {averageRating > 0 ? averageRating.toFixed(1) : "5.0"}
           </span>
           <span className="text-[var(--color-muted)]">
-            ({totalReviews} {totalReviews === 1 ? "review" : "reviews"})
+            ({t("reviewCount", { count: totalReviews })})
           </span>
         </div>
 
@@ -92,14 +96,14 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
 
         <div className="flex items-center gap-1.5 font-medium text-[var(--color-deep-ocean)]">
           <Clock size={16} className="text-[var(--color-brand-orange)]" />
-          <span>{trip.durationValue} {trip.durationTypeName}</span>
+          <span>{formatTripDuration(trip.durationValue, trip.durationTypeName, locale)}</span>
         </div>
 
         <span className="text-[#b4d3ce]">•</span>
 
         <div className="flex items-center gap-1.5 font-medium text-[var(--color-deep-ocean)]">
           <ShieldCheck size={16} className="text-emerald-600" />
-          <span>Free Cancellation</span>
+          <span>{t("freeCancellation")}</span>
         </div>
       </div>
     </div>

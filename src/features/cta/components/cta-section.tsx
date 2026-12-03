@@ -17,10 +17,10 @@ export function CtaSection() {
           {/* Content (z-index above sketch) */}
           <div className="relative z-10">
             <h2 className="font-heading max-w-[650px] text-[30px] font-extrabold leading-[1.16] tracking-[-0.06em] text-white sm:text-[35px] lg:text-[46px]">
-              One holiday. A world of adventures.
+              {t("title")}
             </h2>
             <p className="mt-[10px] max-w-[650px] text-[15px] leading-[1.7] text-[#c9e3df]">
-              Find the experience that makes your Red Sea getaway unforgettable.
+              {t("description")}
             </p>
           </div>
 
@@ -29,7 +29,7 @@ export function CtaSection() {
             href="/trips"
             className="relative z-10 inline-flex shrink-0 items-center gap-3 rounded-full bg-[#efa153] px-[25px] py-[14px] min-h-[52px] text-[15px] font-bold text-[#123739] transition-all hover:bg-[#ffc080] hover:-translate-y-px active:scale-95"
           >
-            <span>Find your tour</span>
+            <span>{t("button")}</span>
             <span className="text-xl leading-none" aria-hidden="true">→</span>
           </Link>
 

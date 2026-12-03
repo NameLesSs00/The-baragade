@@ -38,6 +38,7 @@ export function TripsToolbar({
         />
         <input
           type="text"
+          aria-label={t("searchLabel")}
           placeholder={t("searchPlaceholder")}
           value={searchItem}
           onChange={(e) => setSearchItem(e.target.value)}
@@ -47,6 +48,7 @@ export function TripsToolbar({
           <button
             type="button"
             onClick={() => setSearchItem("")}
+            aria-label={t("clearSearch")}
             className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-gray-400 hover:text-[#1E232A] cursor-pointer"
           >
             <X size={14} />

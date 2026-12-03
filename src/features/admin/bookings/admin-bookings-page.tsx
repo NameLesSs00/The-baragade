@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
+import { AdminDeletePopup } from "@/src/features/admin/shared/admin-delete-popup";
 
 import {
   useBookingDetailQuery,
@@ -575,8 +576,8 @@ function BookingDetailModal({
   const status = booking.status;
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="max-h-full w-full max-w-[720px] overflow-y-auto rounded-lg bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+      <section className="flex h-full w-full max-w-[700px] flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
           <div>
@@ -766,57 +767,14 @@ function ConfirmDeleteModal({
   onConfirm: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="w-full max-w-[420px] rounded-lg bg-white p-5 shadow-2xl">
-        <div className="flex items-start gap-3">
-          <div className="grid size-10 shrink-0 place-items-center rounded-full bg-red-100">
-            <CircleOff className="text-red-600" size={20} />
-          </div>
-          <div>
-            <h2 className="text-lg font-bold text-[var(--color-deep-ocean)]">
-              Delete Booking #{booking.id}
-            </h2>
-            <p className="mt-2 text-sm leading-[1.7] text-[var(--color-muted)]">
-              This will permanently remove the booking for{" "}
-              <span className="font-semibold text-[var(--color-deep-ocean)]">
-                {booking.firstName} {booking.lastName}
-              </span>
-              . This action cannot be undone.
-            </p>
-          </div>
-        </div>
-
-        {error ? (
-          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </p>
-        ) : null}
-
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            className="h-10 rounded-lg border border-black/10 px-4 text-sm font-bold text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)]"
-            disabled={isDeleting}
-            onClick={onCancel}
-            type="button"
-          >
-            Cancel
-          </button>
-          <button
-            className="flex h-10 items-center justify-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70"
-            disabled={isDeleting}
-            onClick={onConfirm}
-            type="button"
-          >
-            {isDeleting ? (
-              <Loader2 className="animate-spin" size={16} />
-            ) : (
-              <Trash2 size={16} />
-            )}
-            Delete
-          </button>
-        </div>
-      </section>
-    </div>
+    <AdminDeletePopup
+      title={`Delete Booking #${booking.id}`}
+      message={`Do you really want to delete the booking for ${booking.firstName} ${booking.lastName}? This action cannot be undone.`}
+      error={error}
+      isPending={isDeleting}
+      onCancel={onCancel}
+      onConfirm={onConfirm}
+    />
   );
 }
 

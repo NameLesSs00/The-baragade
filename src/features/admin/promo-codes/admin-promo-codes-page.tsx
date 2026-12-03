@@ -607,8 +607,8 @@ function PromoCodeModalFrame({
   title: string;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="max-h-full w-full max-w-[620px] overflow-y-auto rounded-lg bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+      <section className="flex h-full w-full max-w-[620px] flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">

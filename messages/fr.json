@@ -6,7 +6,7 @@
                      "backToHome":  "Retour à l\u0027accueil"
                  },
     "Header":  {
-                   "logoHome":  "Logoipsum accueil",
+                   "logoHome":  "Accueil Zabaragedae",
                    "openCart":  "Ouvrir le panier",
                    "openSavedTrips":  "Voyages enregistrés",
                    "openMenu":  "Ouvrir le menu",
@@ -14,7 +14,11 @@
                    "bookNow":  "Réserver",
                    "planMyTrip":  "Planifier mon voyage",
                    "takeAction":  "Réserver",
-                   "menu":  "MENU"
+                   "menu":  "MENU",
+                   "location":  "Hurghada, mer Rouge, Égypte",
+                   "topTagline":  "Explorez avec une équipe locale",
+                   "primaryNavigation":  "Navigation principale",
+                   "mobileNavigation":  "Navigation mobile"
                },
     "LocaleSwitcher":  {
                            "label":  "Changer de langue",
@@ -27,23 +31,43 @@
                        "home":  "Accueil",
                        "trips":  "Excursions",
                        "categories":  "Catégories",
-                       "destinations":  "Destinations",
+                       "destinations":  "Expériences",
                        "blogs":  "Blog",
                        "faq":  "FAQ",
                        "contact":  "Contact",
                        "gallery":  "Galerie",
                        "about":  "À propos",
-                       "allDestinations":  "Toutes les destinations",
+                       "allDestinations":  "Toutes les expériences",
                        "allCategories":  "Toutes les catégories"
                    },
     "Hero":  {
                  "ariaLabel":  "Excursions et safaris vedettes à Hurghada",
-                 "titlePart1":  "L\u0027aventure commence",
-                 "titlePart2":  "à",
-                 "titleHighlight":  "Hurghada",
-                 "description":  "Safaris dans le désert, sorties en mer, snorkeling, plongée et excursions inoubliables — découvrez le meilleur d\u0027Hurghada avec Zabaragedae.",
-                 "ctaExplore":  "Explorer les voyages",
-                 "ctaWhatsapp":  "Contacter sur WhatsApp",
+                 "titlePart1":  "Bien au-delà de la plage.",
+                 "titlePart2":  "Place à",
+                 "titleHighlight":  "l\u0027extraordinaire.",
+                 "description":  "Baignade en mer Rouge, couchers de soleil dans le désert et merveilles de l’Égypte ancienne : trouvez votre prochaine aventure inoubliable à Hurghada.",
+                 "ctaExplore":  "Découvrir nos excursions",
+                 "ctaWhatsapp":  "Nous contacter sur WhatsApp",
+                 "eyebrow":  "Votre aventure commence ici · Égypte",
+                 "ctaSecondary":  "Trouver votre aventure",
+                 "imageAlt":  "Orange Bay, en mer Rouge — Zabaragedae",
+                 "locationBadge":  "Orange Bay · Mer Rouge",
+                 "finder":  {
+                                "activityLabel":  "Quelle activité vous tente ?",
+                                "allExperiences":  "Toutes les expériences",
+                                "destinationLabel":  "Où souhaitez-vous aller ?",
+                                "anyDestination":  "Toutes les destinations",
+                                "dateLabel":  "Quand partez-vous ?",
+                                "minPriceLabel":  "Prix minimum",
+                                "submit":  "Rechercher",
+                                "fallbackActivities":  {
+                                    "seaTrips":  "Sorties en mer",
+                                    "desertSafari":  "Safari dans le désert",
+                                    "diving":  "Plongée",
+                                    "culturalTours":  "Visites culturelles",
+                                    "familyFun":  "Activités en famille"
+                                }
+                            },
                  "highlights":  {
                                     "rating":  {
                                                    "title":  "Expériences les mieux notées",
@@ -74,10 +98,10 @@
                    },
     "Tours":  {
                   "eyebrow":  "NOS CIRCUITS LES PLUS VENDUS",
-                  "titlePrefix":  "Circuits les plus populaires à",
-                  "titleHighlight":  "Hurghada",
+                  "titlePrefix":  "Trouvez votre prochain",
+                  "titleHighlight":  "souvenir inoubliable.",
                   "subtitle":  "Les expériences les mieux notées que nos clients adorent.",
-                  "title":  "Circuits les plus populaires à Hurghada",
+                  "title":  "Trouvez votre prochain souvenir inoubliable.",
                   "featuredTrip":  "Circuit en vedette",
                   "from":  "À partir de",
                   "perPerson":  "par personne",
@@ -87,6 +111,7 @@
                   "noTours":  "Aucun circuit disponible pour le moment.",
                   "bookNow":  "Réserver maintenant",
                   "addToCart":  "Ajouter au panier",
+                  "checkAvailability":  "Vérifier les disponibilités et choisir une date",
                   "saveTrip":  "Enregistrer le circuit",
                   "unsaveTrip":  "Retirer des favoris",
                   "contactForPrice":  "Prix sur demande",
@@ -103,30 +128,51 @@
                                 "exploreTrips":  "Explorer les voyages"
                             },
     "Gallery":  {
-                    "eyebrow":  "NOTRE GALERIE",
-                    "titlePrefix":  "Moments de nos",
-                    "titleHighlight":  "Aventures",
-                    "subtitle":  "De vraies expériences, de vrais voyageurs, de vrais souvenirs à Hurghada.",
-                    "title":  "Moments de nos Aventures",
-                    "viewMore":  "Voir plus",
-                    "loading":  "Chargement de la galerie..."
+                    "eyebrow":  "CARTES POSTALES D’ÉGYPTE",
+                    "titlePrefix":  "Découvrez ce que",
+                    "titleHighlight":  "l\u0027aventure vous réserve.",
+                    "subtitle":  "Des eaux turquoise aux étendues dorées du désert, découvrez l’Égypte à travers des moments qui donnent envie de voyager.",
+                    "title":  "Découvrez ce que l\u0027aventure vous réserve.",
+                    "viewMore":  "Voir toutes les photos",
+                    "loading":  "Chargement de la galerie...",
+                    "chapter":  "LA MER ROUGE",
+                    "journalTitle":  "Quelques instants de nos excursions",
+                    "journalText":  "Des moments authentiques capturés lors de nos excursions à Hurghada et en Égypte.",
+                    "emptyTitle":  "Aucune photo pour le moment",
+                    "emptyDescription":  "De nouvelles photos de nos excursions à Hurghada et en mer Rouge apparaîtront bientôt.",
+                    "exploreTours":  "Découvrir nos excursions",
+                    "journalAriaLabel":  "Carnet photo de voyage",
+                    "viewFullImage":  "Voir l’image en entier",
+                    "previousPhotograph":  "Photo précédente",
+                    "nextPhotograph":  "Photo suivante",
+                    "featuredMoment":  "Moment à la une",
+                    "previous":  "Précédent",
+                    "next":  "Suivant",
+                    "viewAllPhotos":  "Toutes les photos",
+                    "photoAlt":  "Photo de voyage en Égypte n° {id}",
+                    "tourInformation":  "Informations sur la photo",
+                    "closeDialog":  "Fermer la fenêtre"
                 },
     "Blogs":  {
-                  "eyebrow":  "DERNIERS BLOGS",
+                  "eyebrow":  "LE CARNET DE VOYAGE LOCAL",
                   "titlePrefix":  "Conseils de voyage, guides et",
                   "titleHighlight":  "Inspiration",
                   "subtitle":  "Conseils utiles, informations locales et idées de voyage pour votre prochain séjour à Hurghada.",
-                  "title":  "Conseils de voyage, guides et Inspiration",
+                  "title":  "Un peu d\u0027inspiration avant de partir.",
                   "viewMore":  "Voir plus",
                   "readMore":  "Lire la suite",
                   "error":  "Échec du chargement des blogs. Veuillez réessayer plus tard.",
                   "empty":  "Aucun article disponible pour le moment.",
-                  "defaultDescription":  "Découvrez des idées de voyage et des conseils d\u0027initiés pour votre prochaine aventure à Hurghada."
+                  "defaultDescription":  "Découvrez des idées de voyage et des conseils d\u0027initiés pour votre prochaine aventure à Hurghada.",
+                  "defaultCategory":  "Guide de voyage"
               },
     "FAQ":  {
                 "eyebrow":  "FAQS",
-                "title":  "Questions fréquemment posées",
+                "title":  "Avant de partir.",
                 "subtitle":  "Trouvez des réponses rapides aux questions les plus courantes sur nos excursions et services.",
+                "empty":  "Aucune FAQ n’est disponible pour le moment.",
+                "error":  "Impossible de charger les questions. Veuillez réessayer plus tard.",
+                "ctaButton":  "Besoin d’aide ?",
                 "viewAll":  "Voir toutes les FAQ →",
                 "defaults":  {
                                  "q1":  "Quels types d\u0027excursions et d\u0027activités proposez-vous à Hurghada ?",
@@ -143,12 +189,56 @@
                                  "a6":  "Oui, vous pouvez facilement annuler ou reporter. La plupart des excursions permettent des modifications gratuites si elles sont demandées à l\u0027avance. Contactez notre support disponible 24h/24 et 7j/7 sur WhatsApp."
                              }
             },
+    "FaqPage":  {
+                    "breadcrumb":  {
+                                       "home":  "Accueil",
+                                       "faq":  "FAQ"
+                                   },
+                    "hero":  {
+                                 "eyebrow":  "AIDE ET CONSEILS",
+                                 "title":  "Questions fréquemment posées",
+                                 "subtitle":  "Tout ce qu’il faut savoir sur nos safaris dans le désert, excursions en mer Rouge, réservations, paiements et annulations."
+                             },
+                    "search":  {
+                                   "placeholder":  "Rechercher des questions, réservations, safaris...",
+                                   "noResults":  "Aucune question ne correspond à",
+                                   "clearSearch":  "Effacer la recherche"
+                               },
+                    "support":  {
+                                    "eyebrow":  "UNE AUTRE QUESTION ?",
+                                    "title":  "Vous ne trouvez pas la réponse recherchée ?",
+                                    "subtitle":  "Nos spécialistes locaux du voyage à Hurghada sont disponibles 24 h/24 sur WhatsApp pour vous aider à organiser votre séjour, votre transfert depuis l’hôtel ou votre réservation.",
+                                    "button":  "Écrire sur WhatsApp"
+                                }
+                },
+    "Cta":  {
+                "title":  "Un séjour. Mille aventures.",
+                "description":  "Trouvez l’expérience qui rendra inoubliable votre escapade en mer Rouge.",
+                "button":  "Trouver votre excursion"
+            },
     "Footer":  {
+                   "eyebrow":  "La mer Rouge vous appelle",
+                   "headline":  "Rendons vos vacances inoubliables.",
+                   "description":  "Vivez une aventure à votre image, d’une journée paisible sur une île à une escapade exaltante dans le désert.",
+                   "exploreTours":  "Découvrir toutes les excursions",
+                   "explore":  "Explorer",
+                   "helpfulLinks":  "Liens utiles",
+                   "getInTouch":  "Nous contacter",
+                   "allTours":  "Toutes les excursions",
+                   "experiences":  "Expériences",
+                   "destinations":  "Destinations",
+                   "travelJournal":  "Carnet de voyage",
+                   "about":  "À propos",
+                   "gallery":  "Galerie photos",
+                   "faq":  "Questions fréquentes",
+                   "socialMedia":  "Réseaux sociaux",
+                   "socialAria":  "Nous suivre sur {name}",
+                   "madeForTravelers":  "Pour les voyageurs curieux · Hurghada, Égypte",
                    "companyDescription":  "Votre partenaire de voyage de confiance à Hurghada pour les safaris dans le désert, excursions en mer, plongée avec tuba et aventures inoubliables.",
                    "quickLinks":  "Liens rapides",
                    "tripCategories":  "Catégories de voyages",
                    "contactUs":  "Contactez-nous",
-                   "address":  "Hurghada, Mer Rouge, Égypte",
+                   "address":  "Hurghada, El Kawthar, Égypte",
                    "chatOnWhatsApp":  "Discuter sur WhatsApp",
                    "termsConditions":  "Conditions générales",
                    "poweredBy":  "Propulsé par",
@@ -170,8 +260,11 @@
                                       },
                              "breadcrumb":  {
                                                 "home":  "Accueil",
-                                                "destinations":  "Destinations"
+                                                "ariaLabel":  "Fil d\u0027Ariane",
+                                                "destinations":  "Expériences"
                                             },
+                             "empty":  "Aucune destination n\u0027est disponible pour le moment.",
+                             "error":  "Impossible de charger les destinations. Veuillez réessayer plus tard.",
                              "card":  {
                                           "trips":  "{count} voyages",
                                           "tripsSingular":  "{count} voyage",
@@ -180,6 +273,10 @@
                                       }
                          },
     "TripsPage":  {
+                      "metadata":  {
+                                       "title":  "Excursions à Hurghada et voyages en Égypte",
+                                       "description":  "Découvrez les excursions au départ d’Hurghada : sorties en bateau en mer Rouge, safaris dans le désert, snorkeling, plongée et visites en Égypte."
+                                   },
                       "hero":  {
                                    "subtitle":  "De la plongée en Mer Rouge et safaris dans le désert aux voyages historiques vers Le Caire, Louxor et Assouan — réservez votre aventure aujourd\u0027hui.",
                                    "title":  "Excursions et Circuits Inoubliables en Égypte",
@@ -187,66 +284,250 @@
                                },
                       "breadcrumb":  {
                                          "home":  "Accueil",
+                                         "ariaLabel":  "Fil d’Ariane",
                                          "explore":  "Excursions"
                                      },
                       "toolbar":  {
-                                      "tripsFound":  "{count} voyages trouvés",
-                                      "tripFound":  "{count} voyage trouvé",
+                                      "tripsFound":  "{count} excursions trouvées",
+                                      "tripFound":  "{count} excursion trouvée",
                                       "filter":  "Filtrer",
-                                      "searchPlaceholder":  "Rechercher"
+                                      "searchPlaceholder":  "Rechercher",
+                                      "searchLabel":  "Rechercher des excursions",
+                                      "clearSearch":  "Effacer la recherche"
                                   },
                       "sidebar":  {
                                       "filterTitle":  "Filtrer",
                                       "clearAll":  "Effacer tous les filtres",
                                       "destination":  "Destination",
-                                      "anyDestination":  "N importe quelle destination",
+                                      "anyDestination":  "N’importe quelle destination",
                                       "priceRange":  "Fourchette de prix",
                                       "min":  "Min",
                                       "max":  "Max",
                                       "to":  "À",
-                                      "tripsTypes":  "Types de voyages",
-                                      "allTrips":  "Tous les voyages"
+                                      "tripsTypes":  "Types d’excursions",
+                                      "allTrips":  "Toutes les excursions"
                                   },
                       "grid":  {
                                    "error":  "Échec du chargement des voyages. Veuillez réessayer plus tard.",
                                    "noTripsTitle":  "Aucun voyage trouvé",
-                                   "noTripsDescription":  "Essayez d ajuster vos filtres pour voir plus de résultats."
+                                   "noTripsDescription":  "Essayez d’ajuster vos filtres pour voir plus de résultats.",
+                                   "resetFilters":  "Réinitialiser les filtres"
                                },
                       "mobileFilters":  {
                                             "title":  "Filtres",
+                                            "closeButton":  "Fermer les filtres",
                                             "applyButton":  "Appliquer les filtres"
                                         },
+                      "pagination":  {
+                                         "previous":  "Page précédente",
+                                         "next":  "Page suivante",
+                                         "goToPage":  "Aller à la page {page}"
+                                     },
                       "showMore":  {
                                        "loading":  "Chargement...",
                                        "button":  "Voir plus"
-                                   }
+                                   },
+                      "bookingModal":  {
+                                           "close":  "Fermer la fenêtre des disponibilités",
+                                           "fromPerPerson":  "À partir de {price} / personne",
+                                           "contactUs":  "Nous contacter",
+                                           "selectDepartureDate":  "Choisissez une date de départ",
+                                           "selectTravelers":  "Choisissez le nombre de voyageurs",
+                                           "maxGuests":  "Maximum : {count} voyageurs",
+                                           "adults":  "Adultes",
+                                           "adultAge":  "À partir de 12 ans",
+                                           "children":  "Enfants",
+                                           "childAge":  "De 3 à 11 ans",
+                                           "proceedToCheckout":  "Passer au paiement",
+                                           "addedToCart":  "Ajouté au panier !",
+                                           "addToCart":  "Ajouter au panier",
+                                           "quantity":  {
+                                                            "decrease":  "Diminuer la quantité",
+                                                            "increase":  "Augmenter la quantité"
+                                                        },
+                                           "datePicker":  {
+                                                              "previousMonth":  "Mois précédent",
+                                                              "nextMonth":  "Mois suivant",
+                                                              "dailyDepartures":  "Départs disponibles tous les jours",
+                                                              "departsOn":  "Départs les {days}",
+                                                              "selected":  "Sélectionné",
+                                                              "unavailable":  "Indisponible"
+                                                          },
+                                           "summary":  {
+                                                           "title":  "Récapitulatif de la réservation",
+                                                           "selectDate":  "Veuillez choisir une date dans le calendrier",
+                                                           "adultLine":  "Adultes : {count} × {price}",
+                                                           "childLine":  "Enfants : {count} × {price}",
+                                                           "freeCustom":  "Gratuit / sur mesure",
+                                                           "totalDue":  "Total à payer",
+                                                           "priceWithContact":  "{price} + nous contacter",
+                                                           "taxesFees":  "Taxes et frais inclus",
+                                                           "instantConfirmation":  "Confirmation immédiate de la réservation",
+                                                           "freeCancellation":  "Annulation gratuite jusqu’à 24 h avant le départ"
+                                                       }
+                                   },
+                     "single":  {
+                                    "metadata":  {
+                                                     "fallbackTitle":  "Excursion à Hurghada",
+                                                     "fallbackDescription":  "Découvrez les excursions au départ d’Hurghada avec Zabargad.",
+                                                     "notFoundTitle":  "Excursion introuvable",
+                                                     "notFoundDescription":  "Cette excursion est introuvable."
+                                                 },
+                                    "states":  {
+                                                   "invalidUrl":  "URL d’excursion invalide",
+                                                   "loading":  "Chargement des détails de l’excursion...",
+                                                   "loadErrorTitle":  "Impossible de charger les détails de l’excursion",
+                                                   "loadErrorDescription":  "Vérifiez votre connexion Internet ou réessayez.",
+                                                   "retry":  "Réessayer",
+                                                   "defaultDestination":  "Hurghada"
+                                               },
+                                    "header":  {
+                                                   "ariaLabel":  "Fil d’Ariane",
+                                                   "home":  "Accueil",
+                                                   "tours":  "Excursions",
+                                                   "backToTours":  "Retour aux excursions"
+                                               },
+                                    "title":  {
+                                                  "defaultDestination":  "Hurghada",
+                                                  "country":  "Égypte",
+                                                  "instantConfirmation":  "Confirmation immédiate",
+                                                  "removeSaved":  "Retirer des excursions enregistrées",
+                                                  "save":  "Enregistrer l’excursion",
+                                                  "saved":  "Enregistrée",
+                                                  "reviewCount":  "{count, plural, one {# avis} other {# avis}}",
+                                                  "freeCancellation":  "Annulation gratuite"
+                                              },
+                                    "quickInfo":  {
+                                                      "defaultDestination":  "Hurghada",
+                                                      "country":  "Égypte",
+                                                      "daily":  "Tous les jours",
+                                                      "destination":  "Destination",
+                                                      "duration":  "Durée",
+                                                      "tourType":  "Type d’excursion",
+                                                      "defaultTourType":  "Visite et aventure",
+                                                      "availability":  "Disponibilités",
+                                                      "title":  "Détails et informations clés"
+                                                  },
+                                    "bookingCard":  {
+                                                        "whatsappMessage":  "Bonjour {brand} ! Je souhaite réserver « {trip} ». Pourriez-vous vérifier les disponibilités et le tarif, s’il vous plaît ?",
+                                                        "startingFrom":  "À partir de",
+                                                        "contactUs":  "Nous contacter",
+                                                        "perPerson":  "/ personne",
+                                                        "bestPrice":  "Meilleur prix",
+                                                        "duration":  "Durée",
+                                                        "adultTicket":  "Tarif adulte",
+                                                        "childTicket":  "Enfant (3–11 ans)",
+                                                        "availability":  "Disponibilités",
+                                                        "daily":  "Tous les jours",
+                                                        "daysPerWeek":  "{count, plural, one {# jour par semaine} other {# jours par semaine}}",
+                                                        "checkDatesAndBook":  "Choisir une date et réserver",
+                                                        "inquireOnWhatsApp":  "Nous écrire sur WhatsApp",
+                                                        "instantConfirmation":  "Confirmation immédiate de la réservation",
+                                                        "freeCancellation":  "Annulation gratuite jusqu’à 24 h avant le départ",
+                                                        "bestPriceGuarantee":  "Meilleur prix garanti, sans frais cachés"
+                                                    },
+                                    "descriptionTitle":  "À propos de cette expérience",
+                                    "highlightsTitle":  "Points forts de l’excursion",
+                                    "inclusions":  {
+                                                       "title":  "Inclus et non inclus",
+                                                       "included":  "Inclus dans l’expérience",
+                                                       "notIncluded":  "Non inclus"
+                                                   },
+                                    "gallery":  {
+                                                    "tripPhotoAlt":  "Photo de l’excursion",
+                                                    "viewFullscreen":  "Voir en plein écran",
+                                                    "clickToView":  "Cliquer pour afficher la photo en plein écran",
+                                                    "featuredPhotoAlt":  "Photo à la une de l’excursion",
+                                                    "verifiedExperience":  "Expérience vérifiée",
+                                                    "clickToZoom":  "Cliquer pour agrandir",
+                                                    "photoCount":  "{count, plural, one {# photo} other {# photos}}",
+                                                    "viewPhoto":  "Voir la photo {number}",
+                                                    "thumbnailAlt":  "Miniature de l’excursion {number}",
+                                                    "more":  "autres"
+                                                },
+                                    "reviews":  {
+                                                    "title":  "Avis des clients",
+                                                    "basedOn":  "Basé sur {count, plural, one {# avis} other {# avis}}",
+                                                    "emptyTitle":  "Pas encore d’avis pour cette excursion.",
+                                                    "emptyDescription":  "Soyez la première personne à partager votre expérience !"
+                                                },
+                                    "reviewForm":  {
+                                                       "title":  "Partagez votre expérience",
+                                                       "description":  "Votre avis aide d’autres voyageurs à choisir les meilleures excursions. Les champs obligatoires sont marqués",
+                                                       "ratingLabel":  "Votre note générale",
+                                                       "ratingOption":  "Note : {rating} étoile(s) sur 5",
+                                                       "ratingExcellent":  "Excellent ({rating}/5)",
+                                                       "ratingVeryGood":  "Très bien ({rating}/5)",
+                                                       "ratingValue":  "{rating}/5",
+                                                       "firstName":  "Prénom",
+                                                       "firstNamePlaceholder":  "Ex. : Alex",
+                                                       "lastName":  "Nom",
+                                                       "lastNamePlaceholder":  "Ex. : Martin",
+                                                       "email":  "Adresse e-mail",
+                                                       "emailPlaceholder":  "Ex. : alex@example.com",
+                                                       "review":  "Votre avis",
+                                                       "reviewPlaceholder":  "Racontez ce que vous avez le plus apprécié : le guide, la sortie en bateau ou le transfert...",
+                                                       "selectRatingError":  "Veuillez attribuer une note avant d’envoyer votre avis.",
+                                                       "success":  "Merci ! Votre avis a bien été envoyé.",
+                                                       "submitError":  "Échec de l’envoi de votre avis. Vérifiez les informations saisies",
+                                                       "submitting":  "Envoi de l’avis...",
+                                                       "submit":  "Envoyer l’avis"
+                                                   }
+                                }
                   },
     "GalleryPage":  {
+                        "metadata":  {
+                                         "title":  "Galerie photos de Hurghada et de la mer Rouge",
+                                         "description":  "Découvrez des photos des îles de la mer Rouge, des safaris dans le désert et des excursions au départ d’Hurghada."
+                                     },
                         "hero":  {
-                                     "subtitle":  "Moments de voyage",
-                                     "title":  "Explorez l Égypte à travers notre objectif",
-                                     "imageAlt":  "Appareil photo avec des photos de voyage"
+                                     "title":  "Cartes postales et instants de la mer Rouge",
+                                     "subtitle":  "Des îles turquoise d’Hurghada aux couchers de soleil dorés du désert et aux temples intemporels, découvrez les moments vécus lors de nos excursions Zabargad.",
+                                     "imageAlt":  "Fonds marins et îles de la mer Rouge avec Zabargad"
                                  },
                         "breadcrumb":  {
                                            "home":  "Accueil",
+                                           "ariaLabel":  "Fil d’Ariane",
                                            "gallery":  "Galerie"
                                        },
                         "states":  {
                                        "loading":  "Chargement de la galerie...",
                                        "error":  "Échec du chargement des images de la galerie.",
-                                       "empty":  "Aucune image disponible pour le moment."
+                                       "empty":  "La galerie ne contient pas encore de photos.",
+                                       "emptyDescription":  "De nouvelles photos de nos excursions à Hurghada et en mer Rouge apparaîtront bientôt.",
+                                       "exploreTours":  "Découvrir nos excursions",
+                                       "loadingMore":  "Chargement d’autres photos..."
                                    },
-                        "seeMore":  "Voir plus"
+                        "card":  {
+                                     "viewPhotoMoment":  "Voir le moment en photo n° {id}",
+                                     "imageAlt":  "Photo de voyage en Égypte de {brand}, n° {id}",
+                                     "viewFullPhoto":  "Voir la photo en entier"
+                                 },
+                        "lightbox":  {
+                                         "dialogLabel":  "Visionneuse photo",
+                                         "close":  "Fermer",
+                                         "previousImage":  "Image précédente",
+                                         "nextImage":  "Image suivante",
+                                         "imageAlt":  "Image de la galerie n° {id}",
+                                         "zoomHint":  "Cliquez pour agrandir",
+                                         "imageCounter":  "Image {current} sur {total}"
+                                     }
                     },
     "BlogsPage":  {
+                      "metadata":  {
+                                       "title":  "Guides de voyage et conseils sur l’Égypte",
+                                       "description":  "Lisez nos guides pratiques et découvrez les conseils de nos experts locaux pour explorer Hurghada, la mer Rouge et l’Égypte."
+                                   },
                       "hero":  {
-                                   "subtitle":  "Découvrez des récits de voyage inspirants, des conseils d\u0027initiés sur Hurghada, des guides de safari et des aventures en mer Rouge conçus par des experts locaux.",
-                                   "title":  "Récits Inspirants \u0026 Guides Locaux pour l\u0027Égypte",
+                                   "eyebrow":  "Le carnet de voyage local",
+                                   "subtitle":  "Idées, conseils pratiques et guides de destination de Zabargad pour profiter pleinement de votre séjour à Hurghada et en Égypte.",
+                                   "title":  "Carnet de voyage et récits de la mer Rouge",
                                    "imageAlt":  "Récits et guides de voyage Zabaragedae"
                                },
                       "breadcrumb":  {
                                          "home":  "Accueil",
-                                         "blogs":  "Blogs"
+                                         "ariaLabel":  "Fil d’Ariane",
+                                         "blogs":  "Guides de voyage"
                                      },
                       "search":  {
                                      "placeholder":  "Rechercher"
@@ -266,34 +547,61 @@
                                }
                   },
     "AboutPage":  {
+                      "metadata":  {
+                                       "title":  "À propos de Zabargad",
+                                       "description":  "Découvrez Zabargad et nos excursions au départ d’Hurghada, en mer Rouge et à travers l’Égypte."
+                                   },
                       "hero":  {
-                                   "subtitle":  "Notre histoire",
-                                   "title":  "Découvrez l Égypte avec ceux qui la connaissent le mieux",
-                                   "imageAlt":  "Vue depuis la fenêtre d un avion au-dessus des nuages"
+                                   "subtitle":  "Notre histoire · Zabargad",
+                                   "title":  "Découvrez l’Égypte avec ceux qui la connaissent le mieux.",
+                                   "imageAlt":  "Excursion en bateau en mer Rouge à Hurghada",
+                                   "description":  "Des escapades sur les îles aux eaux cristallines de la mer Rouge aux safaris dans le désert doré et aux temples antiques, Zabargad réunit les expériences les plus mémorables d’Hurghada."
                                },
                       "breadcrumb":  {
                                          "home":  "Accueil",
+                                         "ariaLabel":  "Fil d’Ariane",
                                          "about":  "À propos"
                                      },
                       "intro":  {
-                                    "title":  "Votre voyage commence avec nous",
+                                    "title":  "Bien plus qu’une excursion : vos vacances.",
                                     "description":  "Nous créons des expériences de voyage inoubliables qui vous rapprochent du cœur de l Égypte. Des aventures cristallines de la mer Rouge et des safaris désertiques palpitants aux monuments historiques emblématiques et aux croisières pittoresques sur le Nil, chaque voyage est soigneusement conçu pour vous inspirer, vous enthousiasmer et vous laisser des souvenirs qui durent toute une vie."
                                 },
                       "company":  {
-                                      "title":  "À propos de notre entreprise",
-                                      "imageAlt":  "Collage de voyages en Égypte",
+                                      "title":  "Votre partenaire d’aventure local",
+                                      "imageAlt":  "Des voyageurs profitent de la mer Rouge",
+                                      "imageCaption":  "Explorez la mer Rouge à votre rythme.",
                                       "description":  {
-                                                          "part1":  "Nous croyons que voyager c est plus que visiter des endroits — c est une question d histoires, de moments et de souvenirs qui durent toute une vie.",
-                                                          "part2":  "Notre équipe est composée d experts locaux et de passionnés de voyage qui connaissent chaque joyau caché, chaque moment idéal et chaque détail qui transforme un voyage en une expérience."
-                                                      }
+                                                          "part1":  "Voyager, ce n’est pas seulement cocher des sites sur une liste : c’est prendre le temps sur des eaux turquoise, profiter de l’hospitalité bédouine dans le désert et rapporter des histoires chez soi.",
+                                                          "part2":  "Notre équipe locale à Hurghada connaît les récifs, les pistes du désert et les itinéraires historiques. Chaque excursion est donc organisée avec soin et au bon moment."
+                                                      },
+                                      "features":  {
+                                                       "localKnowledge":  {
+                                                                              "title":  "Connaissance locale",
+                                                                              "description":  "Explorez avec des personnes qui connaissent la mer Rouge."
+                                                                          },
+                                                       "clearPrices":  {
+                                                                           "title":  "Prix transparents",
+                                                                           "description":  "Comparez les expériences avant de réserver."
+                                                                       },
+                                                       "easyPlanning":  {
+                                                                            "title":  "Organisation facile",
+                                                                            "description":  "Choisissez des excursions adaptées à vos vacances."
+                                                                        },
+                                                       "personalSupport":  {
+                                                                               "title":  "Accompagnement personnalisé",
+                                                                               "description":  "Posez vos questions : nous sommes là pour vous."
+                                                                           }
+                                                   }
                                   },
                       "mission":  {
+                                      "eyebrow":  "Notre raison d’être",
                                       "title":  "Notre mission",
-                                      "description":  "Offrir des expériences de voyage authentiques, sûres et inspirantes qui permettent à chaque visiteur d explorer l Égypte avec confiance, confort et des souvenirs inoubliables."
+                                      "description":  "Proposer des excursions authentiques, sûres et soigneusement organisées en mer Rouge et en Égypte, avec des prix clairs et une véritable attention locale."
                                   },
                       "vision":  {
+                                     "eyebrow":  "Notre cap",
                                      "title":  "Notre vision",
-                                     "description":  "Devenir la plateforme de voyage la plus fiable d Égypte en connectant les voyageurs avec des destinations extraordinaires, un service exceptionnel et des expériences culturelles significatives."
+                                     "description":  "Devenir le partenaire local d’excursions le plus fiable de la mer Rouge et faire découvrir aux voyageurs des expériences inoubliables en mer, dans le désert et autour de la culture égyptienne."
                                  },
                       "offers":  {
                                      "title":  "Ce que nous proposons ?",
@@ -314,6 +622,10 @@
                                  }
                   },
     "ContactPage":  {
+                        "metadata":  {
+                                         "title":  "Contactez-nous",
+                                         "description":  "Contactez Zabargad pour organiser un safari dans le désert, une excursion en mer Rouge, une sortie plongée ou une excursion à la journée au départ d’Hurghada."
+                                     },
                         "hero":  {
                                      "subtitle":  "Prendre contact",
                                      "title":  "Commençons votre prochaine aventure",
@@ -322,11 +634,12 @@
                                  },
                         "breadcrumb":  {
                                            "home":  "Accueil",
+                                           "ariaLabel":  "Fil d’Ariane",
                                            "contact":  "Contactez-nous"
                                        },
                         "form":  {
-                                     "title":  "Des questions ? N hésitez pas à nous écrire",
-                                     "description":  "Vous avez une question ou besoin de plus d informations sur nos produits ? Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.",
+                                     "title":  "Des questions ? N’hésitez pas à nous écrire",
+                                     "description":  "Vous avez une question ou souhaitez en savoir plus sur nos offres ? Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.",
                                      "fields":  {
                                                     "name":  {
                                                                  "label":  "Votre nom",
@@ -341,7 +654,8 @@
                                                                     "placeholder":  "Écrivez votre message"
                                                                 }
                                                 },
-                                     "submit":  "Envoyer le message"
+                                     "submit":  "Envoyer le message",
+                                     "whatsappMessage":  "Bonjour {brand} !\n\nNouvelle demande depuis le site web :\n• Nom : {name}\n• WhatsApp : {whatsapp}\n• Message : {message}"
                                  },
                         "info":  {
                                      "location":  {
@@ -351,12 +665,16 @@
                                      "phone":  {
                                                    "label":  "Appelez-nous"
                                                },
+                                     "whatsapp":  {
+                                                      "label":  "WhatsApp"
+                                                  },
                                      "email":  {
                                                    "label":  "E-mail"
                                                }
                                  },
                         "map":  {
-                                    "title":  "Carte de localisation de Hurghada, El Kawthar, Égypte"
+                                    "title":  "Carte de Hurghada, El Kawthar, Égypte",
+                                    "location":  "Hurghada, El Kawthar, Égypte"
                                 },
                         "social":  {
                                        "title":  "Suivez-nous",
@@ -364,12 +682,26 @@
                                                      "facebook":  "Facebook",
                                                      "instagram":  "Instagram",
                                                      "tiktok":  "TikTok",
-                                                     "x":  "X"
+                                                     "x":  "X",
+                                                     "tripadvisor":  "Tripadvisor",
+                                                     "whatsapp":  "WhatsApp"
                                                  }
                                    }
                     },
     "CartPage":  {
+                     "metadata":  {
+                                      "title":  "Panier de réservation",
+                                      "description":  "Consultez les excursions sélectionnées, les dates de départ et le montant de votre réservation."
+                                  },
+                     "breadcrumb":  {
+                                        "ariaLabel":  "Fil d’Ariane",
+                                        "home":  "Accueil",
+                                        "tours":  "Excursions",
+                                        "cart":  "Panier de réservation ({count})",
+                                        "addMore":  "← Ajouter d’autres excursions"
+                                    },
                      "header":  {
+                                    "eyebrow":  "Récapitulatif et paiement",
                                     "title":  "Panier de réservation",
                                     "description":  "Vérifiez vos circuits sélectionnés avant le paiement"
                                 },
@@ -380,7 +712,14 @@
                                   "remove":  "Supprimer",
                                   "removeAria":  "Supprimer {name} du panier",
                                   "travelers":  "{count, plural, one {# voyageur} other {# voyageurs}}",
-                                  "perPerson":  "par personne"
+                                  "adultCount":  "{count, plural, one {# adulte} other {# adultes}}",
+                                  "childCount":  "{count, plural, one {# enfant} other {# enfants}}",
+                                  "perPerson":  "par personne",
+                                  "defaultDestination":  "Hurghada",
+                                  "customPricing":  "Tarif sur mesure",
+                                  "custom":  "Tarif sur mesure",
+                                  "priceWithCustom":  "{price} + {custom}",
+                                  "contactUs":  "Contactez-nous"
                               },
                      "summary":  {
                                      "title":  "Résumé de la réservation",
@@ -390,7 +729,18 @@
                                      "child":  "Enfant",
                                      "total":  "Total",
                                      "removeAria":  "Supprimer {name} du résumé de réservation",
-                                     "checkout":  "Passer à la caisse →"
+                                     "checkout":  "Procéder au paiement →",
+                                     "itemCount":  "{count, plural, one {# excursion} other {# excursions}}",
+                                     "custom":  "Sur mesure",
+                                     "priceWithCustom":  "{price} + {custom}",
+                                     "contactUs":  "Contactez-nous",
+                                     "taxesIncluded":  "Toutes les taxes locales sont incluses",
+                                     "continueExploring":  "← Continuer à découvrir les excursions",
+                                     "trust":  {
+                                                   "instantConfirmation":  "Confirmation immédiate de la réservation",
+                                                   "freeCancellation":  "Annulation gratuite jusqu’à 24 h avant le départ",
+                                                   "secureCheckout":  "Paiement sécurisé et chiffré"
+                                               }
                                  },
                      "empty":  {
                                    "title":  "Votre panier est actuellement vide",
@@ -494,14 +844,52 @@
                                       "title":  "Articles récents"
                                   },
                        "share":  {
+                                     "title":  "Partager cet article",
                                      "shareArticle":  "Partager cet article :",
                                      "copyLink":  "Copier le lien",
-                                     "copied":  "Copié !"
+                                     "copied":  "Copié !",
+                                     "backToBlogs":  "Retour à tous les articles"
                                  },
                        "cta":  {
                                    "title":  "Planifiez votre voyage avec des locaux",
                                    "subtitle":  "Besoin d\u0027aide pour personnaliser votre aventure en Égypte ? Contactez-nous à tout moment.",
-                                   "whatsapp":  "Discuter sur WhatsApp"
-                               }
-                   }
+                                   "whatsapp":  "Discuter sur WhatsApp",
+                                   "button":  "Écrire sur WhatsApp"
+                               },
+                       "related":  {
+                                       "title":  "À découvrir également",
+                                       "viewAll":  "Voir tous les articles"
+                                   },
+                       "error":  {
+                                     "title":  "Impossible de charger l’article",
+                                     "back":  "Retour à tous les articles"
+                                 }
+                   },
+    "SavedTripsPage":  {
+                           "breadcrumb":  {
+                                              "home":  "Accueil",
+                                              "savedTrips":  "Excursions enregistrées"
+                                          },
+                           "hero":  {
+                                        "eyebrow":  "Votre liste de favoris",
+                                        "title":  "Vos excursions et aventures enregistrées",
+                                        "subtitle":  "Retrouvez vos excursions préférées à Hurghada, sorties en mer Rouge et visites culturelles en Égypte au même endroit, prêtes à être réservées."
+                                    },
+                           "actions":  {
+                                           "savedCount":  "{count, plural, =1 {1 excursion enregistrée} other {# excursions enregistrées}}",
+                                           "clearAll":  "Tout effacer",
+                                           "exploreMore":  "Découvrir d’autres excursions"
+                                       },
+                           "empty":  {
+                                         "title":  "Aucune excursion enregistrée",
+                                         "description":  "Appuyez sur le cœur d’une excursion pour l’ajouter à vos favoris et la retrouver ici afin de la comparer et de la réserver facilement.",
+                                         "button":  "Voir toutes les excursions"
+                                     }
+                       },
+    "Reviews":  {
+                    "eyebrow":  "Avis de nos voyageurs",
+                    "title":  "Les récits de nos voyageurs.",
+                    "shareButton":  "Racontez votre expérience",
+                    "subtitle":  "Les avis de voyageurs ayant participé à nos excursions en mer Rouge."
+                }
 }

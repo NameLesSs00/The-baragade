@@ -1,19 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, CalendarCheck } from "lucide-react";
-
-const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 // Map API day name strings to JS day-of-week index (0=Sun, 1=Mon…)
 const DAY_NAME_TO_INDEX: Record<string, number> = {
-  Sunday: 0,
-  Monday: 1,
-  Tuesday: 2,
-  Wednesday: 3,
-  Thursday: 4,
-  Friday: 5,
-  Saturday: 6,
+  sunday: 0,
+  dimanche: 0,
+  sonntag: 0,
+  воскресенье: 0,
+  monday: 1,
+  lundi: 1,
+  montag: 1,
+  понедельник: 1,
+  tuesday: 2,
+  mardi: 2,
+  dienstag: 2,
+  вторник: 2,
+  wednesday: 3,
+  mercredi: 3,
+  mittwoch: 3,
+  среда: 3,
+  thursday: 4,
+  jeudi: 4,
+  donnerstag: 4,
+  четверг: 4,
+  friday: 5,
+  vendredi: 5,
+  freitag: 5,
+  пятница: 5,
+  saturday: 6,
+  samedi: 6,
+  samstag: 6,
+  суббота: 6,
 };
 
 interface AvailabilityDatePickerProps {
@@ -35,6 +55,8 @@ export function AvailabilityDatePicker({
   selectedDate,
   onDateSelect,
 }: AvailabilityDatePickerProps) {
+  const locale = useLocale();
+  const t = useTranslations("TripsPage.bookingModal.datePicker");
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -45,7 +67,9 @@ export function AvailabilityDatePicker({
   });
 
   const availableDayIndexes = new Set(
-    availableDays.map((d) => DAY_NAME_TO_INDEX[d]).filter((v) => v !== undefined)
+    availableDays
+      .map((day) => DAY_NAME_TO_INDEX[day.trim().toLocaleLowerCase()])
+      .filter((dayIndex) => dayIndex !== undefined),
   );
 
   const year = viewDate.getFullYear();
@@ -54,10 +78,15 @@ export function AvailabilityDatePicker({
   const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0-6
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-  const monthLabel = viewDate.toLocaleDateString("en-US", {
+  const monthLabel = viewDate.toLocaleDateString(locale, {
     month: "long",
     year: "numeric",
   });
+  const dayLabels = Array.from({ length: 7 }, (_, index) =>
+    new Intl.DateTimeFormat(locale, { weekday: "short" }).format(
+      new Date(Date.UTC(2024, 0, 7 + index)),
+    ),
+  );
 
   const prevMonth = () => {
     setViewDate(new Date(year, month - 1, 1));
@@ -99,8 +128,19 @@ export function AvailabilityDatePicker({
 
   const availabilityText =
     availableDays.length === 7
-      ? "Daily departures available"
-      : `Departs on ${availableDays.join(", ")}`;
+      ? t("dailyDepartures")
+      : t("departsOn", {
+          days: availableDays
+            .map((day) => {
+              const dayIndex = DAY_NAME_TO_INDEX[day];
+              return dayIndex === undefined
+                ? day
+                : new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
+                    new Date(Date.UTC(2024, 0, 7 + dayIndex)),
+                  );
+            })
+            .join(", "),
+        });
 
   return (
     <div className="w-full select-none">
@@ -111,7 +151,7 @@ export function AvailabilityDatePicker({
           onClick={prevMonth}
           disabled={isPrevDisabled}
           className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-30"
-          aria-label="Previous month"
+          aria-label={t("previousMonth")}
         >
           <ChevronLeft size={18} />
         </button>
@@ -120,7 +160,7 @@ export function AvailabilityDatePicker({
           type="button"
           onClick={nextMonth}
           className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)]"
-          aria-label="Next month"
+          aria-label={t("nextMonth")}
         >
           <ChevronRight size={18} />
         </button>
@@ -128,7 +168,7 @@ export function AvailabilityDatePicker({
 
       {/* Day headers */}
       <div className="mb-2 grid grid-cols-7 text-center">
-        {DAY_NAMES.map((d) => (
+        {dayLabels.map((d) => (
           <span key={d} className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
             {d}
           </span>
@@ -175,11 +215,11 @@ export function AvailabilityDatePicker({
         <div className="flex items-center gap-3 self-end sm:self-auto">
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[var(--color-ocean)]" />
-            <span>Selected</span>
+            <span>{t("selected")}</span>
           </span>
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[#b4d3ce] line-through" />
-            <span className="text-[var(--color-muted)]">Unavailable</span>
+            <span className="text-[var(--color-muted)]">{t("unavailable")}</span>
           </span>
         </div>
       </div>

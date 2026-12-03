@@ -8,9 +8,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState, useRef, useEffect } from "react";
 import {
   motion,
@@ -26,17 +24,7 @@ import { BrandLogo } from "@/src/shared/components/brand-logo";
 import { useCartStore } from "@/src/store/use-cart-store";
 import { useSavedTripsStore } from "@/src/store/use-saved-trips-store";
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
-import { locales, type AppLocale } from "@/src/i18n/locales";
-
-const LANGUAGE_INFO: Record<
-  AppLocale,
-  { labelKey: "english" | "french" | "german" | "polish"; flagUrl: string; code: string }
-> = {
-  en: { labelKey: "english", flagUrl: "https://flagcdn.com/gb.svg", code: "EN" },
-  // fr: { labelKey: "french",  flagUrl: "https://flagcdn.com/fr.svg", code: "FR" },
-  // de: { labelKey: "german",  flagUrl: "https://flagcdn.com/de.svg", code: "DE" },
-  // pl: { labelKey: "polish",  flagUrl: "https://flagcdn.com/pl.svg", code: "PL" },
-};
+import { Link, usePathname } from "@/src/i18n/navigation";
 
 // Resilient default destinations in case API is offline or loading
 const DEFAULT_DESTINATIONS = [
@@ -75,20 +63,15 @@ const headerEntranceVariants = {
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<"destinations" | null>(null);
-  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [mobileOpenMenu, setMobileOpenMenu] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
-  const locale = useLocale() as AppLocale;
   const headerT = useTranslations("Header");
   const navT = useTranslations("Navigation");
-  const localeT = useTranslations("LocaleSwitcher");
   const cartItemsCount = useCartStore((state) => state.items.length);
   const savedTripsCount = useSavedTripsStore((state) => state.savedTripIds.length);
   const [mounted, setMounted] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const langDropdownRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const entranceControls = useAnimationControls();
 
@@ -130,12 +113,6 @@ export function Header() {
       ) {
         setActiveDropdown(null);
       }
-      if (
-        langDropdownRef.current &&
-        !langDropdownRef.current.contains(e.target as Node)
-      ) {
-        setLangDropdownOpen(false);
-      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -145,29 +122,9 @@ export function Header() {
     return href;
   }
 
-  function getPathWithoutLocale(path: string) {
-    return path.replace(/^\/(en|fr|de|pl)(?=\/|$)/, "") || "/";
-  }
-
   function isActiveHref(href: string) {
-    const pathWithoutLocale = getPathWithoutLocale(pathname);
-    if (href === "/") return pathWithoutLocale === "/";
-    return href.startsWith("/") && pathWithoutLocale.startsWith(href);
-  }
-
-  function handleLanguageSelect(nextLocale: AppLocale) {
-    if (nextLocale === locale) {
-      setLangDropdownOpen(false);
-      return;
-    }
-    const pathWithoutLocale = getPathWithoutLocale(pathname);
-    const query = window.location.search;
-    router.push(`/${nextLocale}${pathWithoutLocale}${query}`);
-    setLangDropdownOpen(false);
-  }
-
-  function getLanguageName(targetLocale: AppLocale) {
-    return localeT(LANGUAGE_INFO[targetLocale].labelKey);
+    if (href === "/") return pathname === "/";
+    return href.startsWith("/") && pathname.startsWith(href);
   }
 
   return (
@@ -189,7 +146,7 @@ export function Header() {
         {/* Desktop Primary Navigation */}
         <nav
           className="hidden items-center gap-[30px] lg:flex"
-          aria-label="Primary"
+          aria-label={headerT("primaryNavigation")}
           ref={dropdownRef}
         >
           {navItems.map((item) => {
@@ -241,7 +198,7 @@ export function Header() {
                           <span className="text-base leading-none">&rarr;</span>
                         </Link>
                         <div className="my-1.5 h-px bg-[#edf1ef]" />
-                        <div className="flex flex-col gap-0.5">
+                        <div className="flex flex-col gap-0.5" role="menu">
                           {displayDestinations.map((dest) => (
                             <Link
                               key={dest.id}
@@ -284,74 +241,6 @@ export function Header() {
 
         {/* Right CTA Cluster */}
         <div className="flex shrink-0 items-center gap-[15px]">
-          {/* Language Switcher Pill (Temporarily hidden for English-only mode) */}
-          {/*
-          <div className="relative" ref={langDropdownRef}>
-            <button
-              className="flex h-10 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 text-[#1E232A] shadow-xs transition hover:border-gray-300 hover:bg-gray-50/60 sm:px-3.5 cursor-pointer"
-              type="button"
-              aria-expanded={langDropdownOpen}
-              aria-label={localeT("label")}
-              onClick={() => setLangDropdownOpen((prev) => !prev)}
-            >
-              <img
-                src={LANGUAGE_INFO[locale].flagUrl}
-                alt={getLanguageName(locale)}
-                className="h-4 w-5 shrink-0 rounded-[3px] object-cover shadow-xs"
-              />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1E232A]">
-                {LANGUAGE_INFO[locale].code}
-              </span>
-              <ChevronDown
-                size={14}
-                strokeWidth={2.4}
-                className={`text-[#6B7280] transition-transform duration-200 ${
-                  langDropdownOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            <AnimatePresence>
-              {langDropdownOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                  transition={{ duration: 0.16 }}
-                  className="absolute right-0 top-full mt-2 w-44 overflow-hidden rounded-2xl border border-gray-100 bg-white p-1.5 shadow-[0_12px_36px_rgba(15,23,42,0.12)] z-50"
-                >
-                  <div className="flex flex-col gap-0.5">
-                    {locales.map((l) => (
-                      <button
-                        key={l}
-                        type="button"
-                        onClick={() => handleLanguageSelect(l)}
-                        className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                          locale === l
-                            ? "bg-orange-50 text-[#F36F21]"
-                            : "text-[#374151] hover:bg-gray-50 hover:text-[#1E232A]"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <img
-                            src={LANGUAGE_INFO[l].flagUrl}
-                            alt={getLanguageName(l)}
-                            className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover shadow-xs"
-                          />
-                          <span>{getLanguageName(l)}</span>
-                        </div>
-                        {locale === l && (
-                          <Check size={14} strokeWidth={2.5} className="text-[#F36F21]" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-          */}
-
           {/* Saved Trips (Wishlist) Icon */}
           <Link
             href={getLocalizedHref("/saved-trips")}
@@ -399,7 +288,7 @@ export function Header() {
             href={getLocalizedHref("/trips")}
             className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#075c61] px-[18px] py-[11px] min-h-[44px] text-sm font-bold text-white transition-all hover:bg-[#08484d] hover:-translate-y-px active:scale-95"
           >
-            <span>Book a tour</span>
+              <span>{headerT("bookNow")}</span>
             <span className="text-lg leading-none" aria-hidden="true">↗</span>
           </Link>
 
@@ -427,7 +316,7 @@ export function Header() {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: "easeInOut" }}
             className="overflow-hidden border-t border-gray-100 bg-white lg:hidden shadow-lg"
-            aria-label="Mobile primary"
+            aria-label={headerT("mobileNavigation")}
           >
             <motion.div
               variants={containerVariants}

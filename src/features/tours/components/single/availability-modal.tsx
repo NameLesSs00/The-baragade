@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { AppImage } from "@/src/shared/components/app-image";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { X, Calendar, Users, ShoppingCart, ArrowRight, Check, MapPin } from "lucide-react";
 import type { Trip } from "@/src/features/tours/types/trip";
 import { useCartStore } from "@/src/store/use-cart-store";
@@ -28,6 +28,7 @@ export function AvailabilityModal({
   const [childCount, setChildCount] = useState(0);
   const [isAdded, setIsAdded] = useState(false);
   const router = useRouter();
+  const t = useTranslations("TripsPage.bookingModal");
   const addItem = useCartStore((state) => state.addItem);
 
   const primaryImage =
@@ -141,7 +142,11 @@ export function AvailabilityModal({
                 </span>
                 <span>•</span>
                 <span className="font-semibold text-emerald-700">
-                  {trip.adultPrice > 0 ? `From ${formatPrice(trip.adultPrice, trip.currencyName)} / person` : "Contact us"}
+                  {trip.adultPrice > 0
+                    ? t("fromPerPerson", {
+                        price: formatPrice(trip.adultPrice, trip.currencyName),
+                      })
+                    : t("contactUs")}
                 </span>
               </div>
             </div>
@@ -151,7 +156,7 @@ export function AvailabilityModal({
             type="button"
             onClick={onClose}
             className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f6f3] text-[var(--color-muted)] transition-colors hover:bg-[#dfe9e6] hover:text-[var(--color-deep-ocean)]"
-            aria-label="Close availability window"
+            aria-label={t("close")}
           >
             <X size={18} />
           </button>
@@ -170,7 +175,7 @@ export function AvailabilityModal({
                   1
                 </span>
                 <h3 className="text-sm font-bold text-[var(--color-deep-ocean)] sm:text-base">
-                  Select Departure Date
+                  {t("selectDepartureDate")}
                 </h3>
               </div>
 
@@ -191,16 +196,18 @@ export function AvailabilityModal({
                     2
                   </span>
                   <h3 className="text-sm font-bold text-[var(--color-deep-ocean)] sm:text-base">
-                    Select Travelers
+                    {t("selectTravelers")}
                   </h3>
                 </div>
-                <span className="text-xs text-[var(--color-muted)]">Max 50 guests</span>
+                <span className="text-xs text-[var(--color-muted)]">
+                  {t("maxGuests", { count: 50 })}
+                </span>
               </div>
 
               <div className="flex flex-col gap-3">
                 <QuantitySelector
-                  label="Adults"
-                  sublabel="Age 12+"
+                  label={t("adults")}
+                  sublabel={t("adultAge")}
                   unitPrice={trip.adultPrice}
                   currency={trip.currencyName}
                   count={adultCount}
@@ -212,8 +219,8 @@ export function AvailabilityModal({
 
                 {trip.childPrice > 0 && (
                   <QuantitySelector
-                    label="Children"
-                    sublabel="Age 3 - 11"
+                    label={t("children")}
+                    sublabel={t("childAge")}
                     unitPrice={trip.childPrice}
                     currency={trip.currencyName}
                     count={childCount}
@@ -242,7 +249,7 @@ export function AvailabilityModal({
                   onClick={handleProceedToCheckout}
                   className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-ocean)] py-3.5 text-center text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <span>Proceed to Checkout</span>
+                  <span>{t("proceedToCheckout")}</span>
                   <ArrowRight size={16} />
                 </button>
 
@@ -255,12 +262,12 @@ export function AvailabilityModal({
                   {isAdded ? (
                     <>
                       <Check size={16} className="text-emerald-600" />
-                      <span className="text-emerald-600">Added to Cart!</span>
+                      <span className="text-emerald-600">{t("addedToCart")}</span>
                     </>
                   ) : (
                     <>
                       <ShoppingCart size={16} />
-                      <span>Add to Cart</span>
+                      <span>{t("addToCart")}</span>
                     </>
                   )}
                 </button>
@@ -284,7 +291,7 @@ export function AvailabilityModal({
                 onClick={handleProceedToCheckout}
                 className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-ocean)] py-3.5 text-center text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <span>Proceed to Checkout</span>
+                <span>{t("proceedToCheckout")}</span>
                 <ArrowRight size={16} />
               </button>
 
@@ -297,12 +304,12 @@ export function AvailabilityModal({
                 {isAdded ? (
                   <>
                     <Check size={16} className="text-emerald-600" />
-                    <span className="text-emerald-600">Added to Cart!</span>
+                    <span className="text-emerald-600">{t("addedToCart")}</span>
                   </>
                 ) : (
                   <>
                     <ShoppingCart size={16} />
-                    <span>Add to Cart</span>
+                    <span>{t("addToCart")}</span>
                   </>
                 )}
               </button>

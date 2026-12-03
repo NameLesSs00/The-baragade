@@ -47,7 +47,13 @@ function mirrorTranslations(val: FaqTranslations | string): FaqTranslations {
     const t = val.trim();
     return { en: t, fr: t, ru: t, ro: t };
   }
-  return val;
+  const en = (val.en || "").trim();
+  return {
+    en,
+    fr: (val.fr || en).trim(),
+    ru: (val.ru || en).trim(),
+    ro: en,
+  };
 }
 
 export async function createFaqQuestion(values: FaqFormValues) {

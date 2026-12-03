@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { AppImage } from "@/src/shared/components/app-image";
 import { CalendarDays, AlertCircle, ShieldCheck, Zap } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import type { Trip } from "@/src/features/tours/types/trip";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
 
@@ -17,11 +17,14 @@ export function BookingSummary({
   adultCount,
   childCount,
 }: BookingSummaryProps) {
+  const locale = useLocale();
+  const t = useTranslations("TripsPage.bookingModal.summary");
+  const bookingT = useTranslations("TripsPage.bookingModal");
   const primaryImage =
     trip.images.find((img) => img.isPrimary) ?? trip.images[0];
 
   const formattedDate = selectedDate
-    ? selectedDate.toLocaleDateString("en-US", {
+    ? selectedDate.toLocaleDateString(locale, {
         weekday: "short",
         day: "numeric",
         month: "short",
@@ -36,7 +39,7 @@ export function BookingSummary({
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-5">
       <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--color-muted)]">
-        Booking Summary
+        {t("title")}
       </h3>
 
       {/* Trip card row */}
@@ -69,7 +72,7 @@ export function BookingSummary({
       ) : (
         <div className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200/70 px-3 py-2 text-xs font-semibold text-amber-700">
           <AlertCircle size={14} className="shrink-0" />
-          <span>Please select a date on the calendar</span>
+          <span>{t("selectDate")}</span>
         </div>
       )}
 
@@ -77,18 +80,28 @@ export function BookingSummary({
       <div className="flex flex-col gap-2 pt-1">
         <div className="flex items-center justify-between text-xs text-[var(--color-muted)] sm:text-sm">
           <span>
-            Adult: {adultCount} ×{" "}
-            {trip.adultPrice === 0 ? "Free / Custom" : formatPrice(trip.adultPrice, trip.currencyName)}
+            {t("adultLine", {
+              count: adultCount,
+              price:
+                trip.adultPrice === 0
+                  ? t("freeCustom")
+                  : formatPrice(trip.adultPrice, trip.currencyName),
+            })}
           </span>
           <span className="font-bold text-[var(--color-deep-ocean)]">
-            {trip.adultPrice === 0 ? "Contact us" : formatPrice(adultSubtotal, trip.currencyName)}
+            {trip.adultPrice === 0
+              ? bookingT("contactUs")
+              : formatPrice(adultSubtotal, trip.currencyName)}
           </span>
         </div>
 
         {trip.childPrice > 0 && childCount > 0 && (
           <div className="flex items-center justify-between text-xs text-[var(--color-muted)] sm:text-sm">
             <span>
-              Child: {childCount} × {formatPrice(trip.childPrice, trip.currencyName)}
+              {t("childLine", {
+                count: childCount,
+                price: formatPrice(trip.childPrice, trip.currencyName),
+              })}
             </span>
             <span className="font-bold text-[var(--color-deep-ocean)]">
               {formatPrice(childSubtotal, trip.currencyName)}
@@ -101,16 +114,18 @@ export function BookingSummary({
 
       {/* Total */}
       <div className="flex items-baseline justify-between">
-        <span className="font-bold text-[var(--color-deep-ocean)]">Total Due</span>
+        <span className="font-bold text-[var(--color-deep-ocean)]">{t("totalDue")}</span>
         <div className="flex flex-col items-end">
           <span className="text-xl font-black text-emerald-600">
             {(trip.adultPrice === 0 && adultCount > 0) || (trip.childPrice === 0 && childCount > 0)
               ? total > 0
-                ? `${formatPrice(total, trip.currencyName)} + Contact us`
-                : "Contact us"
+                ? t("priceWithContact", {
+                    price: formatPrice(total, trip.currencyName),
+                  })
+                : bookingT("contactUs")
               : formatPrice(total, trip.currencyName)}
           </span>
-          <span className="text-[10px] text-[var(--color-muted)]">All taxes &amp; fees included</span>
+          <span className="text-[10px] text-[var(--color-muted)]">{t("taxesFees")}</span>
         </div>
       </div>
 
@@ -118,11 +133,11 @@ export function BookingSummary({
       <div className="flex flex-col gap-1.5 border-t border-[#dfe9e6] pt-2 text-[11px] text-[var(--color-muted)]">
         <div className="flex items-center gap-1.5">
           <Zap size={12} className="shrink-0 text-[var(--color-brand-orange)]" />
-          <span>Instant reservation confirmation</span>
+          <span>{t("instantConfirmation")}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <ShieldCheck size={12} className="text-emerald-600 shrink-0" />
-          <span>Free cancellation up to 24h before</span>
+          <span>{t("freeCancellation")}</span>
         </div>
       </div>
     </div>

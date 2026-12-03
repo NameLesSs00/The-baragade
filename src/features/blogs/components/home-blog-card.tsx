@@ -1,15 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AppImage } from "@/src/shared/components/app-image";
 import { generateSlug } from "@/src/features/tours/utils/slugify";
 import type { Blog } from "@/src/features/admin/blogs/types";
+import { Link } from "@/src/i18n/navigation";
 
 interface HomeBlogCardProps {
   blog: Blog;
-  fallbackDate?: string;
 }
 
 export function HomeBlogCard({ blog }: HomeBlogCardProps) {
@@ -20,7 +19,7 @@ export function HomeBlogCard({ blog }: HomeBlogCardProps) {
     .replace(/[#*_`~>[\]]/g, "")
     .trim();
 
-  const category = blog.blogSections?.[0]?.title || "Travel guide";
+  const category = blog.blogSections?.[0]?.title || t("defaultCategory");
   const blogUrl = `/blogs/${generateSlug(blog.id, blog.title)}`;
 
   return (

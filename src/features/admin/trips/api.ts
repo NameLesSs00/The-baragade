@@ -33,7 +33,7 @@ function cleanLocalizedText(values: TripFormValues["name"]) {
     en: en,
     fr: cleanText(values.fr || en),
     ru: cleanText(values.ru || en),
-    ro: cleanText(values.ro || en),
+    ro: cleanText(en),
   };
 }
 
@@ -46,7 +46,7 @@ function cleanLocalizedList(values: TripFormValues["highlights"]) {
       }
       return cleanLocalizedText(item);
     })
-    .filter((item) => item.en || item.fr || item.ru || item.ro);
+    .filter((item) => item.en || item.fr || item.ru);
 }
 
 function buildTripPayload(values: TripFormValues) {

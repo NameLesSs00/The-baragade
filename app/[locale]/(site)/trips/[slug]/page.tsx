@@ -1,5 +1,6 @@
 import { cache } from "react";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
 import { TripDetailsPage } from "@/src/features/tours/components/single/trip-details-page";
 import type { Trip } from "@/src/features/tours/types/trip";
@@ -34,12 +35,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
   const { slug, locale } = await params;
+  const t = await getTranslations({ locale, namespace: "TripsPage.single.metadata" });
   const id = extractIdFromSlug(slug);
 
   if (!id) {
     return createPageMetadata({
-      title: "Trip Not Found",
-      description: "This tour could not be found.",
+      title: t("notFoundTitle"),
+      description: t("notFoundDescription"),
       path: `/trips/${slug}`,
       noIndex: true,
     });
@@ -48,8 +50,8 @@ export async function generateMetadata({
   const trip = await getServerTrip(id, locale);
   if (!trip) {
     return createPageMetadata({
-      title: "Hurghada Excursion",
-      description: "Explore tours and excursions from Hurghada with Zabargad.",
+      title: t("fallbackTitle"),
+      description: t("fallbackDescription"),
       path: `/trips/${slug}`,
       noIndex: true,
     });
@@ -67,7 +69,7 @@ export async function generateMetadata({
   return createPageMetadata({
     title: trip.name,
     description:
-      description || "Explore this tour and other excursions from Hurghada.",
+      description || t("fallbackDescription"),
     path: `/trips/${slug}`,
     image: trip.images?.[0]?.imageUrl || undefined,
   });

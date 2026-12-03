@@ -17,9 +17,11 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { AppImage } from "@/src/shared/components/app-image";
-import { FormEvent, type ReactNode, useMemo, useState } from "react";
+import { FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
+import { adminLanguageOptions } from "@/src/features/admin/shared/languages";
 
 import { getDestinationImageUrl } from "@/src/features/admin/destinations/api";
+import { AdminDeletePopup } from "@/src/features/admin/shared/admin-delete-popup";
 import {
   useCreateDestinationMutation,
   useDeleteDestinationImageMutation,
@@ -379,11 +381,19 @@ function DestinationFormFields({
   mode: "create" | "edit";
   onClose: () => void;
 }) {
+  const isEdit = mode === "edit";
   const createMutation = useCreateDestinationMutation();
   const updateMutation = useUpdateDestinationMutation();
   const updateImageMutation = useUpdateDestinationImageMutation();
   const deleteImageMutation = useDeleteDestinationImageMutation();
-  const [name, setName] = useState(initialName);
+  const translationsQuery = useDestinationTranslationsQuery(
+    isEdit && destination ? destination.id : null,
+  );
+  const [names, setNames] = useState<{ en: string; fr: string; ru: string }>({
+    en: initialName,
+    fr: "",
+    ru: "",
+  });
   const [isFeatured, setIsFeatured] = useState(
     destination?.isFeatured ?? false,
   );
@@ -391,7 +401,16 @@ function DestinationFormFields({
   const [imageActionFile, setImageActionFile] = useState<File | null>(null);
   const [fieldError, setFieldError] = useState("");
 
-  const isEdit = mode === "edit";
+  useEffect(() => {
+    if (translationsQuery.data) {
+      setNames({
+        en: translationsQuery.data.en || initialName,
+        fr: translationsQuery.data.fr || "",
+        ru: translationsQuery.data.ru || "",
+      });
+    }
+  }, [translationsQuery.data, initialName]);
+
   const submitMutation = isEdit ? updateMutation : createMutation;
   const imageUrl = destination
     ? getDestinationImageUrl(destination.imageUrl)
@@ -405,8 +424,9 @@ function DestinationFormFields({
     event.preventDefault();
     setFieldError("");
 
-    if (!name.trim()) {
-      setFieldError("Destination name is required.");
+    const en = names.en.trim();
+    if (!en) {
+      setFieldError("English destination name is required.");
       return;
     }
 
@@ -415,13 +435,16 @@ function DestinationFormFields({
       return;
     }
 
-    const trimmed = name.trim();
     const values: DestinationFormValues = {
       id: destination?.id,
       imageFile: isEdit ? null : imageFile,
       isFeatured,
-      name: trimmed,
-      names: { en: trimmed, fr: trimmed, ru: trimmed, ro: trimmed },
+      name: en,
+      names: {
+        en,
+        fr: names.fr.trim() || en,
+        ru: names.ru.trim() || en,
+      },
     };
 
     submitMutation.mutate(values, {
@@ -461,8 +484,8 @@ function DestinationFormFields({
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="max-h-full w-full max-w-[760px] overflow-y-auto rounded-lg bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+      <section className="flex h-full w-full max-w-[720px] flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
@@ -483,19 +506,45 @@ function DestinationFormFields({
         </div>
 
         <form className="space-y-5 p-5" onSubmit={handleSubmit}>
-          <div>
-            <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-                Destination Name <span className="text-red-600">*</span>
+          <div className="space-y-3 rounded-xl border border-[#dfe9e6] bg-[#fdfcf9] p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-[#123739]">
+                Destination Name
               </span>
-              <input
-                className="h-11 w-full rounded-lg border border-black/10 px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                onChange={(event) => setName(event.target.value)}
-                placeholder="e.g. Hurghada, Luxor, Cairo"
-                required
-                value={name}
-              />
-            </label>
+              <span className="text-[11px] font-medium text-[#607476]">
+                Empty FR/DE fields fall back to EN
+              </span>
+            </div>
+
+            {adminLanguageOptions.map((lang) => (
+              <label key={lang.value} className="block">
+                <span className="mb-1.5 flex items-center gap-2 text-xs font-bold text-[#123739]">
+                  <img
+                    src={lang.flagUrl}
+                    alt={lang.label}
+                    className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
+                  />
+                  <span>
+                    {lang.displayCode} · {lang.label}
+                  </span>
+                  {lang.value === "en" ? (
+                    <span className="text-red-600">*</span>
+                  ) : null}
+                </span>
+                <input
+                  className="h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+                  onChange={(event) =>
+                    setNames((prev) => ({
+                      ...prev,
+                      [lang.value]: event.target.value,
+                    }))
+                  }
+                  placeholder={`e.g. Hurghada (${lang.displayCode})`}
+                  required={lang.value === "en"}
+                  value={names[lang.value]}
+                />
+              </label>
+            ))}
           </div>
 
           <label className="flex items-center gap-3 rounded-lg border border-black/10 px-4 py-3">
@@ -634,8 +683,8 @@ function DestinationModalFrame({
   title: string;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="max-h-full w-full max-w-[760px] overflow-y-auto rounded-lg bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+      <section className="flex h-full w-full max-w-[720px] flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
@@ -674,45 +723,13 @@ function ConfirmDeletePanel({
   onConfirm: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="w-full max-w-[420px] rounded-lg bg-white p-5 shadow-2xl">
-        <h2 className="text-xl font-bold text-[var(--color-deep-ocean)]">
-          Delete destination
-        </h2>
-        <p className="mt-3 text-sm leading-[1.7] text-[var(--color-muted)]">
-          This will remove {destination.name}. This action cannot be undone.
-        </p>
-
-        {error ? (
-          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </p>
-        ) : null}
-
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            className="h-10 rounded-lg border border-black/10 px-4 text-sm font-bold text-[var(--color-deep-ocean)]"
-            disabled={isDeleting}
-            onClick={onCancel}
-            type="button"
-          >
-            Cancel
-          </button>
-          <button
-            className="flex h-10 items-center justify-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70"
-            disabled={isDeleting}
-            onClick={onConfirm}
-            type="button"
-          >
-            {isDeleting ? (
-              <Loader2 className="animate-spin" size={17} />
-            ) : (
-              <Trash2 size={17} />
-            )}
-            <span>Delete</span>
-          </button>
-        </div>
-      </section>
-    </div>
+    <AdminDeletePopup
+      title="Delete destination"
+      message={`Do you really want to delete "${destination.name}"? This action cannot be undone.`}
+      error={error}
+      isPending={isDeleting}
+      onCancel={onCancel}
+      onConfirm={onConfirm}
+    />
   );
 }

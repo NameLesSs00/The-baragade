@@ -4,7 +4,11 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import type { Blog } from "@/src/features/admin/blogs/types";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
-import { whatsappUrl } from "@/src/shared/config/site-config";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getSiteSetting,
+  getWhatsAppUrl,
+} from "@/src/shared/config/site-settings";
 import { TableOfContents } from "./table-of-contents";
 
 interface BlogDetailSidebarProps {
@@ -14,6 +18,11 @@ interface BlogDetailSidebarProps {
 export function BlogDetailSidebar({ blog }: BlogDetailSidebarProps) {
   const [activeSection, setActiveSection] = useState<number | null>(null);
   const t = useTranslations("BlogDetail.cta");
+  const settings = useSiteSettings();
+  const whatsappHref = getWhatsAppUrl(
+    getSiteSetting(settings, "site.contact.whatsappNumber"),
+    `Hello! I am reading "${blog.title}" and would like to ask some questions.`,
+  );
 
   useEffect(() => {
     function handleScroll() {
@@ -46,7 +55,8 @@ export function BlogDetailSidebar({ blog }: BlogDetailSidebarProps) {
         />
 
         {/* Compact WhatsApp Consultation Card */}
-        <div className="rounded-2xl border border-[#dfe9e6] bg-white p-5 shadow-xs">
+        {whatsappHref ? (
+          <div className="rounded-2xl border border-[#dfe9e6] bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2.5 mb-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#25D366]/15 text-[#25D366]">
               <WhatsAppIcon className="size-4.5" />
@@ -61,9 +71,7 @@ export function BlogDetailSidebar({ blog }: BlogDetailSidebarProps) {
           </p>
 
           <a
-            href={whatsappUrl(
-              `Hello! I am reading "${blog.title}" and would like to ask some questions.`
-            )}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3.5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1ebe5d]"
@@ -71,7 +79,8 @@ export function BlogDetailSidebar({ blog }: BlogDetailSidebarProps) {
             <WhatsAppIcon className="size-4" />
             <span>{t("button")}</span>
           </a>
-        </div>
+          </div>
+        ) : null}
       </div>
     </aside>
   );

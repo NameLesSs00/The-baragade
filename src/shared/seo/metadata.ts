@@ -31,7 +31,6 @@ export function createPageMetadata({
       type: "website",
       locale: "en_US",
       url: canonicalUrl,
-      siteName: SITE.brand.name,
       title,
       description,
       images: [{ url: image, alt: imageAlt }],

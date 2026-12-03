@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useGetBlogsQuery } from "@/src/features/blogs/api/get-blogs";
 import { HomeBlogCard } from "./home-blog-card";
@@ -61,7 +60,13 @@ export function BlogsSection() {
         {isLoading && <BlogsSkeleton />}
 
         {/* Empty State */}
-        {!isLoading && (error || displayedBlogs.length === 0) && (
+        {!isLoading && error && (
+          <div className="flex flex-col items-center justify-center py-14 text-center" role="alert">
+            <p className="text-base text-[#5a6e70]">{t("error")}</p>
+          </div>
+        )}
+
+        {!isLoading && !error && displayedBlogs.length === 0 && (
           <div className="flex flex-col items-center justify-center py-14 text-center">
             <p className="text-base text-[#5a6e70]">{t("empty")}</p>
           </div>

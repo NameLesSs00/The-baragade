@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, CircleHelp, Loader2, Pencil, Plus, Trash2, X
 import { useMemo, useState, useEffect } from "react";
 import { useAdminsQuery, useCreateAdminMutation, useDeleteAdminMutation, useUpdateAdminMutation } from "./hooks";
 import type { Admin, CreateAdminDTO, UpdateAdminDTO } from "./types";
+import { AdminDeletePopup } from "@/src/features/admin/shared/admin-delete-popup";
 import { getStoredAuthSession, getUserFromSession } from "@/src/features/admin/auth/storage";
 
 const pageSizes = [10, 20, 50];
@@ -193,31 +194,13 @@ export function AdminAdminsPage() {
       ) : null}
 
       {toDelete ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 px-4 py-6">
-          <section className="w-full max-w-[460px] rounded-lg bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">Content manager</p>
-                <h3 className="mt-1 text-xl font-bold text-[var(--color-deep-ocean)]">Delete admin</h3>
-              </div>
-              <button aria-label="Close" className="grid size-9 place-items-center rounded-lg border border-black/10 text-[var(--color-deep-ocean)] transition hover:bg-black/5" onClick={() => setToDelete(null)} type="button">
-                <X size={18} />
-              </button>
-            </div>
-            
-            <div className="p-5">
-              <p className="text-sm text-[var(--color-muted)]">Are you sure you want to delete <span className="font-semibold text-[var(--color-deep-ocean)]">{toDelete.firstName} {toDelete.lastName}</span>?</p>
-              
-              <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                <button className="h-11 rounded-lg border border-black/10 px-4 text-sm font-bold text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)]" onClick={() => setToDelete(null)} type="button">Cancel</button>
-                <button className="flex h-11 items-center justify-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70" onClick={handleDeleteConfirm} disabled={deleteMutation.isPending} type="button">
-                  {deleteMutation.isPending ? <Loader2 className="animate-spin" size={18} /> : <Trash2 size={18} />}
-                  <span>Delete</span>
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
+        <AdminDeletePopup
+          title="Delete admin"
+          message={`Do you really want to delete ${toDelete.firstName} ${toDelete.lastName}?`}
+          isPending={deleteMutation.isPending}
+          onCancel={() => setToDelete(null)}
+          onConfirm={handleDeleteConfirm}
+        />
       ) : null}
     </div>
   );
@@ -317,8 +300,8 @@ function AdminFormModal({ admin, mode, onClose, onCreate, onUpdate, isPending, e
 
 function AdminModalFrame({ children, eyebrow, onClose, title }: { children: React.ReactNode; eyebrow: string; onClose: () => void; title: string; }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="max-h-full w-full max-w-[620px] overflow-y-auto rounded-lg bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+      <section className="flex h-full w-full max-w-[620px] flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-black/5 px-5 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">{eyebrow}</p>

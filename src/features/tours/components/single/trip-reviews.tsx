@@ -1,4 +1,5 @@
 import { Star, MessageSquare } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import type { Review } from "@/src/features/tours/api/get-reviews";
 import { AddReviewForm } from "./add-review-form";
 
@@ -8,6 +9,8 @@ interface TripReviewsProps {
 }
 
 export function TripReviews({ tripId, reviews }: TripReviewsProps) {
+  const locale = useLocale();
+  const t = useTranslations("TripsPage.single.reviews");
   const averageScore = reviews.length
     ? reviews.reduce((acc, r) => acc + r.rate, 0) / reviews.length
     : 0;
@@ -24,7 +27,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
         </div>
         <div className="flex items-baseline gap-2">
           <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">
-            Customer Reviews
+            {t("title")}
           </h2>
           <span className="text-sm font-semibold text-[var(--color-muted)]">
             ({reviews.length})
@@ -50,7 +53,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
                 ))}
               </div>
               <span className="mt-1 text-xs font-semibold text-[var(--color-muted)]">
-                Based on {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+                {t("basedOn", { count: reviews.length })}
               </span>
             </div>
           </div>
@@ -100,7 +103,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
                         {review.firstName} {review.lastName}
                       </h4>
                       <p className="text-xs text-[var(--color-muted)]">
-                        {new Date(review.createdAt).toLocaleDateString("en-GB", {
+                        {new Date(review.createdAt).toLocaleDateString(locale, {
                           day: "numeric",
                           month: "short",
                           year: "numeric",
@@ -133,8 +136,8 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
 
           {reviews.length === 0 && (
             <div className="rounded-2xl border border-dashed border-[#b4d3ce] bg-[#f7fbfd] p-8 text-center text-[var(--color-muted)]">
-              <p className="font-medium">No reviews yet for this tour.</p>
-              <p className="mt-1 text-xs text-[var(--color-muted)]">Be the first to share your experience!</p>
+              <p className="font-medium">{t("emptyTitle")}</p>
+              <p className="mt-1 text-xs text-[var(--color-muted)]">{t("emptyDescription")}</p>
             </div>
           )}
         </div>

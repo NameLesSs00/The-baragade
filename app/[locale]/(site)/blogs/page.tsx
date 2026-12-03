@@ -1,12 +1,22 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { BlogsPage } from "@/src/features/blogs/components/blogs-page";
 import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata = createPageMetadata({
-  title: "Egypt Travel Guides & Tips",
-  description:
-    "Read practical travel guides and local tips for exploring Hurghada, the Red Sea, and Egypt.",
-  path: "/blogs",
-});
+interface PageProps {
+  params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "BlogsPage.metadata" });
+
+  return createPageMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/blogs",
+  });
+}
 
 export default function Page() {
   return <BlogsPage />;

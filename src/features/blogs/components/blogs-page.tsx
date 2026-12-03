@@ -1,15 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
-import type { AppLocale } from "@/src/i18n/locales";
+import { Link } from "@/src/i18n/navigation";
 
 import { BlogsGrid } from "./blogs-grid";
 import { BlogsHero } from "./blogs-hero";
 
 export function BlogsPage() {
-  const locale = useLocale() as AppLocale;
   const t = useTranslations("BlogsPage");
   const shouldReduceMotion = useReducedMotion();
 
@@ -20,7 +18,7 @@ export function BlogsPage() {
       <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
         {/* Breadcrumb Navigation */}
         <motion.nav
-          aria-label="Breadcrumb"
+          aria-label={t("breadcrumb.ariaLabel")}
           className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -56,6 +56,10 @@ import type {
   TripTranslations,
 } from "@/src/features/admin/trips/types";
 import { tripLanguages } from "@/src/features/admin/trips/types";
+import {
+  adminLanguageOptions,
+  type AdminContentLanguage,
+} from "@/src/features/admin/shared/languages";
 
 const pageSizes = [6, 10, 20];
 
@@ -755,6 +759,32 @@ function TripFormFields({
   const [imageDrafts, setImageDrafts] = useState<ImageDraft[]>([]);
   const imageDraftsRef = useRef<ImageDraft[]>([]);
   const [fieldError, setFieldError] = useState("");
+  const translationsQuery = useTripTranslationsQuery(
+    isEdit && initialTrip ? initialTrip.id : null,
+  );
+
+  useEffect(() => {
+    const tr = translationsQuery.data?.translations;
+    if (tr) {
+      setValues((current) => ({
+        ...current,
+        name: tr.name,
+        description: tr.description,
+        highlights: tr.highlights.length
+          ? tr.highlights
+          : [{ en: "", fr: "", ru: "" }],
+        includes: tr.includes.length
+          ? tr.includes
+          : [{ en: "", fr: "", ru: "" }],
+        excludes: tr.excludes.length
+          ? tr.excludes
+          : [{ en: "", fr: "", ru: "" }],
+        whatToBring: tr.whatToBring.length
+          ? tr.whatToBring
+          : [{ en: "", fr: "", ru: "" }],
+      }));
+    }
+  }, [translationsQuery.data]);
 
   const submitMutation = isEdit ? updateMutation : createMutation;
   const isSaving = submitMutation.isPending || uploadMutation.isPending;
@@ -787,15 +817,41 @@ function TripFormFields({
     }));
   }
 
+  function updateLocalizedField(
+    field: "name" | "description",
+    language: AdminContentLanguage,
+    value: string,
+  ) {
+    setValues((current) => {
+      const existing = current[field];
+      const base: LocalizedText =
+        typeof existing === "string"
+          ? { en: existing, fr: "", ru: "" }
+          : { en: existing?.en ?? "", fr: existing?.fr ?? "", ru: existing?.ru ?? "" };
+      return {
+        ...current,
+        [field]: { ...base, [language]: value },
+      };
+    });
+  }
+
   function updateListItem(
     field: "highlights" | "includes" | "excludes" | "whatToBring",
     index: number,
+    language: AdminContentLanguage,
     value: string,
   ) {
     setValues((current) => ({
       ...current,
-      [field]: (current[field] as any[]).map((item, itemIndex) =>
-        itemIndex === index ? value : item,
+      [field]: (current[field] as (string | LocalizedText)[]).map(
+        (item, itemIndex) => {
+          if (itemIndex !== index) return item;
+          const base: LocalizedText =
+            typeof item === "string"
+              ? { en: item, fr: "", ru: "" }
+              : { en: item?.en ?? "", fr: item?.fr ?? "", ru: item?.ru ?? "" };
+          return { ...base, [language]: value };
+        },
       ),
     }));
   }
@@ -805,7 +861,7 @@ function TripFormFields({
   ) {
     setValues((current) => ({
       ...current,
-      [field]: [...(current[field] as any[]), ""],
+      [field]: [...(current[field] as any[]), { en: "", fr: "", ru: "" }],
     }));
   }
 
@@ -835,8 +891,8 @@ function TripFormFields({
     });
   }
 
-  function validateCurrentStep() {
-    if (step === 0) {
+  function validateStep(targetStep: number) {
+    if (targetStep === 0) {
       const nameVal = typeof values.name === "string" ? values.name.trim() : (values.name?.en ?? "").trim();
       if (!nameVal) {
         return "Trip name is required.";
@@ -859,7 +915,7 @@ function TripFormFields({
       }
     }
 
-    if (step === 1) {
+    if (targetStep === 1) {
       const descVal = typeof values.description === "string" ? values.description.trim() : (values.description?.en ?? "").trim();
       if (!descVal) {
         return "Trip description is required.";
@@ -867,6 +923,10 @@ function TripFormFields({
     }
 
     return "";
+  }
+
+  function validateCurrentStep() {
+    return validateStep(step);
   }
 
   function goNext() {
@@ -902,6 +962,32 @@ function TripFormFields({
     );
   }
 
+  async function saveTrip() {
+    for (const s of [0, 1]) {
+      const err = validateStep(s);
+      if (err) {
+        setStep(s);
+        setFieldError(err);
+        return;
+      }
+    }
+    setFieldError("");
+
+    try {
+      const saved = await submitMutation.mutateAsync(values);
+      const targetId = isEdit ? values.id : saved?.data?.id;
+      if (targetId && imageDrafts.length > 0) {
+        await uploadMutation.mutateAsync({
+          id: targetId,
+          files: imageDrafts.map((draft) => draft.file),
+        });
+      }
+      onClose();
+    } catch {
+      // handled by mutation error state
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -910,30 +996,7 @@ function TripFormFields({
       return;
     }
 
-    const validationError = validateCurrentStep();
-
-    if (validationError) {
-      setFieldError(validationError);
-      return;
-    }
-
-    setFieldError("");
-
-    try {
-      const response = await submitMutation.mutateAsync(values);
-      const savedTripId = response.data.id;
-
-      if (imageDrafts.length > 0) {
-        await uploadMutation.mutateAsync({
-          id: savedTripId,
-          files: imageDrafts.map((draft) => draft.file),
-        });
-      }
-
-      onClose();
-    } catch {
-      setFieldError("");
-    }
+    await saveTrip();
   }
 
   function handleDeleteImage(imageId: number) {
@@ -982,19 +1045,17 @@ function TripFormFields({
           <div className="grid gap-2 sm:grid-cols-3">
             {formSteps.map((label, index) => (
               <button
-                className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-left text-xs font-bold transition ${
+                className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-xs font-bold transition ${
                   index === step
                     ? "bg-[var(--color-ocean)] text-white shadow-sm shadow-orange-500/20"
-                    : index < step
-                      ? "bg-orange-50 text-[var(--color-ocean)]"
-                      : "bg-slate-100 text-[var(--color-muted)]"
+                    : index < step || isEdit
+                      ? "bg-[#f0f6f3] text-[#075c61] hover:bg-[#e2efea]"
+                      : "bg-slate-100 text-[var(--color-muted)] hover:bg-slate-200/70"
                 }`}
                 key={label}
                 onClick={() => {
-                  if (index <= step) {
-                    setFieldError("");
-                    setStep(index);
-                  }
+                  setFieldError("");
+                  setStep(index);
                 }}
                 type="button"
               >
@@ -1030,10 +1091,13 @@ function TripFormFields({
                 </div>
               </div>
 
-              <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+              <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_310px]">
                 <BasicsStep
                   destinations={destinations}
                   onUpdate={updateValue}
+                  onUpdateName={(lang, name) =>
+                    updateLocalizedField("name", lang, name)
+                  }
                   tripTypes={tripTypes}
                   values={values}
                 />
@@ -1057,7 +1121,9 @@ function TripFormFields({
             <ContentStep
               onAdd={addListItem}
               onRemove={removeListItem}
-              onUpdateDescription={(desc) => updateValue("description", desc)}
+              onUpdateDescription={(lang, desc) =>
+                updateLocalizedField("description", lang, desc)
+              }
               onUpdateItem={updateListItem}
               values={values}
             />
@@ -1107,6 +1173,21 @@ function TripFormFields({
               Previous
             </button>
           ) : null}
+          {isEdit && step < formSteps.length - 1 ? (
+            <button
+              className="flex h-11 items-center justify-center gap-2 rounded-lg border border-[#075c61] bg-white px-4 text-sm font-bold text-[#075c61] transition hover:bg-[#f0f6f3] disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isSaving}
+              onClick={() => void saveTrip()}
+              type="button"
+            >
+              {isSaving ? (
+                <Loader2 className="animate-spin" size={18} />
+              ) : (
+                <Check size={18} />
+              )}
+              <span>Save changes</span>
+            </button>
+          ) : null}
           <button
             className="flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--color-ocean)] px-4 text-sm font-bold text-white transition hover:bg-[var(--color-deep-ocean)] disabled:cursor-not-allowed disabled:opacity-70"
             disabled={isSaving}
@@ -1136,6 +1217,7 @@ function TripFormFields({
 function BasicsStep({
   destinations,
   onUpdate,
+  onUpdateName,
   tripTypes,
   values,
 }: {
@@ -1144,26 +1226,54 @@ function BasicsStep({
     key: TKey,
     value: TripFormValues[TKey],
   ) => void;
+  onUpdateName: (language: AdminContentLanguage, name: string) => void;
   tripTypes: TripType[];
   values: TripFormValues;
 }) {
-  const tripName = typeof values.name === "string" ? values.name : (values.name?.en ?? "");
-
   return (
     <div className="space-y-5">
-      <div className="rounded-lg bg-[#f7fbfd] p-4">
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-            Trip Name <span className="text-red-600">*</span>
+      <div className="space-y-3 rounded-lg bg-[#f7fbfd] p-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-[var(--color-deep-ocean)]">
+            Trip Name
           </span>
-          <input
-            className="h-12 w-full rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-            onChange={(event) => onUpdate("name", event.target.value)}
-            placeholder="e.g. Giftun Island Snorkeling & Lunch Cruise"
-            required
-            value={tripName}
-          />
-        </label>
+          <span className="text-[11px] font-medium text-[#607476]">
+            Empty FR/DE fields fall back to EN
+          </span>
+        </div>
+
+        {adminLanguageOptions.map((lang) => {
+          const tripName =
+            typeof values.name === "string"
+              ? lang.value === "en"
+                ? values.name
+                : ""
+              : (values.name?.[lang.value] ?? "");
+          return (
+            <label key={lang.value} className="block">
+              <span className="mb-1.5 flex items-center gap-2 text-xs font-bold text-[#123739]">
+                <img
+                  src={lang.flagUrl}
+                  alt={lang.label}
+                  className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
+                />
+                <span>
+                  {lang.displayCode} · {lang.label}
+                </span>
+                {lang.value === "en" ? (
+                  <span className="text-red-600">*</span>
+                ) : null}
+              </span>
+              <input
+                className="h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+                onChange={(event) => onUpdateName(lang.value, event.target.value)}
+                placeholder={`e.g. Giftun Island Snorkeling (${lang.displayCode})`}
+                required={lang.value === "en"}
+                value={tripName}
+              />
+            </label>
+          );
+        })}
       </div>
 
       <div className="rounded-lg bg-[#f7fbfd] p-4">
@@ -1219,7 +1329,7 @@ function BasicsStep({
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div className="grid grid-cols-1 gap-5">
         <div className="rounded-lg bg-[#f7fbfd] p-4">
           <div className="mb-4">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
@@ -1230,7 +1340,7 @@ function BasicsStep({
             </h4>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-1 2xl:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-3">
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
                 Start time
@@ -1291,7 +1401,7 @@ function BasicsStep({
             </h4>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <PriceInput
               label="Adult price"
               onChange={(value) => onUpdate("adultPrice", value)}
@@ -1324,7 +1434,7 @@ function PriceInput({
         {label} <span className="text-xs font-normal text-[var(--color-muted)]">(0 = Contact us)</span>
       </span>
       <div className="flex h-12 overflow-hidden rounded-lg border border-black/10 bg-white focus-within:border-[var(--color-ocean)] focus-within:ring-4 focus-within:ring-orange-500/15">
-        <span className="grid w-16 shrink-0 place-items-center border-r border-black/10 bg-orange-50 text-sm font-bold text-[var(--color-ocean)]">
+        <span className="grid w-12 shrink-0 place-items-center border-r border-black/10 bg-[#f0f6f3] text-xs font-bold text-[#075c61]">
           EUR
         </span>
         <input
@@ -1349,27 +1459,58 @@ function ContentStep({
 }: {
   onAdd: (field: "highlights" | "includes" | "excludes" | "whatToBring") => void;
   onRemove: (field: "highlights" | "includes" | "excludes" | "whatToBring", index: number) => void;
-  onUpdateDescription: (value: string) => void;
-  onUpdateItem: (field: "highlights" | "includes" | "excludes" | "whatToBring", index: number, value: string) => void;
+  onUpdateDescription: (language: AdminContentLanguage, value: string) => void;
+  onUpdateItem: (field: "highlights" | "includes" | "excludes" | "whatToBring", index: number, language: AdminContentLanguage, value: string) => void;
   values: TripFormValues;
 }) {
-  const descString = typeof values.description === "string" ? values.description : (values.description?.en ?? "");
-
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-black/10 bg-white p-5 shadow-sm">
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-            Trip Description <span className="text-red-600">*</span>
+      <div className="space-y-4 rounded-lg border border-black/10 bg-white p-5 shadow-sm">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-[var(--color-deep-ocean)]">
+            Trip Description
           </span>
-          <textarea
-            className="min-h-36 w-full resize-y rounded-lg border border-black/10 bg-white px-4 py-3 text-sm leading-[1.6] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-            onChange={(event) => onUpdateDescription(event.target.value)}
-            placeholder="Detailed overview and experience description for travelers..."
-            required
-            value={descString}
-          />
-        </label>
+          <span className="text-[11px] font-medium text-[#607476]">
+            Empty FR/DE fields fall back to EN
+          </span>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-3">
+          {adminLanguageOptions.map((lang) => {
+            const descString =
+              typeof values.description === "string"
+                ? lang.value === "en"
+                  ? values.description
+                  : ""
+                : (values.description?.[lang.value] ?? "");
+            return (
+              <label key={lang.value} className="block">
+                <span className="mb-1.5 flex items-center gap-2 text-xs font-bold text-[#123739]">
+                  <img
+                    src={lang.flagUrl}
+                    alt={lang.label}
+                    className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
+                  />
+                  <span>
+                    {lang.displayCode} · {lang.label}
+                  </span>
+                  {lang.value === "en" ? (
+                    <span className="text-red-600">*</span>
+                  ) : null}
+                </span>
+                <textarea
+                  className="min-h-32 w-full resize-y rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm leading-[1.6] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+                  onChange={(event) =>
+                    onUpdateDescription(lang.value, event.target.value)
+                  }
+                  placeholder={`Description (${lang.displayCode})`}
+                  required={lang.value === "en"}
+                  value={descString}
+                />
+              </label>
+            );
+          })}
+        </div>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
@@ -1378,7 +1519,9 @@ function ContentStep({
           label="Highlights"
           onAdd={() => onAdd("highlights")}
           onRemove={(index) => onRemove("highlights", index)}
-          onUpdate={(index, value) => onUpdateItem("highlights", index, value)}
+          onUpdate={(index, lang, value) =>
+            onUpdateItem("highlights", index, lang, value)
+          }
           placeholder="e.g. Snorkeling at Giftun Island coral reefs"
         />
         <SimpleListEditor
@@ -1386,7 +1529,9 @@ function ContentStep({
           label="Included Services"
           onAdd={() => onAdd("includes")}
           onRemove={(index) => onRemove("includes", index)}
-          onUpdate={(index, value) => onUpdateItem("includes", index, value)}
+          onUpdate={(index, lang, value) =>
+            onUpdateItem("includes", index, lang, value)
+          }
           placeholder="e.g. Hotel pickup and drop-off"
         />
         <SimpleListEditor
@@ -1394,7 +1539,9 @@ function ContentStep({
           label="Excluded Services"
           onAdd={() => onAdd("excludes")}
           onRemove={(index) => onRemove("excludes", index)}
-          onUpdate={(index, value) => onUpdateItem("excludes", index, value)}
+          onUpdate={(index, lang, value) =>
+            onUpdateItem("excludes", index, lang, value)
+          }
           placeholder="e.g. Personal expenses and tipping"
         />
         <SimpleListEditor
@@ -1402,7 +1549,9 @@ function ContentStep({
           label="What to Bring"
           onAdd={() => onAdd("whatToBring")}
           onRemove={(index) => onRemove("whatToBring", index)}
-          onUpdate={(index, value) => onUpdateItem("whatToBring", index, value)}
+          onUpdate={(index, lang, value) =>
+            onUpdateItem("whatToBring", index, lang, value)
+          }
           placeholder="e.g. Sunglasses, sunscreen, towel"
         />
       </div>
@@ -1422,7 +1571,7 @@ function SimpleListEditor({
   label: string;
   onAdd: () => void;
   onRemove: (index: number) => void;
-  onUpdate: (index: number, value: string) => void;
+  onUpdate: (index: number, language: AdminContentLanguage, value: string) => void;
   placeholder?: string;
 }) {
   return (
@@ -1441,28 +1590,63 @@ function SimpleListEditor({
         </button>
       </div>
 
-      <div className="mt-3 space-y-2.5">
-        {items.map((item, index) => {
-          const val = typeof item === "string" ? item : (item?.en ?? "");
-          return (
-            <div className="flex items-center gap-2" key={`${label}-${index}`}>
-              <input
-                className="h-10 flex-1 rounded-lg border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                onChange={(event) => onUpdate(index, event.target.value)}
-                placeholder={placeholder || label}
-                value={val}
-              />
+      <div className="mt-3 space-y-3">
+        {items.map((item, index) => (
+          <div
+            className="rounded-lg border border-[#dfe9e6] bg-[#fdfcf9] p-2.5"
+            key={`${label}-${index}`}
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#607476]">
+                Item #{index + 1}
+              </span>
               <button
                 aria-label={`Remove ${label} item ${index + 1}`}
-                className="grid size-9 shrink-0 place-items-center rounded-lg border border-red-200 text-red-600 transition hover:bg-red-50"
+                className="grid size-7 shrink-0 place-items-center rounded-md border border-red-200 bg-white text-red-600 transition hover:bg-red-50"
                 onClick={() => onRemove(index)}
                 type="button"
               >
-                <Trash2 size={15} />
+                <Trash2 size={13} />
               </button>
             </div>
-          );
-        })}
+            <div className="space-y-2">
+              {adminLanguageOptions.map((lang) => {
+                const val =
+                  typeof item === "string"
+                    ? lang.value === "en"
+                      ? item
+                      : ""
+                    : (item?.[lang.value] ?? "");
+                return (
+                  <div key={lang.value} className="flex items-center gap-2">
+                    <div className="flex w-14 shrink-0 items-center gap-1.5">
+                      <img
+                        src={lang.flagUrl}
+                        alt={lang.label}
+                        className="h-3 w-4 rounded-[2px] object-cover shadow-2xs"
+                      />
+                      <span className="text-[11px] font-bold text-[#123739]">
+                        {lang.displayCode}
+                      </span>
+                    </div>
+                    <input
+                      className="h-9 flex-1 rounded-lg border border-black/10 bg-white px-2.5 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+                      onChange={(event) =>
+                        onUpdate(index, lang.value, event.target.value)
+                      }
+                      placeholder={
+                        placeholder
+                          ? `${placeholder} (${lang.displayCode})`
+                          : `${label} (${lang.displayCode})`
+                      }
+                      value={val}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -1699,8 +1883,8 @@ function TripModalFrame({
   title: string;
 }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="max-h-full w-full max-w-[1120px] overflow-y-auto rounded-lg bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]">
+      <section className="flex h-full w-full max-w-[920px] flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-black/5 bg-white px-5 py-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
@@ -1740,53 +1924,83 @@ function ConfirmTogglePanel({
 }) {
   const isDeactivating = trip.isActive;
 
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && !isPending) {
+        event.preventDefault();
+        onCancel();
+      } else if (event.key === "Enter" && !isPending) {
+        event.preventDefault();
+        onConfirm();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isPending, onCancel, onConfirm]);
+
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 px-4 py-6">
-      <section className="w-full max-w-[440px] rounded-lg bg-white p-5 shadow-2xl">
-        <h2 className="text-xl font-bold text-[var(--color-deep-ocean)]">
-          {isDeactivating ? "Deactivate trip" : "Reactivate trip"}
-        </h2>
-        <p className="mt-3 text-sm leading-[1.7] text-[var(--color-muted)]">
-          {isDeactivating
-            ? `${trip.name} will be hidden from active trip results.`
-            : `${trip.name} will be available again in active trip results.`}
-        </p>
-
-        {error ? (
-          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[1px]"
+      onClick={(event) => {
+        if (event.target === event.currentTarget && !isPending) {
+          onCancel();
+        }
+      }}
+    >
+      <section className="w-full max-w-[440px] rounded-2xl border border-[#dfe9e6] bg-white p-6 shadow-2xl">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!isPending) {
+              onConfirm();
+            }
+          }}
+        >
+          <h2 className="font-heading text-xl font-bold text-[#123739]">
+            {isDeactivating ? "Deactivate trip" : "Reactivate trip"}
+          </h2>
+          <p className="mt-3 text-sm leading-[1.7] text-[#607476]">
+            {isDeactivating
+              ? `Do you really want to deactivate "${trip.name}"? It will be hidden from active trip results.`
+              : `Do you really want to reactivate "${trip.name}"? It will be available again in active trip results.`}
           </p>
-        ) : null}
 
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            className="h-10 rounded-lg border border-black/10 px-4 text-sm font-bold text-[var(--color-deep-ocean)]"
-            disabled={isPending}
-            onClick={onCancel}
-            type="button"
-          >
-            Cancel
-          </button>
-          <button
-            className={`flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-70 ${
-              isDeactivating
-                ? "bg-red-600 hover:bg-red-700"
-                : "bg-emerald-600 hover:bg-emerald-700"
-            }`}
-            disabled={isPending}
-            onClick={onConfirm}
-            type="button"
-          >
-            {isPending ? (
-              <Loader2 className="animate-spin" size={17} />
-            ) : isDeactivating ? (
-              <PowerOff size={17} />
-            ) : (
-              <Power size={17} />
-            )}
-            <span>{isDeactivating ? "Deactivate" : "Reactivate"}</span>
-          </button>
-        </div>
+          {error ? (
+            <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </p>
+          ) : null}
+
+          <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <button
+              className="h-10 rounded-lg border border-[#dfe9e6] px-4 text-sm font-bold text-[#123739]"
+              disabled={isPending}
+              onClick={onCancel}
+              type="button"
+            >
+              Cancel
+            </button>
+            <button
+              autoFocus
+              className={`flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-70 ${
+                isDeactivating
+                  ? "bg-red-600 hover:bg-red-700"
+                  : "bg-emerald-600 hover:bg-emerald-700"
+              }`}
+              disabled={isPending}
+              type="submit"
+            >
+              {isPending ? (
+                <Loader2 className="animate-spin" size={17} />
+              ) : isDeactivating ? (
+                <PowerOff size={17} />
+              ) : (
+                <Power size={17} />
+              )}
+              <span>{isDeactivating ? "Deactivate" : "Reactivate"}</span>
+            </button>
+          </div>
+        </form>
       </section>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Star, Send } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useCreateReviewMutation } from "@/src/features/tours/api/create-review";
 
 interface AddReviewFormProps { 
@@ -9,6 +10,7 @@ interface AddReviewFormProps {
 }
 
 export function AddReviewForm({ tripId }: AddReviewFormProps) {
+  const t = useTranslations("TripsPage.single.reviewForm");
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -27,7 +29,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
     setMessage(null);
 
     if (rating === 0) {
-      setMessage({ type: "error", text: "Please select a star rating before submitting." });
+      setMessage({ type: "error", text: t("selectRatingError") });
       return;
     }
 
@@ -45,19 +47,24 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
           comment: "",
         });
         setRating(0);
-        setMessage({ type: "success", text: "Thank you! Your review has been submitted successfully." });
+        setMessage({ type: "success", text: t("success") });
       },
       onError: (error) => {
-        setMessage({ type: "error", text: error.message || "Failed to submit review. Please check your information." });
+        setMessage({
+          type: "error",
+          text: error.message
+            ? `${t("submitError")}: ${error.message}`
+            : t("submitError"),
+        });
       }
     });
   };
 
   return (
     <div className="rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-6 sm:p-7">
-      <h3 className="text-lg font-bold text-[var(--color-deep-ocean)]">Share Your Experience</h3>
+      <h3 className="text-lg font-bold text-[var(--color-deep-ocean)]">{t("title")}</h3>
       <p className="mb-6 mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
-        Your feedback helps fellow travelers find the best excursions. Required fields are marked{" "}
+        {t("description")}{" "}
         <span className="text-[#EF4444] font-bold">*</span>
       </p>
 
@@ -75,13 +82,15 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
         {/* Rating Select */}
         <div>
           <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-            Your Overall Rating <span className="text-[#EF4444]">*</span>
+            {t("ratingLabel")} <span className="text-[#EF4444]">*</span>
           </label>
           <div className="flex items-center gap-1.5">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
                 key={star}
                 type="button"
+                aria-label={t("ratingOption", { rating: star })}
+                aria-pressed={rating === star}
                 className="transition-transform hover:scale-110 cursor-pointer focus:outline-none"
                 onClick={() => setRating(star)}
                 onMouseEnter={() => setHoverRating(star)}
@@ -99,7 +108,11 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
             ))}
             {rating > 0 && (
               <span className="ml-3 text-xs font-bold text-[var(--color-deep-ocean)]">
-                {rating === 5 ? "Excellent (5/5)" : rating === 4 ? "Very Good (4/5)" : `${rating}/5`}
+                {rating === 5
+                  ? t("ratingExcellent", { rating })
+                  : rating === 4
+                    ? t("ratingVeryGood", { rating })
+                    : t("ratingValue", { rating })}
               </span>
             )}
           </div>
@@ -109,7 +122,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
-              First Name <span className="text-[#EF4444]">*</span>
+              {t("firstName")} <span className="text-[#EF4444]">*</span>
             </label>
             <input
               type="text"
@@ -117,12 +130,12 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               value={formData.firstName}
               onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
               className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
-              placeholder="e.g. John"
+              placeholder={t("firstNamePlaceholder")}
             />
           </div>
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
-              Last Name <span className="text-[#EF4444]">*</span>
+              {t("lastName")} <span className="text-[#EF4444]">*</span>
             </label>
             <input
               type="text"
@@ -130,12 +143,12 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               value={formData.lastName}
               onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
               className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
-              placeholder="e.g. Doe"
+              placeholder={t("lastNamePlaceholder")}
             />
           </div>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
             <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
-              Email Address <span className="text-[#EF4444]">*</span>
+              {t("email")} <span className="text-[#EF4444]">*</span>
             </label>
             <input
               type="email"
@@ -143,7 +156,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
-              placeholder="e.g. john@example.com"
+              placeholder={t("emailPlaceholder")}
             />
           </div>
         </div>
@@ -151,11 +164,11 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
         {/* Comment textarea */}
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-semibold text-[var(--color-deep-ocean)]">
-            Your Review <span className="text-[#EF4444]">*</span>
+            {t("review")} <span className="text-[#EF4444]">*</span>
           </label>
           <textarea
             required
-            placeholder="Write about what you enjoyed the most, the guide, boat trip, or transfer experience..."
+            placeholder={t("reviewPlaceholder")}
             value={formData.comment}
             onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
             rows={4}
@@ -170,7 +183,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-ocean)] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.98] disabled:opacity-50"
           >
             <Send size={15} />
-            <span>{mutation.isPending ? "Submitting Review..." : "Submit Review"}</span>
+            <span>{mutation.isPending ? t("submitting") : t("submit")}</span>
           </button>
         </div>
       </form>

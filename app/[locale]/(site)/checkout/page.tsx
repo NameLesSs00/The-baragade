@@ -100,13 +100,13 @@ function CheckoutContent() {
         {/* 2-Column Split */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
           {/* Left Side: Form */}
-          <RevealOnView className="min-w-0 flex-1">
+          <RevealOnView className="min-w-0 flex-1" amount={0.05}>
             <CheckoutForm onDiscountChange={setDiscountEuro} />
           </RevealOnView>
 
           {/* Right Side: Sticky Summary */}
           <aside className="w-full lg:w-[400px] xl:w-[420px] shrink-0 lg:sticky lg:top-20">
-            <RevealOnView>
+            <RevealOnView amount={0.1}>
               <CheckoutSummary discountEuro={discountEuro} />
             </RevealOnView>
           </aside>

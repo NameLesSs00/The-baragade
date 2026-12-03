@@ -1,4 +1,5 @@
 import { Minus, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
 
 interface QuantitySelectorProps {
@@ -24,6 +25,7 @@ export function QuantitySelector({
   onIncrement,
   onDecrement,
 }: QuantitySelectorProps) {
+  const t = useTranslations("TripsPage.bookingModal");
   const subtotal = count * unitPrice;
 
   return (
@@ -40,7 +42,7 @@ export function QuantitySelector({
       <div className="flex items-center gap-3 sm:gap-4">
         <span className="min-w-[64px] text-right text-sm font-bold text-emerald-600">
           {unitPrice === 0
-            ? "Contact us"
+            ? t("contactUs")
             : formatPrice(subtotal, currency)}
         </span>
 
@@ -50,7 +52,7 @@ export function QuantitySelector({
             onClick={onDecrement}
             disabled={count <= min}
             className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#dfe9e6] bg-white text-[var(--color-deep-ocean)] shadow-xs transition-all hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:w-9"
-            aria-label="Decrease quantity"
+            aria-label={t("quantity.decrease")}
           >
             <Minus size={15} strokeWidth={2.5} />
           </button>
@@ -64,7 +66,7 @@ export function QuantitySelector({
             onClick={onIncrement}
             disabled={count >= max}
             className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--color-ocean)] text-white shadow-xs transition-all hover:bg-[var(--color-ocean-hover)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
-            aria-label="Increase quantity"
+            aria-label={t("quantity.increase")}
           >
             <Plus size={15} strokeWidth={2.5} />
           </button>

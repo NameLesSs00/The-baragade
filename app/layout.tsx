@@ -22,10 +22,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: "Hurghada Tours & Red Sea Excursions",
-    template: `%s | ${SITE.brand.name}`,
+    template: "%s",
   },
   description:
-    "Book desert safaris, Red Sea island trips, snorkeling, diving, and excursions from Hurghada with Zabargad, a local Egypt tour operator.",
+    "Book desert safaris, Red Sea island trips, snorkeling, diving, and excursions from Hurghada with a local Egypt tour operator.",
   keywords: [
     "Hurghada tours",
     "Hurghada excursions",
@@ -33,20 +33,15 @@ export const metadata: Metadata = {
     "Red Sea boat trips",
     "Orange Bay tours",
     "Egypt day trips",
-    "Zabargad",
   ],
-  authors: [{ name: SITE.brand.name }],
-  creator: SITE.brand.name,
-  publisher: SITE.brand.name,
   openGraph: {
     type: "website",
     url: SITE.url,
-    siteName: SITE.brand.name,
     locale: "en_US",
     images: [
       {
         url: "/Hero/orangebay.webp",
-        alt: "Red Sea island excursion from Hurghada with Zabargad",
+        alt: "Red Sea island excursion from Hurghada",
       },
     ],
   },

@@ -20,14 +20,14 @@ export function ViewReviewDialog({ review, onClose }: ViewReviewDialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#123739]/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-[#123739]/45 backdrop-blur-[2px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-5 shadow-2xl sm:p-6">
+      <div className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#dfe9e6] bg-white p-5 shadow-2xl sm:p-6">
         <div className="mb-4 flex items-start justify-between">
           <div>
             <h3 className="text-xl font-bold text-[var(--color-deep-ocean)]">
