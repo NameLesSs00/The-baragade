@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
 
@@ -8,16 +8,38 @@ import { ScrollToTop } from "@/src/components/scroll-to-top";
 import { defaultLocale } from "@/src/i18n/locales";
 import { SITE } from "@/src/shared/config/site-config";
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
+  src: [
+    {
+      path: "./fonts/dm-sans-latin-wght-normal.woff2",
+      weight: "100 1000",
+      style: "normal",
+    },
+    {
+      path: "./fonts/dm-sans-latin-ext-wght-normal.woff2",
+      weight: "100 1000",
+      style: "normal",
+    },
+  ],
   variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: [
+    {
+      path: "./fonts/manrope-latin-wght-normal.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+    {
+      path: "./fonts/manrope-latin-ext-wght-normal.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+  ],
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
