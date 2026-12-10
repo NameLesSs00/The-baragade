@@ -49,7 +49,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale,
       image: blog.imageUrl || undefined,
       type: "article",
-      publishedTime: blog.createdAt || undefined,
     });
   } catch {
     const { locale, slug } = await params;
@@ -105,7 +104,6 @@ export default async function Page({ params }: PageProps) {
         description={blog.content || blog.title}
         url={blogUrl}
         imageUrl={blog.imageUrl || undefined}
-        datePublished={blog.createdAt || undefined}
         locale={locale}
       />
       <BreadcrumbJsonLd
