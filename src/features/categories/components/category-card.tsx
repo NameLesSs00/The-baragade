@@ -23,7 +23,7 @@ export function CategoryCard({
         src={tripType.imageUrl}
         alt={tripType.name.trim()}
         fill
-        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+        sizes="(max-width: 640px) 75vw, (max-width: 1024px) 34vw, 25vw"
         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.045]"
       />
 

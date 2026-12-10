@@ -1,12 +1,24 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+
 import { DestinationsPage } from "@/src/features/destinations/components/destinations-page";
 import { createPageMetadata } from "@/src/shared/seo/metadata";
 
-export const metadata = createPageMetadata({
-  title: "Egypt Experiences & Destinations",
-  description:
-    "Explore Red Sea experiences and Egypt destinations, with excursions from Hurghada to Luxor and Cairo.",
-  path: "/experiences",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "DestinationsPage.hero" });
+
+  return createPageMetadata({
+    title: t("title"),
+    description: t("subtitle"),
+    path: "/experiences",
+    locale,
+  });
+}
 
 export default function Page() {
   return <DestinationsPage />;

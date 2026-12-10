@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
+import { getLocale } from "next-intl/server";
 import "./globals.css";
 
 import { Providers } from "./providers";
 import { ScrollToTop } from "@/src/components/scroll-to-top";
+import { defaultLocale } from "@/src/i18n/locales";
 import { SITE } from "@/src/shared/config/site-config";
 
 const dmSans = DM_Sans({
@@ -71,14 +73,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let locale: string = defaultLocale;
+  try {
+    locale = await getLocale();
+  } catch {
+    locale = defaultLocale;
+  }
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${dmSans.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

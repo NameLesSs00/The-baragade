@@ -178,14 +178,30 @@ export function Footer() {
           ) : null}
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/15 pt-5 text-xs text-[#a7c2be] sm:mt-12 sm:flex-row sm:gap-4">
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/15 pt-5 text-xs text-[#a7c2be] sm:mt-12 sm:flex-row sm:items-center sm:gap-4">
           {brandName ? (
             <span>
               © {new Date().getFullYear()} {brandName}.{" "}
               {t("allRightsReserved")}
             </span>
           ) : null}
-          <span>{t("madeForTravelers")}</span>
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
+            <span>{t("madeForTravelers")}</span>
+            <span className="hidden text-white/25 sm:inline" aria-hidden="true">
+              •
+            </span>
+            <span>
+              {t("poweredBy")}{" "}
+              <a
+                href="https://tech-gear.net/en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#c3dad6] underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-[#efa153]"
+              >
+                Tech Gear Solutions
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </footer>

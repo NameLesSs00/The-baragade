@@ -28,7 +28,7 @@ async function fetchSettingsEndpoint(path: string) {
     headers: {
       Accept: "application/json, text/plain, */*",
     },
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
   const text = await response.text();
   let body: unknown;
