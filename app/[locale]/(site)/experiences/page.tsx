@@ -17,6 +17,7 @@ export async function generateMetadata({
     description: t("subtitle"),
     path: "/experiences",
     locale,
+    image: "/Distinations/experiences-hero.webp",
   });
 }
 

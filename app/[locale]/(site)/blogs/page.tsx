@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: t("description"),
     path: "/blogs",
     locale,
+    image: "/Blogs/blogs-hero.webp",
   });
 }
 

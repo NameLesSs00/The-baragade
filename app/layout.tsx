@@ -7,6 +7,11 @@ import { Providers } from "./providers";
 import { ScrollToTop } from "@/src/components/scroll-to-top";
 import { defaultLocale } from "@/src/i18n/locales";
 import { SITE } from "@/src/shared/config/site-config";
+import {
+  DEFAULT_BRAND_NAME,
+  DEFAULT_SEO_KEYWORDS,
+  resolveOgImageUrl,
+} from "@/src/shared/seo/metadata";
 
 const dmSans = localFont({
   src: [
@@ -42,36 +47,49 @@ const manrope = localFont({
   display: "swap",
 });
 
+const defaultOgImage = resolveOgImageUrl("/Hero/orangebay.webp");
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  applicationName: DEFAULT_BRAND_NAME,
   title: {
-    default: "Hurghada Tours & Red Sea Excursions",
-    template: "%s",
+    default: `${DEFAULT_BRAND_NAME} | Hurghada Tours, Desert Safaris & Red Sea Excursions`,
+    template: `%s | ${DEFAULT_BRAND_NAME}`,
   },
   description:
-    "Book desert safaris, Red Sea island trips, snorkeling, diving, and excursions from Hurghada with a local Egypt tour operator.",
-  keywords: [
-    "Hurghada tours",
-    "Hurghada excursions",
-    "desert safari Hurghada",
-    "Red Sea boat trips",
-    "Orange Bay tours",
-    "Egypt day trips",
-  ],
+    "Book desert safaris, Red Sea island trips, snorkeling, diving, and day tours from Hurghada to Luxor & Cairo with Zabargad, your local Egypt tour operator.",
+  keywords: DEFAULT_SEO_KEYWORDS,
+  authors: [{ name: DEFAULT_BRAND_NAME }],
+  creator: DEFAULT_BRAND_NAME,
+  publisher: DEFAULT_BRAND_NAME,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
     type: "website",
+    siteName: DEFAULT_BRAND_NAME,
     url: SITE.url,
     locale: "en_US",
+    title: `${DEFAULT_BRAND_NAME} | Hurghada Tours, Desert Safaris & Red Sea Excursions`,
+    description:
+      "Book desert safaris, Red Sea island trips, snorkeling, diving, and day tours from Hurghada to Luxor & Cairo with Zabargad.",
     images: [
       {
-        url: "/Hero/orangebay.webp",
-        alt: "Red Sea island excursion from Hurghada",
+        url: defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: `${DEFAULT_BRAND_NAME} — Red Sea island excursion from Hurghada`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/Hero/orangebay.webp"],
+    title: `${DEFAULT_BRAND_NAME} | Hurghada Tours, Desert Safaris & Red Sea Excursions`,
+    description:
+      "Book desert safaris, Red Sea island trips, snorkeling, diving, and day tours from Hurghada with Zabargad.",
+    images: [defaultOgImage],
   },
   robots: {
     index: true,
