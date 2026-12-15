@@ -109,8 +109,8 @@ async function requestJson(path, { token, method = "GET", body } = {}) {
   return responseBody;
 }
 
-async function getExistingKeys(token) {
-  const existingKeys = new Set();
+async function getExistingSettings(token) {
+  const existingSettings = new Map();
 
   for (let pageNumber = 1; pageNumber <= MAX_PAGES; pageNumber += 1) {
     const params = new URLSearchParams({
@@ -131,17 +131,17 @@ async function getExistingKeys(token) {
         throw new Error("The settings list contains an invalid entry.");
       }
 
-      if (existingKeys.has(setting.key)) {
+      if (existingSettings.has(setting.key)) {
         throw new Error(
           `The settings list contains duplicate key "${setting.key}".`,
         );
       }
 
-      existingKeys.add(setting.key);
+      existingSettings.set(setting.key, setting);
     }
 
     if (response.data.length < PAGE_SIZE) {
-      return existingKeys;
+      return existingSettings;
     }
   }
 
@@ -206,24 +206,25 @@ async function main() {
   }
 
   validateAccessToken(token);
-  const existingKeys = await getExistingKeys(token);
+  const existingSettings = await getExistingSettings(token);
   const missingSettings = catalog.filter(
-    (setting) => !existingKeys.has(setting.key),
+    (setting) => !existingSettings.has(setting.key),
   );
+  const changedSettings = catalog.filter((setting) => {
+    const existing = existingSettings.get(setting.key);
+    return existing && existing.value !== setting.value;
+  });
 
-  if (missingSettings.length === 0) {
-    console.log("All catalog keys already exist. Nothing was created.");
+  if (missingSettings.length === 0 && changedSettings.length === 0) {
+    console.log("All catalog settings already match. Nothing was changed.");
     return;
   }
 
   console.log(
-    `Creating ${missingSettings.length} missing settings. Existing values will not be changed.`,
-  );
-  console.log(
-    "Values will be copied exactly from site-settings.keys.json; verify contact and social values before applying.",
+    `Creating ${missingSettings.length} missing settings and updating ${changedSettings.length} existing settings.`,
   );
 
-  let createdCount = 0;
+  let changedCount = 0;
 
   for (const setting of missingSettings) {
     const response = await requestJson("/api/Settings/Create", {
@@ -238,11 +239,38 @@ async function main() {
       );
     }
 
-    createdCount += 1;
+    changedCount += 1;
     console.log(`Created ${setting.key}`);
   }
 
-  console.log(`Finished. Created ${createdCount} setting(s).`);
+  for (const setting of changedSettings) {
+    const existing = existingSettings.get(setting.key);
+
+    if (!existing?.id) {
+      throw new Error(`Cannot update "${setting.key}" because its ID is missing.`);
+    }
+
+    const response = await requestJson("/api/Settings/Update", {
+      token,
+      method: "PUT",
+      body: {
+        id: existing.id,
+        key: setting.key,
+        value: setting.value,
+      },
+    });
+
+    if (response.data?.key !== setting.key) {
+      throw new Error(
+        `The update response did not confirm key "${setting.key}".`,
+      );
+    }
+
+    changedCount += 1;
+    console.log(`Updated ${setting.key}`);
+  }
+
+  console.log(`Finished. Changed ${changedCount} setting(s).`);
 }
 
 main().catch((error) => {

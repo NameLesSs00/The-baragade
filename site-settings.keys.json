@@ -9,15 +9,15 @@
   },
   {
     "key": "site.contact.whatsappNumber",
-    "value": "201000000000"
+    "value": "201215178863"
   },
   {
     "key": "site.contact.phones.primary",
-    "value": "+201000000000"
+    "value": "+201215178863"
   },
   {
     "key": "site.contact.phones.primaryDisplay",
-    "value": "+20 100 000 0000"
+    "value": "+20 121 517 8863"
   },
   {
     "key": "site.contact.phones.secondary",
@@ -73,11 +73,19 @@
   },
   {
     "key": "site.social.facebookUrl",
-    "value": "https://facebook.com"
+    "value": "https://www.facebook.com/share/1F6f2ijsEH/"
   },
   {
     "key": "site.social.instagramUrl",
-    "value": "https://instagram.com"
+    "value": "https://www.instagram.com/zabargabhurghadatours?hvrq=MXNod25sbzE3Y2l4Nw=="
+  },
+  {
+    "key": "site.social.tiktokUrl",
+    "value": "https://www.tiktok.com/@zabargabhurghadat?_r=1&_t=ZS-9CArTKTESWs"
+  },
+  {
+    "key": "site.social.snapchatUrl",
+    "value": "https://www.snapchat.com/add/zabargadtours?share_id=jpTAe1yPoo4&locale=en-EG"
   },
   {
     "key": "site.social.tripAdvisorUrl",

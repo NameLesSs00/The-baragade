@@ -2,6 +2,8 @@ import {
   FacebookIcon,
   InstagramIcon,
   TripAdvisorIcon,
+  TikTokIcon,
+  SnapchatIcon,
   WhatsAppIcon,
 } from "@/src/shared/components/icons";
 import type { ComponentType, SVGProps } from "react";
@@ -10,7 +12,7 @@ import type { SiteSetting } from "@/src/shared/config/site-settings-types";
 export type SiteSettings = Readonly<Record<string, string>>;
 
 export type SiteSocialLink = {
-  name: "Facebook" | "Instagram" | "TripAdvisor" | "WhatsApp";
+  name: "Facebook" | "Instagram" | "TikTok" | "Snapchat" | "TripAdvisor" | "WhatsApp";
   href: string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   hoverBg: string;
@@ -95,6 +97,18 @@ export function getSiteSocialLinks(
       href: getHttpUrl(getSiteSetting(settings, "site.social.instagramUrl")) ?? "",
       icon: InstagramIcon,
       hoverBg: "hover:bg-[#E4405F]",
+    },
+    {
+      name: "TikTok",
+      href: getHttpUrl(getSiteSetting(settings, "site.social.tiktokUrl")) ?? "",
+      icon: TikTokIcon,
+      hoverBg: "hover:bg-[#111111]",
+    },
+    {
+      name: "Snapchat",
+      href: getHttpUrl(getSiteSetting(settings, "site.social.snapchatUrl")) ?? "",
+      icon: SnapchatIcon,
+      hoverBg: "hover:bg-[#FFFC00]",
     },
     {
       name: "TripAdvisor",
