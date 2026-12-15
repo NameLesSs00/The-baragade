@@ -364,7 +364,10 @@
                                                      "facebook":  "Facebook",
                                                      "instagram":  "Instagram",
                                                      "tiktok":  "TikTok",
-                                                     "x":  "X"
+                                                     "snapchat":  "Snapchat",
+                                                     "x":  "X",
+                                                     "tripadvisor":  "Tripadvisor",
+                                                     "whatsapp":  "WhatsApp"
                                                  }
                                    }
                     },
