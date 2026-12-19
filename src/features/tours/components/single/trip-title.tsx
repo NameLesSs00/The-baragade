@@ -83,13 +83,27 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
       {/* Rating & Fast Info Line */}
       <div className="flex flex-wrap items-center gap-4 border-b border-[#dfe9e6] pb-2 text-sm text-[var(--color-muted)]">
         <div className="flex items-center gap-1.5">
-          <Star size={17} className="fill-[var(--color-brand-orange)] text-[var(--color-brand-orange)]" />
-          <span className="font-bold text-[var(--color-deep-ocean)]">
-            {averageRating > 0 ? averageRating.toFixed(1) : "5.0"}
-          </span>
-          <span className="text-[var(--color-muted)]">
-            ({t("reviewCount", { count: totalReviews })})
-          </span>
+          {totalReviews > 0 ? (
+            <>
+              <Star
+                size={17}
+                className="fill-[var(--color-brand-orange)] text-[var(--color-brand-orange)]"
+              />
+              <span className="font-bold text-[var(--color-deep-ocean)]">
+                {averageRating.toFixed(1)}
+              </span>
+              <span className="text-[var(--color-muted)]">
+                ({t("reviewCount", { count: totalReviews })})
+              </span>
+            </>
+          ) : (
+            <>
+              <Star size={17} className="fill-slate-200 text-slate-300" />
+              <span className="font-medium text-[var(--color-muted)]">
+                {t("noReviews")}
+              </span>
+            </>
+          )}
         </div>
 
         <span className="text-[#b4d3ce]">•</span>

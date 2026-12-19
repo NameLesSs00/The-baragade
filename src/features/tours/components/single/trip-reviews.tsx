@@ -40,17 +40,24 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
         <div className="flex w-full shrink-0 flex-col gap-5 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-6 sm:p-7 lg:w-[300px]">
           <div className="flex items-baseline gap-3">
             <span className="text-5xl font-black text-[var(--color-deep-ocean)]">
-              {reviews.length > 0 ? averageScore.toFixed(1) : "5.0"}
+              {reviews.length > 0 ? averageScore.toFixed(1) : "0.0"}
             </span>
             <div className="flex flex-col">
               <div className="flex items-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    size={16}
-                    className="fill-[var(--color-brand-orange)] text-[var(--color-brand-orange)]"
-                  />
-                ))}
+                {Array.from({ length: 5 }).map((_, i) => {
+                  const filledCount = reviews.length > 0 ? Math.round(averageScore) : 0;
+                  return (
+                    <Star
+                      key={i}
+                      size={16}
+                      className={
+                        i < filledCount
+                          ? "fill-[var(--color-brand-orange)] text-[var(--color-brand-orange)]"
+                          : "fill-slate-200 text-slate-200"
+                      }
+                    />
+                  );
+                })}
               </div>
               <span className="mt-1 text-xs font-semibold text-[var(--color-muted)]">
                 {t("basedOn", { count: reviews.length })}

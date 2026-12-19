@@ -395,6 +395,7 @@
                                                   "save":  "Enregistrer l’excursion",
                                                   "saved":  "Enregistrée",
                                                   "reviewCount":  "{count, plural, one {# avis} other {# avis}}",
+                                                  "noReviews":  "Aucun avis pour le moment",
                                                   "freeCancellation":  "Annulation gratuite"
                                               },
                                     "quickInfo":  {

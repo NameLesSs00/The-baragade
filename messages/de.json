@@ -395,6 +395,7 @@
                                                   "save":  "Tour speichern",
                                                   "saved":  "Gespeichert",
                                                   "reviewCount":  "{count, plural, one {# Bewertung} other {# Bewertungen}}",
+                                                  "noReviews":  "Noch keine Bewertungen",
                                                   "freeCancellation":  "Kostenlose Stornierung"
                                               },
                                     "quickInfo":  {

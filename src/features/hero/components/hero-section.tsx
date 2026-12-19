@@ -33,7 +33,7 @@ function getTomorrowDateValue() {
   return `${year}-${month}-${day}`;
 }
 
-type PublicHeroImage = {
+export type PublicHeroImage = {
   id: string;
   title: string;
   description: string;
@@ -61,7 +61,11 @@ function resolveHeroImageUrl(imageUrl: string) {
   return getApiUrl(imageUrl);
 }
 
-export function HeroSection() {
+export function HeroSection({
+  initialSlides,
+}: {
+  initialSlides?: PublicHeroImage[];
+}) {
   const t = useTranslations("Hero");
   const locale = useLocale();
   const apiLanguage = locale === "de" ? "ru" : locale;
@@ -89,6 +93,7 @@ export function HeroSection() {
       if (!body?.success || !Array.isArray(body.data)) return [];
       return [...body.data].sort((a, b) => a.displayOrder - b.displayOrder);
     },
+    initialData: initialSlides && initialSlides.length > 0 ? initialSlides : undefined,
     staleTime: 60_000,
   });
 
