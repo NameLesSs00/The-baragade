@@ -82,8 +82,16 @@ export default async function Page({ params }: PageProps) {
   }
 
   const canonicalSlug = generateSlug(blog.id, blog.title);
-  if (slug !== canonicalSlug) {
-    permanentRedirect(getLocalizedPath(`/blogs/${canonicalSlug}`, locale));
+  let decodedSlug = slug;
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    decodedSlug = slug;
+  }
+  if (decodedSlug !== canonicalSlug) {
+    permanentRedirect(
+      getLocalizedPath(`/blogs/${encodeURIComponent(canonicalSlug)}`, locale),
+    );
   }
 
   let recentBlogs: Blog[] = [];

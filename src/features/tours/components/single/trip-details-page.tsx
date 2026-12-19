@@ -58,9 +58,15 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
   useEffect(() => {
     if (trip && trip.name && tripId) {
       const expectedSlug = generateSlug(trip.id, trip.name);
-      if (slug !== expectedSlug) {
+      let decodedSlug = slug;
+      try {
+        decodedSlug = decodeURIComponent(slug);
+      } catch {
+        decodedSlug = slug;
+      }
+      if (decodedSlug !== expectedSlug) {
         // Rewrite URL without reloading the page
-        const newUrl = window.location.pathname.replace(slug, expectedSlug) + window.location.search;
+        const newUrl = window.location.pathname.replace(slug, encodeURIComponent(expectedSlug)) + window.location.search;
         window.history.replaceState(null, "", newUrl);
       }
     }

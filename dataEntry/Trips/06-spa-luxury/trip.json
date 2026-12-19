@@ -1,0 +1,117 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 15,
+  "name": {
+    "en": "Luxury Spa & Hammam Experience in Hurghada",
+    "fr": "Expérience spa de luxe et hammam à Hurghada",
+    "ru": "Luxus-Spa und Hammam in Hurghada",
+    "ro": "Luxury Spa & Hammam Experience in Hurghada"
+  },
+  "description": {
+    "en": "Take a peaceful break from sightseeing with a relaxing luxury spa experience in Hurghada. Enjoy a tranquil atmosphere inspired by traditional hammam rituals and modern wellness treatments, designed to help you unwind after days in the sun and sea. A welcome moment of calm during your Red Sea holiday.",
+    "fr": "Accordez-vous une parenthèse de détente avec une expérience spa de luxe à Hurghada. Profitez d’une ambiance apaisante inspirée des rituels traditionnels du hammam et des soins de bien-être modernes. Un moment de sérénité bienvenu après vos journées de soleil et de mer.",
+    "ru": "Gönnen Sie sich eine erholsame Pause vom Sightseeing bei einem luxuriösen Spa-Erlebnis in Hurghada. Freuen Sie sich auf eine ruhige Atmosphäre, inspiriert von traditionellen Hammam-Ritualen und modernen Wellnessanwendungen. Ein wohltuender Moment der Ruhe nach sonnigen Tagen am Roten Meer.",
+    "ro": "Take a peaceful break from sightseeing with a relaxing luxury spa experience in Hurghada. Enjoy a tranquil atmosphere inspired by traditional hammam rituals and modern wellness treatments, designed to help you unwind after days in the sun and sea. A welcome moment of calm during your Red Sea holiday."
+  },
+  "timeFrom": "10:00:00",
+  "durationValue": 2,
+  "durationType": 0,
+  "adultPrice": 40,
+  "childPrice": 40,
+  "highlights": [
+    {
+      "en": "Traditional hammam atmosphere",
+      "fr": "Ambiance de hammam traditionnel",
+      "ru": "Traditionelles Hammam-Ambiente",
+      "ro": "Traditional hammam atmosphere"
+    },
+    {
+      "en": "Relaxing wellness treatments",
+      "fr": "Soins de bien-être relaxants",
+      "ru": "Entspannende Wellnessanwendungen",
+      "ro": "Relaxing wellness treatments"
+    },
+    {
+      "en": "A peaceful break during your holiday",
+      "fr": "Parenthèse de détente pendant vos vacances",
+      "ru": "Erholsame Auszeit während Ihres Urlaubs",
+      "ro": "A peaceful break during your holiday"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Hammam, sauna and steam bath",
+      "fr": "Hammam, sauna et bain de vapeur",
+      "ru": "Hammam, Sauna und Dampfbad",
+      "ro": "Hammam, sauna and steam bath"
+    },
+    {
+      "en": "Body scrub",
+      "fr": "Gommage corporel",
+      "ru": "Körperpeeling",
+      "ro": "Body scrub"
+    },
+    {
+      "en": "Relaxing body massage",
+      "fr": "Massage relaxant du corps",
+      "ru": "Entspannende Körpermassage",
+      "ro": "Relaxing body massage"
+    },
+    {
+      "en": "Towel and spa facilities",
+      "fr": "Serviette et installations du spa",
+      "ru": "Handtuch und Spa-Einrichtungen",
+      "ro": "Towel and spa facilities"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Additional treatments outside the package",
+      "fr": "Soins supplémentaires hors forfait",
+      "ru": "Zusätzliche Anwendungen außerhalb des Pakets",
+      "ro": "Additional treatments outside the package"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear if required by the spa",
+      "fr": "Maillot de bain si demandé par le spa",
+      "ru": "Badekleidung, falls vom Spa verlangt",
+      "ro": "Swimwear if required by the spa"
+    },
+    {
+      "en": "Comfortable clothing",
+      "fr": "Vêtements confortables",
+      "ru": "Bequeme Kleidung",
+      "ro": "Comfortable clothing"
+    },
+    {
+      "en": "Hair tie and personal toiletries",
+      "fr": "Élastique à cheveux et produits de toilette personnels",
+      "ru": "Haargummi und persönliche Pflegeprodukte",
+      "ro": "Hair tie and personal toiletries"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 8
+}

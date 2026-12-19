@@ -1,0 +1,117 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 14,
+  "name": {
+    "en": "Hula Hula Island Snorkeling Day Trip",
+    "fr": "Excursion snorkeling à Hula Hula Island",
+    "ru": "Tagesausflug nach Hula Hula Island mit Schnorcheln",
+    "ro": "Hula Hula Island Snorkeling Day Trip"
+  },
+  "description": {
+    "en": "Discover the cheerful island atmosphere of Hula Hula on a Red Sea boat trip from Hurghada. Enjoy bright beach scenery, turquoise water and plenty of opportunities for memorable holiday photos. Combine a relaxing beach visit with swimming and snorkeling around the fascinating marine landscapes of the Red Sea, weather permitting.\n\nChild price (ages 6–9): €20. Babies aged 0–6: free.",
+    "fr": "Découvrez l’ambiance ensoleillée de Hula Hula lors d’une sortie en bateau au départ de Hurghada. Profitez de paysages de plage lumineux, d’eaux turquoise et de nombreux décors pour vos photos de vacances. Associez détente sur la plage, baignade et snorkeling dans les fascinants paysages marins de la mer Rouge, selon la météo.\n\nTarif enfant (6–9 ans) : 20 €. Bébés de 0–6 ans : gratuit.",
+    "ru": "Entdecken Sie das fröhliche Inselambiente von Hula Hula bei einer Bootstour ab Hurghada. Freuen Sie sich auf eine helle Strandkulisse, türkisblaues Wasser und zahlreiche Gelegenheiten für schöne Urlaubsfotos. Verbinden Sie einen entspannten Strandbesuch mit Schwimmen und Schnorcheln in der faszinierenden Meereswelt des Roten Meeres, sofern das Wetter es zulässt.\n\nKinderpreis (6–9 Jahre): 20 €. Babys im Alter von 0–6 Jahren: kostenlos.",
+    "ro": "Discover the cheerful island atmosphere of Hula Hula on a Red Sea boat trip from Hurghada. Enjoy bright beach scenery, turquoise water and plenty of opportunities for memorable holiday photos. Combine a relaxing beach visit with swimming and snorkeling around the fascinating marine landscapes of the Red Sea, weather permitting.\n\nChild price (ages 6–9): €20. Babies aged 0–6: free."
+  },
+  "timeFrom": "08:00:00",
+  "durationValue": 8,
+  "durationType": 0,
+  "adultPrice": 35,
+  "childPrice": 20,
+  "highlights": [
+    {
+      "en": "Boat cruise across the Red Sea",
+      "fr": "Croisière sur la mer Rouge",
+      "ru": "Bootsfahrt über das Rote Meer",
+      "ro": "Boat cruise across the Red Sea"
+    },
+    {
+      "en": "Hula Hula beach and colorful photo spots",
+      "fr": "Plage de Hula Hula et décors photo colorés",
+      "ru": "Hula-Hula-Strand und farbenfrohe Fotospots",
+      "ro": "Hula Hula beach and colorful photo spots"
+    },
+    {
+      "en": "Reef snorkeling and swimming",
+      "fr": "Snorkeling près des récifs et baignade",
+      "ru": "Schnorcheln am Riff und Schwimmen",
+      "ro": "Reef snorkeling and swimming"
+    },
+    {
+      "en": "Free time to relax on the beach",
+      "fr": "Temps libre pour se détendre sur la plage",
+      "ru": "Freizeit zur Erholung am Strand",
+      "ro": "Free time to relax on the beach"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Boat trip and island admission",
+      "fr": "Sortie en bateau et accès à l’île",
+      "ru": "Bootsausflug und Inseleintritt",
+      "ro": "Boat trip and island admission"
+    },
+    {
+      "en": "Snorkeling equipment and life jacket",
+      "fr": "Matériel de snorkeling et gilet de sauvetage",
+      "ru": "Schnorchelausrüstung und Schwimmweste",
+      "ro": "Snorkeling equipment and life jacket"
+    },
+    {
+      "en": "Lunch and soft drinks on board",
+      "fr": "Déjeuner et boissons sans alcool à bord",
+      "ru": "Mittagessen und alkoholfreie Getränke an Bord",
+      "ro": "Lunch and soft drinks on board"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional photography and premium drinks",
+      "fr": "Photos en option et boissons premium",
+      "ru": "Optionale Fotos und Premiumgetränke",
+      "ro": "Optional photography and premium drinks"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen, hat and sunglasses",
+      "fr": "Crème solaire, chapeau et lunettes de soleil",
+      "ru": "Sonnenschutz, Hut und Sonnenbrille",
+      "ro": "Sunscreen, hat and sunglasses"
+    },
+    {
+      "en": "Sandals and waterproof pouch",
+      "fr": "Sandales et pochette étanche",
+      "ru": "Sandalen und wasserdichte Hülle",
+      "ro": "Sandals and waterproof pouch"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 14
+}

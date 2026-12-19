@@ -1,0 +1,123 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 4,
+  "name": {
+    "en": "Sunset Quad Biking in the Hurghada Desert",
+    "fr": "Safari en quad au coucher du soleil à Hurghada",
+    "ru": "Quad-Safari bei Sonnenuntergang in Hurghada",
+    "ro": "Sunset Quad Biking in the Hurghada Desert"
+  },
+  "description": {
+    "en": "Ride into the desert as the afternoon light turns golden and the mountains surrounding Hurghada take on warm colors. Follow your guide along off-road trails and enjoy the sweeping desert scenery before watching the sunset when visibility and timing allow. This adventure is a memorable combination of outdoor excitement and beautiful natural landscapes.\n\nChild price (ages 6–10): €25. Babies: free. Please confirm the applicable age and participation conditions before booking.",
+    "fr": "Partez dans le désert lorsque la lumière de l’après-midi devient dorée et que les montagnes autour de Hurghada se parent de couleurs chaudes. Suivez votre guide sur les pistes tout-terrain et admirez les vastes paysages avant de profiter du coucher du soleil si la visibilité et les horaires le permettent. Une belle alliance entre aventure en plein air et panoramas naturels.\n\nTarif enfant (6–10 ans) : 25 €. Bébés : gratuit. Veuillez confirmer l’âge applicable et les conditions de participation avant de réserver.",
+    "ru": "Fahren Sie in die Wüste, wenn das Nachmittagslicht golden wird und die Berge rund um Hurghada in warmen Farben erstrahlen. Folgen Sie Ihrem Guide auf Offroad-Pisten, genießen Sie die weite Wüstenlandschaft und erleben Sie bei geeigneter Sicht und passendem Zeitplan den Sonnenuntergang. Eine besondere Verbindung aus Outdoor-Abenteuer und beeindruckenden Naturlandschaften.\n\nKinderpreis (6–10 Jahre): 25 €. Babys: kostenlos. Bitte erfragen Sie vor der Buchung die geltende Altersgrenze und Teilnahmebedingungen.",
+    "ro": "Ride into the desert as the afternoon light turns golden and the mountains surrounding Hurghada take on warm colors. Follow your guide along off-road trails and enjoy the sweeping desert scenery before watching the sunset when visibility and timing allow. This adventure is a memorable combination of outdoor excitement and beautiful natural landscapes.\n\nChild price (ages 6–10): €25. Babies: free. Please confirm the applicable age and participation conditions before booking."
+  },
+  "timeFrom": "15:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 35,
+  "childPrice": 25,
+  "highlights": [
+    {
+      "en": "Guided sunset quad biking",
+      "fr": "Balade guidée en quad au coucher du soleil",
+      "ru": "Geführte Quadfahrt bei Sonnenuntergang",
+      "ro": "Guided sunset quad biking"
+    },
+    {
+      "en": "Scenic desert and mountain trails",
+      "fr": "Pistes panoramiques entre désert et montagnes",
+      "ru": "Malerische Wüsten- und Bergpisten",
+      "ro": "Scenic desert and mountain trails"
+    },
+    {
+      "en": "Golden-hour photo opportunities",
+      "fr": "Occasions de photos à l’heure dorée",
+      "ru": "Fotomöglichkeiten im goldenen Abendlicht",
+      "ro": "Golden-hour photo opportunities"
+    },
+    {
+      "en": "Sunset over the desert, weather permitting",
+      "fr": "Coucher du soleil sur le désert, selon la météo",
+      "ru": "Sonnenuntergang über der Wüste, wetterabhängig",
+      "ro": "Sunset over the desert, weather permitting"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Quad ride with guide",
+      "fr": "Balade en quad avec guide",
+      "ru": "Quadfahrt mit Guide",
+      "ro": "Quad ride with guide"
+    },
+    {
+      "en": "Helmet and safety briefing",
+      "fr": "Casque et consignes de sécurité",
+      "ru": "Helm und Sicherheitseinweisung",
+      "ro": "Helmet and safety briefing"
+    },
+    {
+      "en": "Sunset stop, subject to conditions",
+      "fr": "Arrêt au coucher du soleil, selon les conditions",
+      "ru": "Sonnenuntergangsstopp, abhängig von den Bedingungen",
+      "ro": "Sunset stop, subject to conditions"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Scarf, protective glasses and optional photos",
+      "fr": "Foulard, lunettes de protection et photos en option",
+      "ru": "Halstuch, Schutzbrille und optionale Fotos",
+      "ro": "Scarf, protective glasses and optional photos"
+    },
+    {
+      "en": "Meals or additional activities not listed",
+      "fr": "Repas ou activités supplémentaires non mentionnés",
+      "ru": "Nicht aufgeführte Mahlzeiten oder Zusatzaktivitäten",
+      "ro": "Meals or additional activities not listed"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Closed-toe shoes and comfortable clothes",
+      "fr": "Chaussures fermées et vêtements confortables",
+      "ru": "Geschlossene Schuhe und bequeme Kleidung",
+      "ro": "Closed-toe shoes and comfortable clothes"
+    },
+    {
+      "en": "Scarf and protective sunglasses",
+      "fr": "Foulard et lunettes de protection",
+      "ru": "Halstuch und schützende Sonnenbrille",
+      "ro": "Scarf and protective sunglasses"
+    },
+    {
+      "en": "Water and a jacket for the evening",
+      "fr": "Eau et veste pour la soirée",
+      "ru": "Wasser und Jacke für den Abend",
+      "ro": "Water and a jacket for the evening"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 18
+}

@@ -1,0 +1,117 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 5,
+  "name": {
+    "en": "Horse Riding & Evening Show in Hurghada",
+    "fr": "Balade à cheval et spectacle à Hurghada",
+    "ru": "Reitausflug mit Abendshow in Hurghada",
+    "ro": "Horse Riding & Evening Show in Hurghada"
+  },
+  "description": {
+    "en": "Experience a different side of Hurghada with an equestrian adventure and evening entertainment. Enjoy the atmosphere of the stables, admire the surrounding landscapes and discover the charm of a guided horseback ride suited to your experience level, followed by a lively show. An excellent way to combine outdoor discovery and an enjoyable evening.\n\nChild price (ages 6–11): €35. Babies: free. Please confirm the applicable age and participation conditions before booking.",
+    "fr": "Découvrez une autre facette de Hurghada à travers une aventure équestre et une animation en soirée. Profitez de l’ambiance du centre équestre, admirez les paysages environnants et découvrez le plaisir d’une balade guidée adaptée à votre niveau, suivie d’un spectacle convivial. Une belle façon de combiner découverte en plein air et divertissement.\n\nTarif enfant (6–11 ans) : 35 €. Bébés : gratuit. Veuillez confirmer l’âge applicable et les conditions de participation avant de réserver.",
+    "ru": "Erleben Sie Hurghada von einer anderen Seite bei einem Reitabenteuer mit Abendunterhaltung. Genießen Sie die Atmosphäre des Reitstalls, bewundern Sie die Landschaft und entdecken Sie die Freude an einem geführten Ausritt, der Ihrem Erfahrungsniveau angepasst ist. Anschließend sorgt eine unterhaltsame Show für einen schönen Tagesausklang.\n\nKinderpreis (6–11 Jahre): 35 €. Babys: kostenlos. Bitte erfragen Sie vor der Buchung die geltende Altersgrenze und Teilnahmebedingungen.",
+    "ro": "Experience a different side of Hurghada with an equestrian adventure and evening entertainment. Enjoy the atmosphere of the stables, admire the surrounding landscapes and discover the charm of a guided horseback ride suited to your experience level, followed by a lively show. An excellent way to combine outdoor discovery and an enjoyable evening.\n\nChild price (ages 6–11): €35. Babies: free. Please confirm the applicable age and participation conditions before booking."
+  },
+  "timeFrom": "16:00:00",
+  "durationValue": 4,
+  "durationType": 0,
+  "adultPrice": 35,
+  "childPrice": 35,
+  "highlights": [
+    {
+      "en": "Guided horseback riding experience",
+      "fr": "Balade à cheval avec accompagnement",
+      "ru": "Geführtes Reiterlebnis",
+      "ro": "Guided horseback riding experience"
+    },
+    {
+      "en": "Beautiful landscapes around Hurghada",
+      "fr": "Beaux paysages autour de Hurghada",
+      "ru": "Schöne Landschaften rund um Hurghada",
+      "ro": "Beautiful landscapes around Hurghada"
+    },
+    {
+      "en": "Evening entertainment and show",
+      "fr": "Animation et spectacle en soirée",
+      "ru": "Abendunterhaltung und Show",
+      "ro": "Evening entertainment and show"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Horse riding with an instructor or guide",
+      "fr": "Balade à cheval avec moniteur ou guide",
+      "ru": "Ausritt mit Reitlehrer oder Guide",
+      "ro": "Horse riding with an instructor or guide"
+    },
+    {
+      "en": "Riding helmet",
+      "fr": "Casque d’équitation",
+      "ru": "Reithelm",
+      "ro": "Riding helmet"
+    },
+    {
+      "en": "Evening show",
+      "fr": "Spectacle en soirée",
+      "ru": "Abendshow",
+      "ro": "Evening show"
+    },
+    {
+      "en": "Dinner",
+      "fr": "Dîner",
+      "ru": "Abendessen",
+      "ro": "Dinner"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional photos and additional drinks",
+      "fr": "Photos en option et boissons supplémentaires",
+      "ru": "Optionale Fotos und zusätzliche Getränke",
+      "ro": "Optional photos and additional drinks"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Long trousers",
+      "fr": "Pantalon long",
+      "ru": "Lange Hose",
+      "ro": "Long trousers"
+    },
+    {
+      "en": "Closed-toe shoes",
+      "fr": "Chaussures fermées",
+      "ru": "Geschlossene Schuhe",
+      "ro": "Closed-toe shoes"
+    },
+    {
+      "en": "Light jacket and water",
+      "fr": "Veste légère et eau",
+      "ru": "Leichte Jacke und Wasser",
+      "ro": "Light jacket and water"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 7
+}

@@ -128,6 +128,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${dmSans.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

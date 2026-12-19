@@ -1,0 +1,117 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 14,
+  "name": {
+    "en": "Paradise Island Beach & Snorkeling Excursion",
+    "fr": "Excursion plage et snorkeling à Paradise Island",
+    "ru": "Paradise Island – Strand- und Schnorchelausflug",
+    "ro": "Paradise Island Beach & Snorkeling Excursion"
+  },
+  "description": {
+    "en": "Spend a sun-filled day on the Red Sea with a boat excursion to Paradise Island near Hurghada. Relax on soft sand, swim in clear turquoise waters and enjoy the spectacular coastal scenery. Discover colorful marine life during snorkeling opportunities when conditions allow, or simply unwind and enjoy a classic island beach day.\n\nChild price (ages 6–12): €25. Babies aged 0–6: free.",
+    "fr": "Passez une journée ensoleillée en mer Rouge lors d’une excursion en bateau vers Paradise Island, près de Hurghada. Détendez-vous sur le sable fin, baignez-vous dans des eaux turquoise et admirez les superbes paysages côtiers. Découvrez la vie marine colorée lors des occasions de snorkeling, selon les conditions, ou savourez simplement une belle journée à la plage.\n\nTarif enfant (6–12 ans) : 25 €. Bébés de 0–6 ans : gratuit.",
+    "ru": "Verbringen Sie einen sonnigen Tag am Roten Meer bei einem Bootsausflug nach Paradise Island in der Nähe von Hurghada. Entspannen Sie auf feinem Sand, schwimmen Sie im klaren türkisblauen Wasser und genießen Sie die beeindruckende Küstenlandschaft. Entdecken Sie bei geeigneten Bedingungen beim Schnorcheln die bunte Meereswelt oder genießen Sie einfach einen klassischen Inselstrandtag.\n\nKinderpreis (6–12 Jahre): 25 €. Babys im Alter von 0–6 Jahren: kostenlos.",
+    "ro": "Spend a sun-filled day on the Red Sea with a boat excursion to Paradise Island near Hurghada. Relax on soft sand, swim in clear turquoise waters and enjoy the spectacular coastal scenery. Discover colorful marine life during snorkeling opportunities when conditions allow, or simply unwind and enjoy a classic island beach day.\n\nChild price (ages 6–12): €25. Babies aged 0–6: free."
+  },
+  "timeFrom": "08:00:00",
+  "durationValue": 8,
+  "durationType": 0,
+  "adultPrice": 45,
+  "childPrice": 25,
+  "highlights": [
+    {
+      "en": "Boat cruise to Paradise Island",
+      "fr": "Traversée en bateau vers Paradise Island",
+      "ru": "Bootsfahrt nach Paradise Island",
+      "ro": "Boat cruise to Paradise Island"
+    },
+    {
+      "en": "Sandy beach and crystal-clear water",
+      "fr": "Plage de sable et eau cristalline",
+      "ru": "Sandstrand und kristallklares Wasser",
+      "ro": "Sandy beach and crystal-clear water"
+    },
+    {
+      "en": "Snorkeling around coral reefs",
+      "fr": "Snorkeling autour des récifs coralliens",
+      "ru": "Schnorcheln rund um Korallenriffe",
+      "ro": "Snorkeling around coral reefs"
+    },
+    {
+      "en": "Time for sunbathing and swimming",
+      "fr": "Temps pour bronzer et se baigner",
+      "ru": "Zeit zum Sonnenbaden und Schwimmen",
+      "ro": "Time for sunbathing and swimming"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Boat trip and island admission",
+      "fr": "Sortie en bateau et accès à l’île",
+      "ru": "Bootsausflug und Inseleintritt",
+      "ro": "Boat trip and island admission"
+    },
+    {
+      "en": "Snorkeling equipment and life jacket",
+      "fr": "Matériel de snorkeling et gilet de sauvetage",
+      "ru": "Schnorchelausrüstung und Schwimmweste",
+      "ro": "Snorkeling equipment and life jacket"
+    },
+    {
+      "en": "Lunch and soft drinks",
+      "fr": "Déjeuner et boissons sans alcool",
+      "ru": "Mittagessen und alkoholfreie Getränke",
+      "ro": "Lunch and soft drinks"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional water activities and professional photos",
+      "fr": "Activités nautiques en option et photos professionnelles",
+      "ru": "Optionale Wasseraktivitäten und professionelle Fotos",
+      "ro": "Optional water activities and professional photos"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen, hat and sunglasses",
+      "fr": "Crème solaire, chapeau et lunettes de soleil",
+      "ru": "Sonnenschutz, Hut und Sonnenbrille",
+      "ro": "Sunscreen, hat and sunglasses"
+    },
+    {
+      "en": "Waterproof pouch and sandals",
+      "fr": "Pochette étanche et sandales",
+      "ru": "Wasserdichte Hülle und Sandalen",
+      "ro": "Waterproof pouch and sandals"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 16
+}

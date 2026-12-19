@@ -100,8 +100,16 @@ export default async function Page({
 
   if (tripData) {
     const canonicalSlug = generateTripSlug(tripData.id, tripData.name);
-    if (slug !== canonicalSlug) {
-      permanentRedirect(getLocalizedPath(`/trips/${canonicalSlug}`, locale));
+    let decodedSlug = slug;
+    try {
+      decodedSlug = decodeURIComponent(slug);
+    } catch {
+      decodedSlug = slug;
+    }
+    if (decodedSlug !== canonicalSlug) {
+      permanentRedirect(
+        getLocalizedPath(`/trips/${encodeURIComponent(canonicalSlug)}`, locale),
+      );
     }
   }
 

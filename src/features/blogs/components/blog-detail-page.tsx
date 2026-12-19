@@ -68,9 +68,15 @@ export function BlogDetailPage({
   useEffect(() => {
     if (currentBlog && currentBlog.title && id) {
       const expectedSlug = generateSlug(currentBlog.id, currentBlog.title);
-      if (slug !== expectedSlug) {
+      let decodedSlug = slug;
+      try {
+        decodedSlug = decodeURIComponent(slug);
+      } catch {
+        decodedSlug = slug;
+      }
+      if (decodedSlug !== expectedSlug) {
         const newUrl =
-          window.location.pathname.replace(slug, expectedSlug) +
+          window.location.pathname.replace(slug, encodeURIComponent(expectedSlug)) +
           window.location.search;
         window.history.replaceState(null, "", newUrl);
       }

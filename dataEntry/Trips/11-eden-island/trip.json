@@ -1,0 +1,117 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 14,
+  "name": {
+    "en": "Eden Island Beach Escape & Snorkeling",
+    "fr": "Escapade à Eden Island et snorkeling",
+    "ru": "Eden Island – Strandurlaub und Schnorchelausflug",
+    "ro": "Eden Island Beach Escape & Snorkeling"
+  },
+  "description": {
+    "en": "Enjoy a relaxing day away from the mainland at Eden Island, a beautiful beach destination near Hurghada. Spend time beside the clear Red Sea, soak up the island atmosphere and enjoy opportunities to swim and discover the marine scenery. Eden Island is ideal for travelers who prefer an unhurried beach escape with a touch of comfort.\n\nChild price (ages 6–11): €35. Babies aged 0–6: free.",
+    "fr": "Profitez d’une journée de détente loin du continent à Eden Island, une belle destination balnéaire près de Hurghada. Savourez les eaux claires de la mer Rouge, l’ambiance insulaire et les occasions de vous baigner ou d’explorer les paysages marins. Eden Island est idéale pour une escapade à la plage sans précipitation, avec une touche de confort.\n\nTarif enfant (6–11 ans) : 35 €. Bébés de 0–6 ans : gratuit.",
+    "ru": "Genießen Sie einen erholsamen Tag fernab des Festlands auf Eden Island, einem wunderschönen Strandziel in der Nähe von Hurghada. Verbringen Sie Zeit am klaren Roten Meer, lassen Sie das Inselambiente auf sich wirken und nutzen Sie die Gelegenheit zum Schwimmen und Entdecken der Meereslandschaft. Ideal für einen entspannten Strandtag mit einem Hauch von Komfort.\n\nKinderpreis (6–11 Jahre): 35 €. Babys im Alter von 0–6 Jahren: kostenlos.",
+    "ro": "Enjoy a relaxing day away from the mainland at Eden Island, a beautiful beach destination near Hurghada. Spend time beside the clear Red Sea, soak up the island atmosphere and enjoy opportunities to swim and discover the marine scenery. Eden Island is ideal for travelers who prefer an unhurried beach escape with a touch of comfort.\n\nChild price (ages 6–11): €35. Babies aged 0–6: free."
+  },
+  "timeFrom": "08:00:00",
+  "durationValue": 8,
+  "durationType": 0,
+  "adultPrice": 65,
+  "childPrice": 35,
+  "highlights": [
+    {
+      "en": "Red Sea boat trip to Eden Island",
+      "fr": "Traversée en bateau vers Eden Island",
+      "ru": "Bootsfahrt auf dem Roten Meer nach Eden Island",
+      "ro": "Red Sea boat trip to Eden Island"
+    },
+    {
+      "en": "Relaxed island beach atmosphere",
+      "fr": "Ambiance balnéaire paisible",
+      "ru": "Entspannte Inselstrand-Atmosphäre",
+      "ro": "Relaxed island beach atmosphere"
+    },
+    {
+      "en": "Swimming in turquoise waters",
+      "fr": "Baignade dans des eaux turquoise",
+      "ru": "Schwimmen in türkisblauem Wasser",
+      "ro": "Swimming in turquoise waters"
+    },
+    {
+      "en": "Snorkeling and marine discovery",
+      "fr": "Snorkeling et découverte des fonds marins",
+      "ru": "Schnorcheln und Entdecken der Meereswelt",
+      "ro": "Snorkeling and marine discovery"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Boat transport and island admission",
+      "fr": "Transport en bateau et accès à l’île",
+      "ru": "Bootstransfer und Inseleintritt",
+      "ro": "Boat transport and island admission"
+    },
+    {
+      "en": "Snorkeling equipment and life jacket",
+      "fr": "Matériel de snorkeling et gilet de sauvetage",
+      "ru": "Schnorchelausrüstung und Schwimmweste",
+      "ro": "Snorkeling equipment and life jacket"
+    },
+    {
+      "en": "Lunch and soft drinks",
+      "fr": "Déjeuner et boissons sans alcool",
+      "ru": "Mittagessen und alkoholfreie Getränke",
+      "ro": "Lunch and soft drinks"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Premium drinks and optional beach services",
+      "fr": "Boissons premium et services de plage en option",
+      "ru": "Premiumgetränke und optionale Strandleistungen",
+      "ro": "Premium drinks and optional beach services"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen, hat and sunglasses",
+      "fr": "Crème solaire, chapeau et lunettes de soleil",
+      "ru": "Sonnenschutz, Hut und Sonnenbrille",
+      "ro": "Sunscreen, hat and sunglasses"
+    },
+    {
+      "en": "Sandals and waterproof pouch",
+      "fr": "Sandales et pochette étanche",
+      "ru": "Sandalen und wasserdichte Hülle",
+      "ro": "Sandals and waterproof pouch"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 13
+}

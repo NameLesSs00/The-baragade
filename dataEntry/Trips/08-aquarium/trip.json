@@ -1,0 +1,117 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 17,
+  "name": {
+    "en": "Hurghada Grand Aquarium Visit",
+    "fr": "Visite du Grand Aquarium de Hurghada",
+    "ru": "Besuch im Hurghada Grand Aquarium",
+    "ro": "Hurghada Grand Aquarium Visit"
+  },
+  "description": {
+    "en": "Discover the fascinating world beneath the Red Sea without getting wet. Walk through the aquarium’s underwater tunnel and observe sharks, rays and colorful fish as you explore diverse marine exhibits. This engaging experience offers a wonderful opportunity for families, children and nature lovers to learn about aquatic life.\n\nChild price (ages 5–10): €20. Babies aged 0–5: free.",
+    "fr": "Découvrez le monde fascinant de la mer Rouge sans vous mouiller. Traversez le tunnel sous-marin de l’aquarium et observez requins, raies et poissons colorés dans les différents espaces aquatiques. Une sortie passionnante pour les familles, les enfants et les amoureux de la nature qui souhaitent mieux connaître la vie marine.\n\nTarif enfant (5–10 ans) : 20 €. Bébés de 0–5 ans : gratuit.",
+    "ru": "Entdecken Sie die faszinierende Unterwasserwelt des Roten Meeres, ohne nass zu werden. Spazieren Sie durch den Unterwassertunnel des Aquariums und beobachten Sie Haie, Rochen und bunte Fische in verschiedenen Meeresausstellungen. Ein spannendes Erlebnis für Familien, Kinder und Naturfreunde, die mehr über das Leben im Wasser erfahren möchten.\n\nKinderpreis (5–10 Jahre): 20 €. Babys im Alter von 0–5 Jahren: kostenlos.",
+    "ro": "Discover the fascinating world beneath the Red Sea without getting wet. Walk through the aquarium’s underwater tunnel and observe sharks, rays and colorful fish as you explore diverse marine exhibits. This engaging experience offers a wonderful opportunity for families, children and nature lovers to learn about aquatic life.\n\nChild price (ages 5–10): €20. Babies aged 0–5: free."
+  },
+  "timeFrom": "10:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 40,
+  "childPrice": 20,
+  "highlights": [
+    {
+      "en": "Walk through an underwater tunnel",
+      "fr": "Promenade dans un tunnel sous-marin",
+      "ru": "Spaziergang durch einen Unterwassertunnel",
+      "ro": "Walk through an underwater tunnel"
+    },
+    {
+      "en": "Observe sharks, rays and tropical fish",
+      "fr": "Observation des requins, raies et poissons tropicaux",
+      "ru": "Haie, Rochen und tropische Fische beobachten",
+      "ro": "Observe sharks, rays and tropical fish"
+    },
+    {
+      "en": "Explore marine exhibits and animal areas",
+      "fr": "Découverte des espaces marins et animaliers",
+      "ru": "Meeresausstellungen und Tierbereiche erkunden",
+      "ro": "Explore marine exhibits and animal areas"
+    },
+    {
+      "en": "Family-friendly discovery experience",
+      "fr": "Expérience de découverte en famille",
+      "ru": "Familienfreundliches Entdeckungserlebnis",
+      "ro": "Family-friendly discovery experience"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Grand Aquarium admission",
+      "fr": "Billet d’entrée au Grand Aquarium",
+      "ru": "Eintritt ins Grand Aquarium",
+      "ro": "Grand Aquarium admission"
+    },
+    {
+      "en": "Access to standard exhibition areas",
+      "fr": "Accès aux espaces d’exposition standard",
+      "ru": "Zugang zu den regulären Ausstellungsbereichen",
+      "ro": "Access to standard exhibition areas"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Food and drinks",
+      "fr": "Repas et boissons",
+      "ru": "Speisen und Getränke",
+      "ro": "Food and drinks"
+    },
+    {
+      "en": "Optional paid encounters or activities",
+      "fr": "Rencontres animalières ou activités payantes en option",
+      "ru": "Optionale kostenpflichtige Tiererlebnisse oder Aktivitäten",
+      "ro": "Optional paid encounters or activities"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Comfortable walking shoes",
+      "fr": "Chaussures de marche confortables",
+      "ru": "Bequeme Schuhe zum Gehen",
+      "ro": "Comfortable walking shoes"
+    },
+    {
+      "en": "Camera or smartphone",
+      "fr": "Appareil photo ou smartphone",
+      "ru": "Kamera oder Smartphone",
+      "ro": "Camera or smartphone"
+    },
+    {
+      "en": "Water and light clothing",
+      "fr": "Eau et vêtements légers",
+      "ru": "Wasser und leichte Kleidung",
+      "ro": "Water and light clothing"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 10
+}

@@ -1,0 +1,129 @@
+{
+  "destinationId": 2,
+  "tripTypeId": 6,
+  "name": {
+    "en": "Cairo Day Trip – Grand Egyptian Museum",
+    "fr": "Excursion au Caire – Grand Musée égyptien",
+    "ru": "Tagesausflug nach Kairo – Grand Egyptian Museum",
+    "ro": "Cairo Day Trip – Grand Egyptian Museum"
+  },
+  "description": {
+    "en": "Journey from Hurghada to the Cairo and Giza area and explore the Grand Egyptian Museum, a remarkable gateway to the history of ancient Egypt. Discover monumental statues, fascinating archaeological collections and the stories behind the pharaohs, including the treasures of Tutankhamun when the relevant galleries are accessible. A memorable cultural experience for travelers fascinated by Egypt’s heritage.\n\nChild price (ages 6–11): €60. Children under 6: €30.",
+    "fr": "Partez de Hurghada vers la région du Caire et de Gizeh pour découvrir le Grand Musée égyptien, véritable porte d’entrée sur l’histoire de l’Égypte antique. Admirez des statues monumentales, de fascinantes collections archéologiques et l’histoire des pharaons, dont les trésors de Toutânkhamon lorsque les galeries concernées sont accessibles. Une expérience culturelle inoubliable pour les passionnés de patrimoine.\n\nTarif enfant (6–11 ans) : 60 €. Enfants de moins de 6 ans : 30 €.",
+    "ru": "Reisen Sie von Hurghada in die Region Kairo und Gizeh und entdecken Sie das Grand Egyptian Museum, ein beeindruckendes Tor zur Geschichte des alten Ägypten. Bewundern Sie monumentale Statuen, faszinierende archäologische Sammlungen und die Geschichte der Pharaonen, darunter die Schätze Tutanchamuns, sofern die entsprechenden Galerien zugänglich sind. Ein besonderes Kulturerlebnis für alle, die Ägyptens Erbe entdecken möchten.\n\nKinderpreis (6–11 Jahre): 60 €. Kinder unter 6 Jahren: 30 €.",
+    "ro": "Journey from Hurghada to the Cairo and Giza area and explore the Grand Egyptian Museum, a remarkable gateway to the history of ancient Egypt. Discover monumental statues, fascinating archaeological collections and the stories behind the pharaohs, including the treasures of Tutankhamun when the relevant galleries are accessible. A memorable cultural experience for travelers fascinated by Egypt’s heritage.\n\nChild price (ages 6–11): €60. Children under 6: €30."
+  },
+  "timeFrom": "02:00:00",
+  "durationValue": 20,
+  "durationType": 0,
+  "adultPrice": 95,
+  "childPrice": 60,
+  "highlights": [
+    {
+      "en": "Visit the Grand Egyptian Museum in Giza",
+      "fr": "Visite du Grand Musée égyptien à Gizeh",
+      "ru": "Besuch des Grand Egyptian Museum in Gizeh",
+      "ro": "Visit the Grand Egyptian Museum in Giza"
+    },
+    {
+      "en": "Ancient Egyptian statues and artifacts",
+      "fr": "Statues et objets de l’Égypte antique",
+      "ru": "Altägyptische Statuen und Artefakte",
+      "ro": "Ancient Egyptian statues and artifacts"
+    },
+    {
+      "en": "Discover the history of the pharaohs",
+      "fr": "Découverte de l’histoire des pharaons",
+      "ru": "Entdecken Sie die Geschichte der Pharaonen",
+      "ro": "Discover the history of the pharaohs"
+    },
+    {
+      "en": "Tutankhamun collections, subject to gallery access",
+      "fr": "Collections de Toutânkhamon, selon l’accès aux galeries",
+      "ru": "Tutanchamun-Sammlungen, je nach Galeriezugang",
+      "ro": "Tutankhamun collections, subject to gallery access"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip transportation from Hurghada",
+      "fr": "Transport aller-retour depuis Hurghada",
+      "ru": "Hin- und Rückfahrt ab Hurghada",
+      "ro": "Round-trip transportation from Hurghada"
+    },
+    {
+      "en": "Grand Egyptian Museum admission",
+      "fr": "Billet d’entrée au Grand Musée égyptien",
+      "ru": "Eintritt in das Grand Egyptian Museum",
+      "ro": "Grand Egyptian Museum admission"
+    },
+    {
+      "en": "Professional tour guide",
+      "fr": "Guide touristique professionnel",
+      "ru": "Professioneller Reiseleiter",
+      "ro": "Professional tour guide"
+    },
+    {
+      "en": "Lunch",
+      "fr": "Déjeuner",
+      "ru": "Mittagessen",
+      "ro": "Lunch"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional activities and tickets outside the confirmed itinerary",
+      "fr": "Activités et billets en option hors programme confirmé",
+      "ru": "Optionale Aktivitäten und Eintrittskarten außerhalb des bestätigten Programms",
+      "ro": "Optional activities and tickets outside the confirmed itinerary"
+    },
+    {
+      "en": "Drinks not included with the meal",
+      "fr": "Boissons non comprises dans le repas",
+      "ru": "Nicht im Essen enthaltene Getränke",
+      "ro": "Drinks not included with the meal"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Passport or valid travel ID as required",
+      "fr": "Passeport ou document de voyage valide selon les exigences",
+      "ru": "Reisepass oder gültiges Reisedokument nach Vorgabe",
+      "ro": "Passport or valid travel ID as required"
+    },
+    {
+      "en": "Comfortable walking shoes",
+      "fr": "Chaussures de marche confortables",
+      "ru": "Bequeme Schuhe zum Gehen",
+      "ro": "Comfortable walking shoes"
+    },
+    {
+      "en": "Water, snacks and sunscreen",
+      "fr": "Eau, encas et crème solaire",
+      "ru": "Wasser, Snacks und Sonnenschutz",
+      "ro": "Water, snacks and sunscreen"
+    },
+    {
+      "en": "Light jacket for the journey",
+      "fr": "Veste légère pour le trajet",
+      "ru": "Leichte Jacke für die Fahrt",
+      "ro": "Light jacket for the journey"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 9
+}
