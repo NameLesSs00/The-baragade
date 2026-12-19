@@ -75,7 +75,9 @@ export function LocalBusinessJsonLd({
     description:
       "Tours and excursions from Hurghada, including desert safaris, Red Sea island trips, diving, and cultural tours.",
     url: SITE.url,
+    logo: new URL("/icon.png", SITE.url).toString(),
     image: new URL("/Hero/orangebay.webp", SITE.url).toString(),
+    priceRange: "$$",
     ...(socialLinks.length > 0 ? { sameAs: socialLinks } : {}),
     ...(telephone ? { telephone } : {}),
     ...(email ? { email } : {}),

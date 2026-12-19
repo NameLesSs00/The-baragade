@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+import { BreadcrumbJsonLd } from "@/src/components/json-ld";
 import { DestinationsPage } from "@/src/features/destinations/components/destinations-page";
-import { createPageMetadata } from "@/src/shared/seo/metadata";
+import { createPageMetadata, getLocalizedUrl } from "@/src/shared/seo/metadata";
 
 export async function generateMetadata({
   params,
@@ -21,6 +22,23 @@ export async function generateMetadata({
   });
 }
 
-export default function Page() {
-  return <DestinationsPage />;
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const tNav = await getTranslations({ locale, namespace: "Navigation" });
+
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: tNav("home"), url: getLocalizedUrl("/", locale) },
+          { name: tNav("destinations"), url: getLocalizedUrl("/experiences", locale) },
+        ]}
+      />
+      <DestinationsPage />
+    </>
+  );
 }

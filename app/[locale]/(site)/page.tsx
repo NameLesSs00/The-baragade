@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { getTranslations } from "next-intl/server";
 
 import { CategoriesSection } from "@/src/features/categories/components/categories-section";
@@ -12,7 +13,10 @@ import { BlogsSection } from "@/src/features/blogs/components/blogs-section";
 import { HomeGallerySection } from "@/src/features/gallery/components/home-gallery-section";
 import { CtaSection } from "@/src/features/cta/components/cta-section";
 import { HomeReviewsSection } from "@/src/features/tours/components/home-reviews-section";
-import { getApiUrl, getLanguageHeaders } from "@/src/shared/config/api";
+import { normalizeTrip } from "@/src/features/tours/utils/normalize-trip";
+import type { Trip } from "@/src/features/tours/types/trip";
+import type { TripType } from "@/src/features/categories/types/trip-type";
+import { getApiUrl, getImageUrl, getLanguageHeaders } from "@/src/shared/config/api";
 import { createPageMetadata } from "@/src/shared/seo/metadata";
 import { RevealOnView } from "@/src/components/reveal-on-view";
 import { WebSiteJsonLd } from "@/src/components/json-ld";
@@ -62,16 +66,71 @@ export async function generateMetadata({
   });
 }
 
+async function getInitialTripTypes(locale: string): Promise<TripType[]> {
+  try {
+    const response = await fetch(getApiUrl("/api/TripTypes"), {
+      headers: getLanguageHeaders(locale),
+      next: { revalidate: 300 },
+    });
+    if (!response.ok) return [];
+    const json = await response.json();
+    if (!json?.success || !Array.isArray(json.data)) return [];
+    return json.data.map((tt: TripType) => ({
+      ...tt,
+      imageUrl: getImageUrl(tt.imageUrl),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+async function getInitialHomeTrips(locale: string): Promise<Trip[]> {
+  try {
+    const response = await fetch(getApiUrl("/api/Trips?PageSize=6&PageNumber=1"), {
+      headers: getLanguageHeaders(locale),
+      next: { revalidate: 300 },
+    });
+    if (!response.ok) return [];
+    const json = await response.json();
+    if (!json?.success || !Array.isArray(json.data)) return [];
+    return json.data.map(normalizeTrip);
+  } catch {
+    return [];
+  }
+}
+
 export default async function Home({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const initialHeroSlides = await getInitialHeroSlides(locale);
+  const queryClient = new QueryClient();
+
+  const [initialHeroSlides] = await Promise.all([
+    getInitialHeroSlides(locale),
+    queryClient.prefetchQuery({
+      queryKey: ["tripTypes", locale],
+      queryFn: () => getInitialTripTypes(locale),
+    }),
+    queryClient.prefetchQuery({
+      queryKey: [
+        "trips",
+        locale,
+        undefined,
+        6,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+      ],
+      queryFn: () => getInitialHomeTrips(locale),
+    }),
+  ]);
 
   return (
-    <>
+    <HydrationBoundary state={dehydrate(queryClient)}>
       <WebSiteJsonLd locale={locale} />
       <HeroSection initialSlides={initialHeroSlides} />
       <RevealOnView>
@@ -95,6 +154,6 @@ export default async function Home({
       <RevealOnView>
         <CtaSection />
       </RevealOnView>
-    </>
+    </HydrationBoundary>
   );
 }
