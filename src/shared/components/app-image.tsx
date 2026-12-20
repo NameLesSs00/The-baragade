@@ -27,7 +27,7 @@ export function LogoPlaceholder({
   logoClassName?: string;
 }) {
   const isWhite = variant === "white";
-  const logoSrc = "/logo.png";
+  const logoSrc = "/Logo.png";
 
   const containerClasses = [
     fill ? "absolute inset-0" : "relative inline-flex",

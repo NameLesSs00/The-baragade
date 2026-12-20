@@ -54,10 +54,6 @@ export function getLocalizedPath(path: string, locale: string = defaultLocale) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const validLocale = isAppLocale(locale) ? locale : defaultLocale;
 
-  if (validLocale === defaultLocale) {
-    return normalizedPath;
-  }
-
   return normalizedPath === "/"
     ? `/${validLocale}`
     : `/${validLocale}${normalizedPath}`;
