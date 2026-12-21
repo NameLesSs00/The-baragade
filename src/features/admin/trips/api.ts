@@ -26,13 +26,14 @@ function cleanText(value: string) {
 function cleanLocalizedText(values: TripFormValues["name"]) {
   if (typeof values === "string") {
     const text = cleanText(values);
-    return { en: text, fr: text, ru: text, ro: text };
+    return { en: text, fr: text, ru: text, pl: text, ro: text };
   }
   const en = cleanText(values.en || "");
   return {
     en: en,
     fr: cleanText(values.fr || en),
     ru: cleanText(values.ru || en),
+    pl: cleanText(values.pl || en),
     ro: cleanText(en),
   };
 }
@@ -42,11 +43,11 @@ function cleanLocalizedList(values: TripFormValues["highlights"]) {
     .map((item) => {
       if (typeof item === "string") {
         const text = cleanText(item);
-        return { en: text, fr: text, ru: text, ro: text };
+        return { en: text, fr: text, ru: text, pl: text, ro: text };
       }
       return cleanLocalizedText(item);
     })
-    .filter((item) => item.en || item.fr || item.ru);
+    .filter((item) => item.en || item.fr || item.ru || item.pl);
 }
 
 function buildTripPayload(values: TripFormValues) {
@@ -84,7 +85,7 @@ function mergeLocalizedList(
         ...localized,
         [language]: responses[languageIndex].data[field]?.[itemIndex] ?? "",
       }),
-      { en: "", fr: "", ru: "", ro: "" },
+      { en: "", fr: "", ru: "", pl: "", ro: "" },
     ),
   );
 }
@@ -168,14 +169,14 @@ export async function getTripTranslations(id: number): Promise<{
           ...names,
           [language]: responses[index].data.name ?? "",
         }),
-        { en: "", fr: "", ru: "", ro: "" },
+        { en: "", fr: "", ru: "", pl: "", ro: "" },
       ),
       description: tripLanguages.reduce(
         (descriptions, language, index) => ({
           ...descriptions,
           [language]: responses[index].data.description ?? "",
         }),
-        { en: "", fr: "", ru: "", ro: "" },
+        { en: "", fr: "", ru: "", pl: "", ro: "" },
       ),
       highlights: mergeLocalizedList(responses, "highlights"),
       includes: mergeLocalizedList(responses, "includes"),

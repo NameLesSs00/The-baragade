@@ -11,11 +11,16 @@ import { locales, type AppLocale } from "@/src/i18n/locales";
 
 const LANGUAGE_INFO: Record<
   AppLocale,
-  { labelKey: "english" | "french" | "german"; flagUrl: string; code: string }
+  {
+    labelKey: "english" | "french" | "german" | "polish";
+    flagUrl: string;
+    code: string;
+  }
 > = {
   en: { labelKey: "english", flagUrl: "https://flagcdn.com/gb.svg", code: "EN" },
   fr: { labelKey: "french", flagUrl: "https://flagcdn.com/fr.svg", code: "FR" },
   de: { labelKey: "german", flagUrl: "https://flagcdn.com/de.svg", code: "DE" },
+  pl: { labelKey: "polish", flagUrl: "https://flagcdn.com/pl.svg", code: "PL" },
 };
 
 export function LanguageSwitcher() {

@@ -12,6 +12,7 @@ import { useTripTypesQuery } from "@/src/features/categories/api/get-trip-types"
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
 import { RevealOnView } from "@/src/components/reveal-on-view";
 import { AppImage } from "@/src/shared/components/app-image";
+import { getApiLanguage } from "@/src/i18n/locales";
 import { getApiUrl } from "@/src/shared/config/api";
 
 const FALLBACK_ACTIVITIES = [
@@ -68,7 +69,7 @@ export function HeroSection({
 }) {
   const t = useTranslations("Hero");
   const locale = useLocale();
-  const apiLanguage = locale === "de" ? "ru" : locale;
+  const apiLanguage = getApiLanguage(locale);
   const router = useRouter();
   const { data: tripTypes } = useTripTypesQuery();
   const { data: destinations } = useDestinationsQuery(false);

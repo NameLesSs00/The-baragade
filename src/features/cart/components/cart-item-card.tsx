@@ -19,6 +19,7 @@ const dateLocaleByLocale: Record<AppLocale, string> = {
   en: "en-GB",
   fr: "fr-FR",
   de: "de-DE",
+  pl: "pl-PL",
 };
 
 export function CartItemCard({ item, onRemove }: CartItemCardProps) {

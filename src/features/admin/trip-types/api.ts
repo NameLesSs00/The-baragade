@@ -48,14 +48,16 @@ export async function createTripType(values: TripTypeFormValues) {
   const formData = new FormData();
   const names =
     typeof values.name === "string"
-      ? { en: values.name, fr: values.name, ru: values.name }
+      ? { en: values.name, fr: values.name, ru: values.name, pl: values.name }
       : values.name;
   const englishName = (names.en || "").trim();
   const frenchName = (names.fr || englishName).trim();
   const germanName = (names.ru || englishName).trim();
+  const polishName = (names.pl || englishName).trim();
   formData.append("Name.En", englishName);
   formData.append("Name.Fr", frenchName);
   formData.append("Name.Ru", germanName);
+  formData.append("Name.Pl", polishName);
   formData.append("Name.Ro", englishName);
   if (values.image) {
     formData.append("Image", values.image);
@@ -78,14 +80,16 @@ export async function updateTripType(values: TripTypeFormValues) {
   if (values.id) formData.append("Id", String(values.id));
   const names =
     typeof values.name === "string"
-      ? { en: values.name, fr: values.name, ru: values.name }
+      ? { en: values.name, fr: values.name, ru: values.name, pl: values.name }
       : values.name;
   const englishName = (names.en || "").trim();
   const frenchName = (names.fr || englishName).trim();
   const germanName = (names.ru || englishName).trim();
+  const polishName = (names.pl || englishName).trim();
   formData.append("Name.En", englishName);
   formData.append("Name.Fr", frenchName);
   formData.append("Name.Ru", germanName);
+  formData.append("Name.Pl", polishName);
   formData.append("Name.Ro", englishName);
   if (values.image) {
     formData.append("Image", values.image);

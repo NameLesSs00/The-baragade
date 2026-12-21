@@ -42,6 +42,7 @@ export function useTripTypeTranslationsQuery(id: number | null) {
           en: "",
           fr: "",
           ru: "",
+          pl: "",
           ro: "",
         },
       );

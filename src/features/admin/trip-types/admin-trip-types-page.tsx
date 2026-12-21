@@ -325,10 +325,16 @@ function TripTypeFormFields({
   const translationsQuery = useTripTypeTranslationsQuery(
     isEdit && tripType ? tripType.id : null,
   );
-  const [names, setNames] = useState<{ en: string; fr: string; ru: string }>({
+  const [names, setNames] = useState<{
+    en: string;
+    fr: string;
+    ru: string;
+    pl: string;
+  }>({
     en: initialName,
     fr: "",
     ru: "",
+    pl: "",
   });
   const [image, setImage] = useState<File | null>(null);
   const [fieldError, setFieldError] = useState("");
@@ -339,6 +345,7 @@ function TripTypeFormFields({
         en: translationsQuery.data.en || initialName,
         fr: translationsQuery.data.fr || "",
         ru: translationsQuery.data.ru || "",
+        pl: translationsQuery.data.pl || "",
       });
     }
   }, [translationsQuery.data, initialName]);

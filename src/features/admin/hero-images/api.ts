@@ -134,14 +134,14 @@ export async function getHeroImageTranslations(
           ...translations,
           [language]: responses[index].data.title ?? "",
         }),
-        { en: "", fr: "", ru: "", ro: "" },
+        { en: "", fr: "", ru: "", pl: "", ro: "" },
       ),
       description: adminContentLanguages.reduce(
         (translations, language, index) => ({
           ...translations,
           [language]: responses[index].data.description ?? "",
         }),
-        { en: "", fr: "", ru: "", ro: "" },
+        { en: "", fr: "", ru: "", pl: "", ro: "" },
       ),
     },
   };

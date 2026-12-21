@@ -5,13 +5,15 @@
     "en": "Ozirea Island Beach & Snorkeling Trip",
     "fr": "Excursion plage et snorkeling à l’île d’Ozirea",
     "ru": "Ozirea Island – Strand- und Schnorchelausflug",
-    "ro": "Ozirea Island Beach & Snorkeling Trip"
+    "ro": "Ozirea Island Beach & Snorkeling Trip",
+    "pl": "Wyspa Ozirea – plaża i snorkeling z Hurghady"
   },
   "description": {
     "en": "Discover a stylish island retreat on the Red Sea with a day trip to Ozirea from Hurghada. Enjoy sweeping sea views, clear waters and a relaxing beach atmosphere, with time to swim or explore the underwater scenery when conditions permit. Ozirea is a great choice for combining island comfort with a refreshing escape from the mainland.\n\nChild price (ages 3–9): €30. Babies aged 0–3: free.",
     "fr": "Découvrez Ozirea, une escapade insulaire élégante en mer Rouge, au départ de Hurghada. Admirez les panoramas marins, profitez des eaux claires et d’une ambiance de plage reposante, avec du temps pour la baignade ou l’exploration des fonds marins selon les conditions. Une belle alliance entre confort et évasion.\n\nTarif enfant (3–9 ans) : 30 €. Bébés de 0–3 ans : gratuit.",
     "ru": "Entdecken Sie mit einem Tagesausflug ab Hurghada nach Ozirea ein stilvolles Inselparadies am Roten Meer. Genießen Sie den weiten Meerblick, klares Wasser und eine entspannte Strandatmosphäre. Bei geeigneten Bedingungen bleibt Zeit zum Schwimmen und Entdecken der Unterwasserwelt. Ozirea verbindet Inselkomfort mit einer erholsamen Auszeit vom Festland.\n\nKinderpreis (3–9 Jahre): 30 €. Babys im Alter von 0–3 Jahren: kostenlos.",
-    "ro": "Discover a stylish island retreat on the Red Sea with a day trip to Ozirea from Hurghada. Enjoy sweeping sea views, clear waters and a relaxing beach atmosphere, with time to swim or explore the underwater scenery when conditions permit. Ozirea is a great choice for combining island comfort with a refreshing escape from the mainland.\n\nChild price (ages 3–9): €30. Babies aged 0–3: free."
+    "ro": "Discover a stylish island retreat on the Red Sea with a day trip to Ozirea from Hurghada. Enjoy sweeping sea views, clear waters and a relaxing beach atmosphere, with time to swim or explore the underwater scenery when conditions permit. Ozirea is a great choice for combining island comfort with a refreshing escape from the mainland.\n\nChild price (ages 3–9): €30. Babies aged 0–3: free.",
+    "pl": "Odkryj stylowy wyspiarski zakątek nad Morzem Czerwonym podczas jednodniowej wycieczki na Ozirea z Hurghady. Podziwiaj rozległe widoki na morze, krystalicznie czystą wodę i relaksującą atmosferę plaży z czasem na kąpiel lub podziwianie podwodnego świata, gdy pozwolą warunki. Ozirea to świetny wybór łączący komfort z ucieczką od lądu.\n\nCena dla dziecka (3–9 lat): 30 €. Dzieci w wieku 0–3 lat: bezpłatnie."
   },
   "timeFrom": "08:00:00",
   "durationValue": 8,
@@ -23,25 +25,29 @@
       "en": "Scenic cruise to Ozirea",
       "fr": "Traversée panoramique vers Ozirea",
       "ru": "Malerische Bootsfahrt nach Ozirea",
-      "ro": "Scenic cruise to Ozirea"
+      "ro": "Scenic cruise to Ozirea",
+      "pl": "Malowniczy rejs na Ozirea"
     },
     {
       "en": "Stylish beachfront setting",
       "fr": "Cadre balnéaire élégant",
       "ru": "Stilvolles Strandambiente",
-      "ro": "Stylish beachfront setting"
+      "ro": "Stylish beachfront setting",
+      "pl": "Stylowa sceneria przy samej plaży"
     },
     {
       "en": "Relaxation and swimming",
       "fr": "Détente et baignade",
       "ru": "Entspannung und Schwimmen",
-      "ro": "Relaxation and swimming"
+      "ro": "Relaxation and swimming",
+      "pl": "Relaks i kąpiel w morzu"
     },
     {
       "en": "Red Sea snorkeling experience",
       "fr": "Expérience de snorkeling en mer Rouge",
       "ru": "Schnorchelerlebnis im Roten Meer",
-      "ro": "Red Sea snorkeling experience"
+      "ro": "Red Sea snorkeling experience",
+      "pl": "Snorkeling w Morzu Czerwonym"
     }
   ],
   "includes": [
@@ -49,31 +55,36 @@
       "en": "Round-trip hotel transfers",
       "fr": "Transferts aller-retour depuis l’hôtel",
       "ru": "Hin- und Rücktransfer vom Hotel",
-      "ro": "Round-trip hotel transfers"
+      "ro": "Round-trip hotel transfers",
+      "pl": "Transfery z i do hotelu"
     },
     {
       "en": "Boat transport and island admission",
       "fr": "Transport en bateau et accès à l’île",
       "ru": "Bootstransfer und Inseleintritt",
-      "ro": "Boat transport and island admission"
+      "ro": "Boat transport and island admission",
+      "pl": "Transport statkiem i wstęp na wyspę"
     },
     {
       "en": "Snorkeling equipment and life jacket",
       "fr": "Matériel de snorkeling et gilet de sauvetage",
       "ru": "Schnorchelausrüstung und Schwimmweste",
-      "ro": "Snorkeling equipment and life jacket"
+      "ro": "Snorkeling equipment and life jacket",
+      "pl": "Sprzęt do snorkelingu i kamizelka ratunkowa"
     },
     {
       "en": "Lunch and soft drinks",
       "fr": "Déjeuner et boissons sans alcool",
       "ru": "Mittagessen und alkoholfreie Getränke",
-      "ro": "Lunch and soft drinks"
+      "ro": "Lunch and soft drinks",
+      "pl": "Lunch i napoje bezalkoholowe"
     },
     {
       "en": "Access to the swimming pool",
       "fr": "Accès à la piscine",
       "ru": "Zugang zum Swimmingpool",
-      "ro": "Access to the swimming pool"
+      "ro": "Access to the swimming pool",
+      "pl": "Dostęp do basenu"
     }
   ],
   "excludes": [
@@ -81,13 +92,15 @@
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     },
     {
       "en": "Premium drinks or additional services",
       "fr": "Boissons premium ou prestations supplémentaires",
       "ru": "Premiumgetränke oder Zusatzleistungen",
-      "ro": "Premium drinks or additional services"
+      "ro": "Premium drinks or additional services",
+      "pl": "Napoje premium i usługi dodatkowe"
     }
   ],
   "whatToBring": [
@@ -95,19 +108,22 @@
       "en": "Swimwear and towel",
       "fr": "Maillot de bain et serviette",
       "ru": "Badekleidung und Handtuch",
-      "ro": "Swimwear and towel"
+      "ro": "Swimwear and towel",
+      "pl": "Strój kąpielowy i ręcznik"
     },
     {
       "en": "Sunscreen, sunglasses and hat",
       "fr": "Crème solaire, lunettes de soleil et chapeau",
       "ru": "Sonnenschutz, Sonnenbrille und Hut",
-      "ro": "Sunscreen, sunglasses and hat"
+      "ro": "Sunscreen, sunglasses and hat",
+      "pl": "Krem z filtrem, okulary przeciwsłoneczne i czapka"
     },
     {
       "en": "Camera or waterproof phone pouch",
       "fr": "Appareil photo ou pochette étanche",
       "ru": "Kamera oder wasserdichte Handyhülle",
-      "ro": "Camera or waterproof phone pouch"
+      "ro": "Camera or waterproof phone pouch",
+      "pl": "Aparat lub wodoodporne etui na telefon"
     }
   ],
   "availabilityDayNo": [

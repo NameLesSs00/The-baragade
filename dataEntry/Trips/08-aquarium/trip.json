@@ -5,13 +5,15 @@
     "en": "Hurghada Grand Aquarium Visit",
     "fr": "Visite du Grand Aquarium de Hurghada",
     "ru": "Besuch im Hurghada Grand Aquarium",
-    "ro": "Hurghada Grand Aquarium Visit"
+    "ro": "Hurghada Grand Aquarium Visit",
+    "pl": "Wizyta w Hurghada Grand Aquarium"
   },
   "description": {
     "en": "Discover the fascinating world beneath the Red Sea without getting wet. Walk through the aquarium’s underwater tunnel and observe sharks, rays and colorful fish as you explore diverse marine exhibits. This engaging experience offers a wonderful opportunity for families, children and nature lovers to learn about aquatic life.\n\nChild price (ages 5–10): €20. Babies aged 0–5: free.",
     "fr": "Découvrez le monde fascinant de la mer Rouge sans vous mouiller. Traversez le tunnel sous-marin de l’aquarium et observez requins, raies et poissons colorés dans les différents espaces aquatiques. Une sortie passionnante pour les familles, les enfants et les amoureux de la nature qui souhaitent mieux connaître la vie marine.\n\nTarif enfant (5–10 ans) : 20 €. Bébés de 0–5 ans : gratuit.",
     "ru": "Entdecken Sie die faszinierende Unterwasserwelt des Roten Meeres, ohne nass zu werden. Spazieren Sie durch den Unterwassertunnel des Aquariums und beobachten Sie Haie, Rochen und bunte Fische in verschiedenen Meeresausstellungen. Ein spannendes Erlebnis für Familien, Kinder und Naturfreunde, die mehr über das Leben im Wasser erfahren möchten.\n\nKinderpreis (5–10 Jahre): 20 €. Babys im Alter von 0–5 Jahren: kostenlos.",
-    "ro": "Discover the fascinating world beneath the Red Sea without getting wet. Walk through the aquarium’s underwater tunnel and observe sharks, rays and colorful fish as you explore diverse marine exhibits. This engaging experience offers a wonderful opportunity for families, children and nature lovers to learn about aquatic life.\n\nChild price (ages 5–10): €20. Babies aged 0–5: free."
+    "ro": "Discover the fascinating world beneath the Red Sea without getting wet. Walk through the aquarium’s underwater tunnel and observe sharks, rays and colorful fish as you explore diverse marine exhibits. This engaging experience offers a wonderful opportunity for families, children and nature lovers to learn about aquatic life.\n\nChild price (ages 5–10): €20. Babies aged 0–5: free.",
+    "pl": "Odkryj fascynujący świat pod powierzchnią Morza Czerwonego bez moczenia się. Przejdź przez podwodny tunel akwarium i obserwuj rekiny, płaszczki oraz kolorowe ryby podczas zwiedzania różnorodnych ekspozycji morskich. To świetna atrakcja dla rodzin, dzieci i miłośników przyrody.\n\nCena dla dziecka (5–10 lat): 20 €. Dzieci w wieku 0–5 lat: bezpłatnie."
   },
   "timeFrom": "10:00:00",
   "durationValue": 3,
@@ -23,25 +25,29 @@
       "en": "Walk through an underwater tunnel",
       "fr": "Promenade dans un tunnel sous-marin",
       "ru": "Spaziergang durch einen Unterwassertunnel",
-      "ro": "Walk through an underwater tunnel"
+      "ro": "Walk through an underwater tunnel",
+      "pl": "Spacer przez podwodny tunel"
     },
     {
       "en": "Observe sharks, rays and tropical fish",
       "fr": "Observation des requins, raies et poissons tropicaux",
       "ru": "Haie, Rochen und tropische Fische beobachten",
-      "ro": "Observe sharks, rays and tropical fish"
+      "ro": "Observe sharks, rays and tropical fish",
+      "pl": "Obserwacja rekinów, płaszczek i ryb tropikalnych"
     },
     {
       "en": "Explore marine exhibits and animal areas",
       "fr": "Découverte des espaces marins et animaliers",
       "ru": "Meeresausstellungen und Tierbereiche erkunden",
-      "ro": "Explore marine exhibits and animal areas"
+      "ro": "Explore marine exhibits and animal areas",
+      "pl": "Zwiedzanie wystaw morskich i stref ze zwierzętami"
     },
     {
       "en": "Family-friendly discovery experience",
       "fr": "Expérience de découverte en famille",
       "ru": "Familienfreundliches Entdeckungserlebnis",
-      "ro": "Family-friendly discovery experience"
+      "ro": "Family-friendly discovery experience",
+      "pl": "Rodzinna atrakcja edukacyjna"
     }
   ],
   "includes": [
@@ -49,19 +55,22 @@
       "en": "Round-trip hotel transfers",
       "fr": "Transferts aller-retour depuis l’hôtel",
       "ru": "Hin- und Rücktransfer vom Hotel",
-      "ro": "Round-trip hotel transfers"
+      "ro": "Round-trip hotel transfers",
+      "pl": "Transfery z i do hotelu"
     },
     {
       "en": "Grand Aquarium admission",
       "fr": "Billet d’entrée au Grand Aquarium",
       "ru": "Eintritt ins Grand Aquarium",
-      "ro": "Grand Aquarium admission"
+      "ro": "Grand Aquarium admission",
+      "pl": "Bilet wstępu do Grand Aquarium"
     },
     {
       "en": "Access to standard exhibition areas",
       "fr": "Accès aux espaces d’exposition standard",
       "ru": "Zugang zu den regulären Ausstellungsbereichen",
-      "ro": "Access to standard exhibition areas"
+      "ro": "Access to standard exhibition areas",
+      "pl": "Dostęp do standardowych stref wystawowych"
     }
   ],
   "excludes": [
@@ -69,19 +78,22 @@
       "en": "Food and drinks",
       "fr": "Repas et boissons",
       "ru": "Speisen und Getränke",
-      "ro": "Food and drinks"
+      "ro": "Food and drinks",
+      "pl": "Jedzenie i napoje"
     },
     {
       "en": "Optional paid encounters or activities",
       "fr": "Rencontres animalières ou activités payantes en option",
       "ru": "Optionale kostenpflichtige Tiererlebnisse oder Aktivitäten",
-      "ro": "Optional paid encounters or activities"
+      "ro": "Optional paid encounters or activities",
+      "pl": "Opcjonalne płatne atrakcje i spotkania"
     },
     {
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     }
   ],
   "whatToBring": [
@@ -89,19 +101,22 @@
       "en": "Comfortable walking shoes",
       "fr": "Chaussures de marche confortables",
       "ru": "Bequeme Schuhe zum Gehen",
-      "ro": "Comfortable walking shoes"
+      "ro": "Comfortable walking shoes",
+      "pl": "Wygodne buty do chodzenia"
     },
     {
       "en": "Camera or smartphone",
       "fr": "Appareil photo ou smartphone",
       "ru": "Kamera oder Smartphone",
-      "ro": "Camera or smartphone"
+      "ro": "Camera or smartphone",
+      "pl": "Aparat lub smartfon"
     },
     {
       "en": "Water and light clothing",
       "fr": "Eau et vêtements légers",
       "ru": "Wasser und leichte Kleidung",
-      "ro": "Water and light clothing"
+      "ro": "Water and light clothing",
+      "pl": "Woda i lekkie ubranie"
     }
   ],
   "availabilityDayNo": [

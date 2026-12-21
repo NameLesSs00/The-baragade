@@ -1,4 +1,4 @@
-export const adminContentLanguages = ["en", "fr", "ru"] as const;
+export const adminContentLanguages = ["en", "fr", "ru", "pl"] as const;
 
 export type AdminContentLanguage = (typeof adminContentLanguages)[number];
 
@@ -27,5 +27,11 @@ export const adminLanguageOptions: AdminLanguageOption[] = [
     value: "ru",
     displayCode: "DE",
     flagUrl: "https://flagcdn.com/de.svg",
+  },
+  {
+    label: "Polish",
+    value: "pl",
+    displayCode: "PL",
+    flagUrl: "https://flagcdn.com/pl.svg",
   },
 ];

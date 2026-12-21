@@ -323,15 +323,27 @@ function FaqFormFields({
   const translationsQuery = useFaqQuestionTranslationsQuery(
     isEdit && question ? question.id : null,
   );
-  const [texts, setTexts] = useState<{ en: string; fr: string; ru: string }>({
+  const [texts, setTexts] = useState<{
+    en: string;
+    fr: string;
+    ru: string;
+    pl: string;
+  }>({
     en: initialText,
     fr: "",
     ru: "",
+    pl: "",
   });
-  const [answers, setAnswers] = useState<{ en: string; fr: string; ru: string }>({
+  const [answers, setAnswers] = useState<{
+    en: string;
+    fr: string;
+    ru: string;
+    pl: string;
+  }>({
     en: initialAnswer,
     fr: "",
     ru: "",
+    pl: "",
   });
   const [fieldError, setFieldError] = useState("");
 
@@ -341,11 +353,13 @@ function FaqFormFields({
         en: translationsQuery.data.text.en || initialText,
         fr: translationsQuery.data.text.fr || "",
         ru: translationsQuery.data.text.ru || "",
+        pl: translationsQuery.data.text.pl || "",
       });
       setAnswers({
         en: translationsQuery.data.answer.en || initialAnswer,
         fr: translationsQuery.data.answer.fr || "",
         ru: translationsQuery.data.answer.ru || "",
+        pl: translationsQuery.data.answer.pl || "",
       });
     }
   }, [translationsQuery.data, initialText, initialAnswer]);

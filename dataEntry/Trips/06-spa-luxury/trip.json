@@ -5,13 +5,15 @@
     "en": "Luxury Spa & Hammam Experience in Hurghada",
     "fr": "Expérience spa de luxe et hammam à Hurghada",
     "ru": "Luxus-Spa und Hammam in Hurghada",
-    "ro": "Luxury Spa & Hammam Experience in Hurghada"
+    "ro": "Luxury Spa & Hammam Experience in Hurghada",
+    "pl": "Luksusowe spa i hammam w Hurghadzie"
   },
   "description": {
     "en": "Take a peaceful break from sightseeing with a relaxing luxury spa experience in Hurghada. Enjoy a tranquil atmosphere inspired by traditional hammam rituals and modern wellness treatments, designed to help you unwind after days in the sun and sea. A welcome moment of calm during your Red Sea holiday.",
     "fr": "Accordez-vous une parenthèse de détente avec une expérience spa de luxe à Hurghada. Profitez d’une ambiance apaisante inspirée des rituels traditionnels du hammam et des soins de bien-être modernes. Un moment de sérénité bienvenu après vos journées de soleil et de mer.",
     "ru": "Gönnen Sie sich eine erholsame Pause vom Sightseeing bei einem luxuriösen Spa-Erlebnis in Hurghada. Freuen Sie sich auf eine ruhige Atmosphäre, inspiriert von traditionellen Hammam-Ritualen und modernen Wellnessanwendungen. Ein wohltuender Moment der Ruhe nach sonnigen Tagen am Roten Meer.",
-    "ro": "Take a peaceful break from sightseeing with a relaxing luxury spa experience in Hurghada. Enjoy a tranquil atmosphere inspired by traditional hammam rituals and modern wellness treatments, designed to help you unwind after days in the sun and sea. A welcome moment of calm during your Red Sea holiday."
+    "ro": "Take a peaceful break from sightseeing with a relaxing luxury spa experience in Hurghada. Enjoy a tranquil atmosphere inspired by traditional hammam rituals and modern wellness treatments, designed to help you unwind after days in the sun and sea. A welcome moment of calm during your Red Sea holiday.",
+    "pl": "Zrób sobie spokojną przerwę od zwiedzania dzięki relaksującemu pobytowi w luksusowym spa w Hurghadzie. Ciesz się kojącą atmosferą inspirowaną tradycyjnymi rytuałami hammamu i nowoczesnymi zabiegami wellness, które pomogą Ci odpocząć po dniach spędzonych na słońcu i nad morzem. Idealna chwila wytchnienia podczas wakacji nad Morzem Czerwonym."
   },
   "timeFrom": "10:00:00",
   "durationValue": 2,
@@ -23,19 +25,22 @@
       "en": "Traditional hammam atmosphere",
       "fr": "Ambiance de hammam traditionnel",
       "ru": "Traditionelles Hammam-Ambiente",
-      "ro": "Traditional hammam atmosphere"
+      "ro": "Traditional hammam atmosphere",
+      "pl": "Tradycyjna atmosfera hammamu"
     },
     {
       "en": "Relaxing wellness treatments",
       "fr": "Soins de bien-être relaxants",
       "ru": "Entspannende Wellnessanwendungen",
-      "ro": "Relaxing wellness treatments"
+      "ro": "Relaxing wellness treatments",
+      "pl": "Relaksujące zabiegi wellness"
     },
     {
       "en": "A peaceful break during your holiday",
       "fr": "Parenthèse de détente pendant vos vacances",
       "ru": "Erholsame Auszeit während Ihres Urlaubs",
-      "ro": "A peaceful break during your holiday"
+      "ro": "A peaceful break during your holiday",
+      "pl": "Spokojna chwila odpoczynku w trakcie urlopu"
     }
   ],
   "includes": [
@@ -43,31 +48,36 @@
       "en": "Round-trip hotel transfers",
       "fr": "Transferts aller-retour depuis l’hôtel",
       "ru": "Hin- und Rücktransfer vom Hotel",
-      "ro": "Round-trip hotel transfers"
+      "ro": "Round-trip hotel transfers",
+      "pl": "Transfery z i do hotelu"
     },
     {
       "en": "Hammam, sauna and steam bath",
       "fr": "Hammam, sauna et bain de vapeur",
       "ru": "Hammam, Sauna und Dampfbad",
-      "ro": "Hammam, sauna and steam bath"
+      "ro": "Hammam, sauna and steam bath",
+      "pl": "Hammam, sauna i łaźnia parowa"
     },
     {
       "en": "Body scrub",
       "fr": "Gommage corporel",
       "ru": "Körperpeeling",
-      "ro": "Body scrub"
+      "ro": "Body scrub",
+      "pl": "Peeling ciała"
     },
     {
       "en": "Relaxing body massage",
       "fr": "Massage relaxant du corps",
       "ru": "Entspannende Körpermassage",
-      "ro": "Relaxing body massage"
+      "ro": "Relaxing body massage",
+      "pl": "Relaksujący masaż ciała"
     },
     {
       "en": "Towel and spa facilities",
       "fr": "Serviette et installations du spa",
       "ru": "Handtuch und Spa-Einrichtungen",
-      "ro": "Towel and spa facilities"
+      "ro": "Towel and spa facilities",
+      "pl": "Ręcznik i zaplecze spa"
     }
   ],
   "excludes": [
@@ -75,13 +85,15 @@
       "en": "Additional treatments outside the package",
       "fr": "Soins supplémentaires hors forfait",
       "ru": "Zusätzliche Anwendungen außerhalb des Pakets",
-      "ro": "Additional treatments outside the package"
+      "ro": "Additional treatments outside the package",
+      "pl": "Dodatkowe zabiegi poza pakietem"
     },
     {
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     }
   ],
   "whatToBring": [
@@ -89,19 +101,22 @@
       "en": "Swimwear if required by the spa",
       "fr": "Maillot de bain si demandé par le spa",
       "ru": "Badekleidung, falls vom Spa verlangt",
-      "ro": "Swimwear if required by the spa"
+      "ro": "Swimwear if required by the spa",
+      "pl": "Strój kąpielowy (jeśli wymagany przez spa)"
     },
     {
       "en": "Comfortable clothing",
       "fr": "Vêtements confortables",
       "ru": "Bequeme Kleidung",
-      "ro": "Comfortable clothing"
+      "ro": "Comfortable clothing",
+      "pl": "Wygodne ubranie"
     },
     {
       "en": "Hair tie and personal toiletries",
       "fr": "Élastique à cheveux et produits de toilette personnels",
       "ru": "Haargummi und persönliche Pflegeprodukte",
-      "ro": "Hair tie and personal toiletries"
+      "ro": "Hair tie and personal toiletries",
+      "pl": "Gumka do włosów i kosmetyki osobiste"
     }
   ],
   "availabilityDayNo": [

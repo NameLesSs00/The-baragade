@@ -5,13 +5,15 @@
     "en": "Parasailing Adventure over the Red Sea",
     "fr": "Parachute ascensionnel au-dessus de la mer Rouge",
     "ru": "Parasailing-Abenteuer über dem Roten Meer",
-    "ro": "Parasailing Adventure over the Red Sea"
+    "ro": "Parasailing Adventure over the Red Sea",
+    "pl": "Parasailing nad Morzem Czerwonym w Hurghadzie"
   },
   "description": {
     "en": "See Hurghada from a spectacular new perspective with a parasailing flight above the Red Sea. Enjoy panoramic views of turquoise waters, the coastline and distant desert mountains while a boat tows the parachute. This short but exciting adventure is operated subject to weather conditions and the provider’s safety requirements.",
     "fr": "Admirez Hurghada sous un nouvel angle lors d’un vol en parachute ascensionnel au-dessus de la mer Rouge. Profitez de vues panoramiques sur les eaux turquoise, le littoral et les montagnes désertiques au loin, tandis qu’un bateau tracte le parachute. Cette activité courte et sensationnelle dépend des conditions météo et des exigences de sécurité du prestataire.",
     "ru": "Erleben Sie Hurghada aus einer spektakulären neuen Perspektive beim Parasailing über dem Roten Meer. Genießen Sie den Panoramablick auf türkisblaues Wasser, die Küste und die fernen Wüstenberge, während ein Boot den Fallschirm zieht. Dieses kurze, aufregende Abenteuer findet abhängig vom Wetter und den Sicherheitsanforderungen des Veranstalters statt.",
-    "ro": "See Hurghada from a spectacular new perspective with a parasailing flight above the Red Sea. Enjoy panoramic views of turquoise waters, the coastline and distant desert mountains while a boat tows the parachute. This short but exciting adventure is operated subject to weather conditions and the provider’s safety requirements."
+    "ro": "See Hurghada from a spectacular new perspective with a parasailing flight above the Red Sea. Enjoy panoramic views of turquoise waters, the coastline and distant desert mountains while a boat tows the parachute. This short but exciting adventure is operated subject to weather conditions and the provider’s safety requirements.",
+    "pl": "Zobacz Hurghadę z zupełnie nowej, spektakularnej perspektywy podczas lotu parasailingiem nad Morzem Czerwonym. Podziwiaj panoramiczne widoki na turkusową wodę, linię brzegową i odległe góry pustynne, gdy łódź holuje spadochron. Ta krótka, ekscytująca atrakcja odbywa się w zależności od pogody i zasad bezpieczeństwa organizatora."
   },
   "timeFrom": "10:00:00",
   "durationValue": 1,
@@ -23,19 +25,22 @@
       "en": "Bird’s-eye views of Hurghada and the Red Sea",
       "fr": "Vue aérienne sur Hurghada et la mer Rouge",
       "ru": "Blick aus der Vogelperspektive auf Hurghada und das Rote Meer",
-      "ro": "Bird’s-eye views of Hurghada and the Red Sea"
+      "ro": "Bird’s-eye views of Hurghada and the Red Sea",
+      "pl": "Widok z lotu ptaka na Hurghadę i Morze Czerwone"
     },
     {
       "en": "Boat-towed parasailing flight",
       "fr": "Vol en parachute ascensionnel tracté par bateau",
       "ru": "Parasailing-Flug mit Zugboot",
-      "ro": "Boat-towed parasailing flight"
+      "ro": "Boat-towed parasailing flight",
+      "pl": "Lot parasailingiem za łodzią"
     },
     {
       "en": "Unique panoramic photo opportunities",
       "fr": "Occasions uniques de photos panoramiques",
       "ru": "Einzigartige Gelegenheiten für Panoramafotos",
-      "ro": "Unique panoramic photo opportunities"
+      "ro": "Unique panoramic photo opportunities",
+      "pl": "Wyjątkowe okazje do panoramicznych zdjęć"
     }
   ],
   "includes": [
@@ -43,19 +48,22 @@
       "en": "Parasailing boat ride and booked flight",
       "fr": "Trajet en bateau et vol réservé",
       "ru": "Bootsfahrt und gebuchter Parasailing-Flug",
-      "ro": "Parasailing boat ride and booked flight"
+      "ro": "Parasailing boat ride and booked flight",
+      "pl": "Rejs łodzią i zarezerwowany lot parasailingiem"
     },
     {
       "en": "Life jacket and flight harness",
       "fr": "Gilet de sauvetage et harnais de vol",
       "ru": "Schwimmweste und Fluggurt",
-      "ro": "Life jacket and flight harness"
+      "ro": "Life jacket and flight harness",
+      "pl": "Kamizelka ratunkowa i uprząż"
     },
     {
       "en": "Crew assistance and safety briefing",
       "fr": "Assistance de l’équipage et consignes de sécurité",
       "ru": "Betreuung durch die Crew und Sicherheitseinweisung",
-      "ro": "Crew assistance and safety briefing"
+      "ro": "Crew assistance and safety briefing",
+      "pl": "Asysta załogi i instruktaż bezpieczeństwa"
     }
   ],
   "excludes": [
@@ -63,19 +71,22 @@
       "en": "Optional professional photos and videos",
       "fr": "Photos et vidéos professionnelles en option",
       "ru": "Optionale professionelle Fotos und Videos",
-      "ro": "Optional professional photos and videos"
+      "ro": "Optional professional photos and videos",
+      "pl": "Opcjonalne profesjonalne zdjęcia i filmy"
     },
     {
       "en": "Hotel transfers unless included in the booking",
       "fr": "Transferts hôtel sauf inclusion dans la réservation",
       "ru": "Hoteltransfers, sofern nicht in der Buchung enthalten",
-      "ro": "Hotel transfers unless included in the booking"
+      "ro": "Hotel transfers unless included in the booking",
+      "pl": "Transfery z hotelu (jeśli nie są ujęte w rezerwacji)"
     },
     {
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     }
   ],
   "whatToBring": [
@@ -83,19 +94,22 @@
       "en": "Comfortable clothing or swimwear",
       "fr": "Vêtements confortables ou maillot de bain",
       "ru": "Bequeme Kleidung oder Badekleidung",
-      "ro": "Comfortable clothing or swimwear"
+      "ro": "Comfortable clothing or swimwear",
+      "pl": "Wygodne ubranie lub strój kąpielowy"
     },
     {
       "en": "Towel and sunscreen",
       "fr": "Serviette et crème solaire",
       "ru": "Handtuch und Sonnenschutz",
-      "ro": "Towel and sunscreen"
+      "ro": "Towel and sunscreen",
+      "pl": "Ręcznik i krem z filtrem"
     },
     {
       "en": "Secure bag for loose belongings",
       "fr": "Sac sécurisé pour les effets personnels",
       "ru": "Sichere Tasche für lose Gegenstände",
-      "ro": "Secure bag for loose belongings"
+      "ro": "Secure bag for loose belongings",
+      "pl": "Bezpieczna torba na drobiazgi"
     }
   ],
   "availabilityDayNo": [

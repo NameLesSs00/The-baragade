@@ -5,13 +5,15 @@
     "en": "Mini Desert Safari & Quad Adventure",
     "fr": "Mini Safari dans le désert et aventure en quad",
     "ru": "Mini-Wüstensafari und Quad-Abenteuer",
-    "ro": "Mini Desert Safari & Quad Adventure"
+    "ro": "Mini Desert Safari & Quad Adventure",
+    "pl": "Mini Safari na pustyni i jazda quadem"
   },
   "description": {
     "en": "Explore the desert landscapes outside Hurghada on a compact off-road adventure, perfect for travelers who want to experience the desert without spending the whole day away. Enjoy mountain views, dusty trails and a taste of local desert hospitality. The program is centered on a guided quad ride and a short break along the route.\n\nChild price (ages 6–10): €15. Babies: free. Please confirm the applicable age and participation conditions before booking.",
     "fr": "Explorez les paysages désertiques autour de Hurghada lors d’une courte aventure tout-terrain, idéale pour découvrir le désert sans y consacrer une journée entière. Admirez les montagnes, les pistes poussiéreuses et découvrez un aperçu de l’hospitalité locale. Le programme s’articule autour d’une balade guidée en quad et d’une courte pause en chemin.\n\nTarif enfant (6–10 ans) : 15 €. Bébés : gratuit. Veuillez confirmer l’âge applicable et les conditions de participation avant de réserver.",
     "ru": "Entdecken Sie die Wüstenlandschaften rund um Hurghada bei einem kompakten Offroad-Abenteuer. Ideal für alle, die die Wüste erleben möchten, ohne den ganzen Tag unterwegs zu sein. Genießen Sie Bergpanoramen, staubige Pisten und einen Einblick in die Gastfreundschaft der Wüste. Im Mittelpunkt des Programms stehen eine geführte Quadfahrt und eine kurze Pause unterwegs.\n\nKinderpreis (6–10 Jahre): 15 €. Babys: kostenlos. Bitte erfragen Sie vor der Buchung die geltende Altersgrenze und Teilnahmebedingungen.",
-    "ro": "Explore the desert landscapes outside Hurghada on a compact off-road adventure, perfect for travelers who want to experience the desert without spending the whole day away. Enjoy mountain views, dusty trails and a taste of local desert hospitality. The program is centered on a guided quad ride and a short break along the route.\n\nChild price (ages 6–10): €15. Babies: free. Please confirm the applicable age and participation conditions before booking."
+    "ro": "Explore the desert landscapes outside Hurghada on a compact off-road adventure, perfect for travelers who want to experience the desert without spending the whole day away. Enjoy mountain views, dusty trails and a taste of local desert hospitality. The program is centered on a guided quad ride and a short break along the route.\n\nChild price (ages 6–10): €15. Babies: free. Please confirm the applicable age and participation conditions before booking.",
+    "pl": "Poznaj pustynne krajobrazy pod Hurghadą podczas krótkiej wyprawy terenowej — idealnej dla osób, które chcą poczuć klimat pustyni bez poświęcania całego dnia. Podziwiaj widoki gór, zakurzone trasy i lokalną gościnność. Program skupia się na przejażdżce quadem z przewodnikiem i krótkiej przerwie na trasie.\n\nCena dla dziecka (6–10 lat): 15 €. Niemowlęta: bezpłatnie. Przed rezerwacją prosimy potwierdzić obowiązujące limity wieku i warunki udziału."
   },
   "timeFrom": "08:00:00",
   "durationValue": 3,
@@ -23,25 +25,29 @@
       "en": "Guided quad ride through desert trails",
       "fr": "Balade guidée en quad sur les pistes du désert",
       "ru": "Geführte Quadfahrt auf Wüstenpisten",
-      "ro": "Guided quad ride through desert trails"
+      "ro": "Guided quad ride through desert trails",
+      "pl": "Przejażdżka quadem po pustynnych szlakach z przewodnikiem"
     },
     {
       "en": "Eastern Desert mountain scenery",
       "fr": "Paysages montagneux du désert oriental",
       "ru": "Berglandschaften der Ostwüste",
-      "ro": "Eastern Desert mountain scenery"
+      "ro": "Eastern Desert mountain scenery",
+      "pl": "Górskie krajobrazy Pustyni Wschodniej"
     },
     {
       "en": "Desert photo stop and local tea",
       "fr": "Arrêt photo dans le désert et thé local",
       "ru": "Fotostopp in der Wüste und lokaler Tee",
-      "ro": "Desert photo stop and local tea"
+      "ro": "Desert photo stop and local tea",
+      "pl": "Postój na zdjęcia i lokalna herbata"
     },
     {
       "en": "Short adventure without a full-day commitment",
       "fr": "Aventure courte sans excursion à la journée",
       "ru": "Kurzes Abenteuer ohne ganztägigen Ausflug",
-      "ro": "Short adventure without a full-day commitment"
+      "ro": "Short adventure without a full-day commitment",
+      "pl": "Krótka przygoda bez konieczności całodniowej wycieczki"
     }
   ],
   "includes": [
@@ -49,25 +55,29 @@
       "en": "Round-trip hotel transfers",
       "fr": "Transferts aller-retour depuis l’hôtel",
       "ru": "Hin- und Rücktransfer vom Hotel",
-      "ro": "Round-trip hotel transfers"
+      "ro": "Round-trip hotel transfers",
+      "pl": "Transfery z i do hotelu"
     },
     {
       "en": "Quad ride with guide",
       "fr": "Balade en quad avec guide",
       "ru": "Quadfahrt mit Guide",
-      "ro": "Quad ride with guide"
+      "ro": "Quad ride with guide",
+      "pl": "Jazda quadem z przewodnikiem"
     },
     {
       "en": "Helmet and safety briefing",
       "fr": "Casque et consignes de sécurité",
       "ru": "Helm und Sicherheitseinweisung",
-      "ro": "Helmet and safety briefing"
+      "ro": "Helmet and safety briefing",
+      "pl": "Kask i instruktaż bezpieczeństwa"
     },
     {
       "en": "Tea during the desert stop",
       "fr": "Thé lors de la pause dans le désert",
       "ru": "Tee während der Wüstenpause",
-      "ro": "Tea during the desert stop"
+      "ro": "Tea during the desert stop",
+      "pl": "Herbata podczas postoju na pustyni"
     }
   ],
   "excludes": [
@@ -75,19 +85,22 @@
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     },
     {
       "en": "Scarf, protective glasses and optional photos",
       "fr": "Foulard, lunettes de protection et photos en option",
       "ru": "Halstuch, Schutzbrille und optionale Fotos",
-      "ro": "Scarf, protective glasses and optional photos"
+      "ro": "Scarf, protective glasses and optional photos",
+      "pl": "Chusta, okulary ochronne i opcjonalne zdjęcia"
     },
     {
       "en": "Meals not listed in the package",
       "fr": "Repas non mentionnés dans le forfait",
       "ru": "Nicht im Paket aufgeführte Mahlzeiten",
-      "ro": "Meals not listed in the package"
+      "ro": "Meals not listed in the package",
+      "pl": "Posiłki niewymienione w pakiecie"
     }
   ],
   "whatToBring": [
@@ -95,19 +108,22 @@
       "en": "Closed-toe shoes and comfortable clothes",
       "fr": "Chaussures fermées et vêtements confortables",
       "ru": "Geschlossene Schuhe und bequeme Kleidung",
-      "ro": "Closed-toe shoes and comfortable clothes"
+      "ro": "Closed-toe shoes and comfortable clothes",
+      "pl": "Pełne buty i wygodne ubranie"
     },
     {
       "en": "Scarf and protective sunglasses",
       "fr": "Foulard et lunettes de protection",
       "ru": "Halstuch und schützende Sonnenbrille",
-      "ro": "Scarf and protective sunglasses"
+      "ro": "Scarf and protective sunglasses",
+      "pl": "Chusta i okulary ochronne"
     },
     {
       "en": "Water and sunscreen",
       "fr": "Eau et crème solaire",
       "ru": "Wasser und Sonnenschutz",
-      "ro": "Water and sunscreen"
+      "ro": "Water and sunscreen",
+      "pl": "Woda i krem z filtrem"
     }
   ],
   "availabilityDayNo": [

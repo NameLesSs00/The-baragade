@@ -5,13 +5,15 @@
     "en": "Orange Bay & White Island Boat Trip",
     "fr": "Excursion en bateau à Orange Bay et White Island",
     "ru": "Bootsausflug nach Orange Bay und White Island",
-    "ro": "Orange Bay & White Island Boat Trip"
+    "ro": "Orange Bay & White Island Boat Trip",
+    "pl": "Rejs na wyspy Orange Bay i White Island"
   },
   "description": {
     "en": "Explore two of the Red Sea’s most photogenic island settings on a boat trip from Hurghada. Enjoy the shallow turquoise waters and beach scenery of Orange Bay, then discover the bright sand and clear sea around White Island when sea conditions allow. Take time to relax, swim and admire the vibrant marine scenery along the way.\n\nChild price (ages 6–12): €20. Babies aged 0–6: free.",
     "fr": "Découvrez deux des plus beaux décors insulaires de la mer Rouge lors d’une sortie en bateau depuis Hurghada. Profitez des eaux peu profondes d’Orange Bay, puis admirez le sable clair et les eaux cristallines de White Island lorsque les conditions maritimes le permettent. Un programme idéal pour se baigner, se détendre et explorer les paysages marins.\n\nTarif enfant (6–12 ans) : 20 €. Bébés de 0–6 ans : gratuit.",
     "ru": "Entdecken Sie bei einer Bootstour ab Hurghada zwei besonders fotogene Inselziele des Roten Meeres. Genießen Sie das flache, türkisfarbene Wasser von Orange Bay und erleben Sie bei geeigneten Meeresbedingungen den hellen Sand und das klare Wasser rund um White Island. Freuen Sie sich auf Erholung, Schwimmen und faszinierende Meereslandschaften.\n\nKinderpreis (6–12 Jahre): 20 €. Babys im Alter von 0–6 Jahren: kostenlos.",
-    "ro": "Explore two of the Red Sea’s most photogenic island settings on a boat trip from Hurghada. Enjoy the shallow turquoise waters and beach scenery of Orange Bay, then discover the bright sand and clear sea around White Island when sea conditions allow. Take time to relax, swim and admire the vibrant marine scenery along the way.\n\nChild price (ages 6–12): €20. Babies aged 0–6: free."
+    "ro": "Explore two of the Red Sea’s most photogenic island settings on a boat trip from Hurghada. Enjoy the shallow turquoise waters and beach scenery of Orange Bay, then discover the bright sand and clear sea around White Island when sea conditions allow. Take time to relax, swim and admire the vibrant marine scenery along the way.\n\nChild price (ages 6–12): €20. Babies aged 0–6: free.",
+    "pl": "Odkryj dwie najbardziej fotogeniczne wyspy Morza Czerwonego podczas rejsu z Hurghady. Ciesz się płytką, turkusową wodą i plażowym klimatem Orange Bay, a następnie poznaj jasny piasek i krystaliczne morze wokół White Island, jeśli pozwolą na to warunki morskie. Znajdź czas na relaks, kąpiel i podziwianie bogatej przyrody morskiej po drodze.\n\nCena dla dziecka (6–12 lat): 20 €. Dzieci w wieku 0–6 lat: bezpłatnie."
   },
   "timeFrom": "08:00:00",
   "durationValue": 8,
@@ -23,25 +25,29 @@
       "en": "Orange Bay beach and photo spots",
       "fr": "Plage et spots photo d’Orange Bay",
       "ru": "Strand und Fotospots in Orange Bay",
-      "ro": "Orange Bay beach and photo spots"
+      "ro": "Orange Bay beach and photo spots",
+      "pl": "Plaża Orange Bay i punkty do zdjęć"
     },
     {
       "en": "White Island sandbank, subject to sea conditions",
       "fr": "Banc de sable de White Island, selon les conditions maritimes",
       "ru": "Sandbank White Island, abhängig von den Meeresbedingungen",
-      "ro": "White Island sandbank, subject to sea conditions"
+      "ro": "White Island sandbank, subject to sea conditions",
+      "pl": "Łacha piaskowa White Island (w zależności od warunków morskich)"
     },
     {
       "en": "Snorkeling around Red Sea reefs",
       "fr": "Snorkeling autour des récifs de la mer Rouge",
       "ru": "Schnorcheln an Riffen im Roten Meer",
-      "ro": "Snorkeling around Red Sea reefs"
+      "ro": "Snorkeling around Red Sea reefs",
+      "pl": "Snorkeling przy rafach Morza Czerwonego"
     },
     {
       "en": "Swimming and sunbathing",
       "fr": "Baignade et bain de soleil",
       "ru": "Schwimmen und Sonnenbaden",
-      "ro": "Swimming and sunbathing"
+      "ro": "Swimming and sunbathing",
+      "pl": "Kąpiel i opalanie"
     }
   ],
   "includes": [
@@ -49,25 +55,29 @@
       "en": "Round-trip hotel transfers",
       "fr": "Transferts aller-retour depuis l’hôtel",
       "ru": "Hin- und Rücktransfer vom Hotel",
-      "ro": "Round-trip hotel transfers"
+      "ro": "Round-trip hotel transfers",
+      "pl": "Transfery z i do hotelu"
     },
     {
       "en": "Boat trip and island visits",
       "fr": "Sortie en bateau et visites des îles",
       "ru": "Bootsfahrt und Inselbesuche",
-      "ro": "Boat trip and island visits"
+      "ro": "Boat trip and island visits",
+      "pl": "Rejs statkiem i wizyty na wyspach"
     },
     {
       "en": "Snorkeling equipment and life jacket",
       "fr": "Matériel de snorkeling et gilet de sauvetage",
       "ru": "Schnorchelausrüstung und Schwimmweste",
-      "ro": "Snorkeling equipment and life jacket"
+      "ro": "Snorkeling equipment and life jacket",
+      "pl": "Sprzęt do snorkelingu i kamizelka ratunkowa"
     },
     {
       "en": "Lunch and soft drinks on board",
       "fr": "Déjeuner et boissons sans alcool à bord",
       "ru": "Mittagessen und alkoholfreie Getränke an Bord",
-      "ro": "Lunch and soft drinks on board"
+      "ro": "Lunch and soft drinks on board",
+      "pl": "Lunch i napoje bezalkoholowe na pokładzie"
     }
   ],
   "excludes": [
@@ -75,13 +85,15 @@
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     },
     {
       "en": "Optional professional photography",
       "fr": "Photos professionnelles en option",
       "ru": "Optionale professionelle Fotos",
-      "ro": "Optional professional photography"
+      "ro": "Optional professional photography",
+      "pl": "Opcjonalna profesjonalna sesja zdjęciowa"
     }
   ],
   "whatToBring": [
@@ -89,19 +101,22 @@
       "en": "Swimwear and towel",
       "fr": "Maillot de bain et serviette",
       "ru": "Badekleidung und Handtuch",
-      "ro": "Swimwear and towel"
+      "ro": "Swimwear and towel",
+      "pl": "Strój kąpielowy i ręcznik"
     },
     {
       "en": "Sunscreen, hat and sunglasses",
       "fr": "Crème solaire, chapeau et lunettes de soleil",
       "ru": "Sonnenschutz, Hut und Sonnenbrille",
-      "ro": "Sunscreen, hat and sunglasses"
+      "ro": "Sunscreen, hat and sunglasses",
+      "pl": "Krem z filtrem, czapka i okulary przeciwsłoneczne"
     },
     {
       "en": "Waterproof bag and sandals",
       "fr": "Sac étanche et sandales",
       "ru": "Wasserdichte Tasche und Sandalen",
-      "ro": "Waterproof bag and sandals"
+      "ro": "Waterproof bag and sandals",
+      "pl": "Wodoodporna torba i sandały"
     }
   ],
   "availabilityDayNo": [

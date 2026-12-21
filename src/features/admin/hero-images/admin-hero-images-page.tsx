@@ -41,8 +41,8 @@ function getErrorText(error: unknown, fallback: string) {
 
 function createEmptyTranslations(): HeroImageTranslations {
   return {
-    title: { en: "", fr: "", ru: "" },
-    description: { en: "", fr: "", ru: "" },
+    title: { en: "", fr: "", ru: "", pl: "" },
+    description: { en: "", fr: "", ru: "", pl: "" },
   };
 }
 

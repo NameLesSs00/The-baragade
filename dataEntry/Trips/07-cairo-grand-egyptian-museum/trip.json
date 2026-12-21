@@ -5,13 +5,15 @@
     "en": "Cairo Day Trip – Grand Egyptian Museum",
     "fr": "Excursion au Caire – Grand Musée égyptien",
     "ru": "Tagesausflug nach Kairo – Grand Egyptian Museum",
-    "ro": "Cairo Day Trip – Grand Egyptian Museum"
+    "ro": "Cairo Day Trip – Grand Egyptian Museum",
+    "pl": "Wycieczka do Kairu – Wielkie Muzeum Egipskie"
   },
   "description": {
     "en": "Journey from Hurghada to the Cairo and Giza area and explore the Grand Egyptian Museum, a remarkable gateway to the history of ancient Egypt. Discover monumental statues, fascinating archaeological collections and the stories behind the pharaohs, including the treasures of Tutankhamun when the relevant galleries are accessible. A memorable cultural experience for travelers fascinated by Egypt’s heritage.\n\nChild price (ages 6–11): €60. Children under 6: €30.",
     "fr": "Partez de Hurghada vers la région du Caire et de Gizeh pour découvrir le Grand Musée égyptien, véritable porte d’entrée sur l’histoire de l’Égypte antique. Admirez des statues monumentales, de fascinantes collections archéologiques et l’histoire des pharaons, dont les trésors de Toutânkhamon lorsque les galeries concernées sont accessibles. Une expérience culturelle inoubliable pour les passionnés de patrimoine.\n\nTarif enfant (6–11 ans) : 60 €. Enfants de moins de 6 ans : 30 €.",
     "ru": "Reisen Sie von Hurghada in die Region Kairo und Gizeh und entdecken Sie das Grand Egyptian Museum, ein beeindruckendes Tor zur Geschichte des alten Ägypten. Bewundern Sie monumentale Statuen, faszinierende archäologische Sammlungen und die Geschichte der Pharaonen, darunter die Schätze Tutanchamuns, sofern die entsprechenden Galerien zugänglich sind. Ein besonderes Kulturerlebnis für alle, die Ägyptens Erbe entdecken möchten.\n\nKinderpreis (6–11 Jahre): 60 €. Kinder unter 6 Jahren: 30 €.",
-    "ro": "Journey from Hurghada to the Cairo and Giza area and explore the Grand Egyptian Museum, a remarkable gateway to the history of ancient Egypt. Discover monumental statues, fascinating archaeological collections and the stories behind the pharaohs, including the treasures of Tutankhamun when the relevant galleries are accessible. A memorable cultural experience for travelers fascinated by Egypt’s heritage.\n\nChild price (ages 6–11): €60. Children under 6: €30."
+    "ro": "Journey from Hurghada to the Cairo and Giza area and explore the Grand Egyptian Museum, a remarkable gateway to the history of ancient Egypt. Discover monumental statues, fascinating archaeological collections and the stories behind the pharaohs, including the treasures of Tutankhamun when the relevant galleries are accessible. A memorable cultural experience for travelers fascinated by Egypt’s heritage.\n\nChild price (ages 6–11): €60. Children under 6: €30.",
+    "pl": "Wyrusz z Hurghady do Kairu i Gizy, aby zwiedzić Wielkie Muzeum Egipskie — niezwykłą bramę do historii starożytnego Egiptu. Odkryj monumentalne posągi, fascynujące zbiory archeologiczne oraz historie faraonów, w tym skarby Tutanchamona (w zależności od dostępności odpowiednich galerii). Niezapomniana podróż kulturowa dla miłośników dziedzictwa Egiptu.\n\nCena dla dziecka (6–11 lat): 60 €. Dzieci poniżej 6 lat: 30 €."
   },
   "timeFrom": "02:00:00",
   "durationValue": 20,
@@ -23,25 +25,29 @@
       "en": "Visit the Grand Egyptian Museum in Giza",
       "fr": "Visite du Grand Musée égyptien à Gizeh",
       "ru": "Besuch des Grand Egyptian Museum in Gizeh",
-      "ro": "Visit the Grand Egyptian Museum in Giza"
+      "ro": "Visit the Grand Egyptian Museum in Giza",
+      "pl": "Wizyta w Wielkim Muzeum Egipskim w Gizie"
     },
     {
       "en": "Ancient Egyptian statues and artifacts",
       "fr": "Statues et objets de l’Égypte antique",
       "ru": "Altägyptische Statuen und Artefakte",
-      "ro": "Ancient Egyptian statues and artifacts"
+      "ro": "Ancient Egyptian statues and artifacts",
+      "pl": "Starożytne egipskie posągi i artefakty"
     },
     {
       "en": "Discover the history of the pharaohs",
       "fr": "Découverte de l’histoire des pharaons",
       "ru": "Entdecken Sie die Geschichte der Pharaonen",
-      "ro": "Discover the history of the pharaohs"
+      "ro": "Discover the history of the pharaohs",
+      "pl": "Odkrywanie historii faraonów"
     },
     {
       "en": "Tutankhamun collections, subject to gallery access",
       "fr": "Collections de Toutânkhamon, selon l’accès aux galeries",
       "ru": "Tutanchamun-Sammlungen, je nach Galeriezugang",
-      "ro": "Tutankhamun collections, subject to gallery access"
+      "ro": "Tutankhamun collections, subject to gallery access",
+      "pl": "Kolekcje Tutanchamona (w zależności od dostępności galerii)"
     }
   ],
   "includes": [
@@ -49,25 +55,29 @@
       "en": "Round-trip transportation from Hurghada",
       "fr": "Transport aller-retour depuis Hurghada",
       "ru": "Hin- und Rückfahrt ab Hurghada",
-      "ro": "Round-trip transportation from Hurghada"
+      "ro": "Round-trip transportation from Hurghada",
+      "pl": "Transport w obie strony z Hurghady"
     },
     {
       "en": "Grand Egyptian Museum admission",
       "fr": "Billet d’entrée au Grand Musée égyptien",
       "ru": "Eintritt in das Grand Egyptian Museum",
-      "ro": "Grand Egyptian Museum admission"
+      "ro": "Grand Egyptian Museum admission",
+      "pl": "Bilet wstępu do Wielkiego Muzeum Egipskiego"
     },
     {
       "en": "Professional tour guide",
       "fr": "Guide touristique professionnel",
       "ru": "Professioneller Reiseleiter",
-      "ro": "Professional tour guide"
+      "ro": "Professional tour guide",
+      "pl": "Profesjonalny przewodnik"
     },
     {
       "en": "Lunch",
       "fr": "Déjeuner",
       "ru": "Mittagessen",
-      "ro": "Lunch"
+      "ro": "Lunch",
+      "pl": "Lunch"
     }
   ],
   "excludes": [
@@ -75,19 +85,22 @@
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     },
     {
       "en": "Optional activities and tickets outside the confirmed itinerary",
       "fr": "Activités et billets en option hors programme confirmé",
       "ru": "Optionale Aktivitäten und Eintrittskarten außerhalb des bestätigten Programms",
-      "ro": "Optional activities and tickets outside the confirmed itinerary"
+      "ro": "Optional activities and tickets outside the confirmed itinerary",
+      "pl": "Opcjonalne atrakcje i bilety spoza potwierdzonego programu"
     },
     {
       "en": "Drinks not included with the meal",
       "fr": "Boissons non comprises dans le repas",
       "ru": "Nicht im Essen enthaltene Getränke",
-      "ro": "Drinks not included with the meal"
+      "ro": "Drinks not included with the meal",
+      "pl": "Napoje niewliczone w posiłek"
     }
   ],
   "whatToBring": [
@@ -95,25 +108,29 @@
       "en": "Passport or valid travel ID as required",
       "fr": "Passeport ou document de voyage valide selon les exigences",
       "ru": "Reisepass oder gültiges Reisedokument nach Vorgabe",
-      "ro": "Passport or valid travel ID as required"
+      "ro": "Passport or valid travel ID as required",
+      "pl": "Paszport lub ważny dokument podróży"
     },
     {
       "en": "Comfortable walking shoes",
       "fr": "Chaussures de marche confortables",
       "ru": "Bequeme Schuhe zum Gehen",
-      "ro": "Comfortable walking shoes"
+      "ro": "Comfortable walking shoes",
+      "pl": "Wygodne buty do chodzenia"
     },
     {
       "en": "Water, snacks and sunscreen",
       "fr": "Eau, encas et crème solaire",
       "ru": "Wasser, Snacks und Sonnenschutz",
-      "ro": "Water, snacks and sunscreen"
+      "ro": "Water, snacks and sunscreen",
+      "pl": "Woda, przekąski i krem z filtrem"
     },
     {
       "en": "Light jacket for the journey",
       "fr": "Veste légère pour le trajet",
       "ru": "Leichte Jacke für die Fahrt",
-      "ro": "Light jacket for the journey"
+      "ro": "Light jacket for the journey",
+      "pl": "Lekka kurtka na drogę"
     }
   ],
   "availabilityDayNo": [

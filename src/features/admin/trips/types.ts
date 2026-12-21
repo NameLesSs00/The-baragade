@@ -11,6 +11,7 @@ export type LocalizedText = {
   en: string;
   fr: string;
   ru: string;
+  pl?: string;
   ro?: string;
 };
 

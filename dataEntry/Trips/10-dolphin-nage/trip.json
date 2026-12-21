@@ -5,13 +5,15 @@
     "en": "Swimming with Dolphins in Hurghada",
     "fr": "Nage avec les dauphins à Hurghada",
     "ru": "Schwimmen mit Delfinen in Hurghada",
-    "ro": "Swimming with Dolphins in Hurghada"
+    "ro": "Swimming with Dolphins in Hurghada",
+    "pl": "Pływanie z delfinami w Hurghadzie"
   },
   "description": {
     "en": "Enjoy a memorable dolphin encounter during your Red Sea holiday. This supervised swimming experience offers eligible participants the opportunity to meet dolphins in the water under the guidance of trained staff. Participation depends on age, swimming ability and the operator’s safety and animal-welfare rules.",
     "fr": "Vivez une rencontre mémorable avec les dauphins pendant vos vacances en mer Rouge. Cette expérience de nage encadrée permet aux participants autorisés de rencontrer les dauphins dans l’eau sous la supervision de personnel qualifié. La participation dépend de l’âge, de l’aisance aquatique et des règles de sécurité et de bien-être animal du prestataire.",
     "ru": "Erleben Sie während Ihres Urlaubs am Roten Meer eine besondere Begegnung mit Delfinen. Bei diesem betreuten Schwimmerlebnis können geeignete Teilnehmer unter Anleitung geschulter Mitarbeiter Delfinen im Wasser begegnen. Die Teilnahme richtet sich nach Alter, Schwimmfähigkeit sowie den Sicherheits- und Tierschutzregeln des Veranstalters.",
-    "ro": "Enjoy a memorable dolphin encounter during your Red Sea holiday. This supervised swimming experience offers eligible participants the opportunity to meet dolphins in the water under the guidance of trained staff. Participation depends on age, swimming ability and the operator’s safety and animal-welfare rules."
+    "ro": "Enjoy a memorable dolphin encounter during your Red Sea holiday. This supervised swimming experience offers eligible participants the opportunity to meet dolphins in the water under the guidance of trained staff. Participation depends on age, swimming ability and the operator’s safety and animal-welfare rules.",
+    "pl": "Przeżyj niezapomniane spotkanie z delfinami podczas wakacji nad Morzem Czerwonym. Ta nadzorowana sesja pływania daje uprawnionym uczestnikom okazję do spotkania delfinów w wodzie pod opieką wykwalifikowanego personelu. Udział zależy od wieku, umiejętności pływania oraz zasad bezpieczeństwa i dobrostanu zwierząt."
   },
   "timeFrom": "10:00:00",
   "durationValue": 2,
@@ -23,19 +25,22 @@
       "en": "Supervised dolphin swimming session",
       "fr": "Séance de nage encadrée avec les dauphins",
       "ru": "Betreute Schwimmeinheit mit Delfinen",
-      "ro": "Supervised dolphin swimming session"
+      "ro": "Supervised dolphin swimming session",
+      "pl": "Nadzorowana sesja pływania z delfinami"
     },
     {
       "en": "Guidance from trained staff",
       "fr": "Encadrement par du personnel qualifié",
       "ru": "Anleitung durch geschultes Personal",
-      "ro": "Guidance from trained staff"
+      "ro": "Guidance from trained staff",
+      "pl": "Opieka wykwalifikowanego personelu"
     },
     {
       "en": "Memorable marine-animal encounter",
       "fr": "Rencontre mémorable avec des animaux marins",
       "ru": "Besondere Begegnung mit Meerestieren",
-      "ro": "Memorable marine-animal encounter"
+      "ro": "Memorable marine-animal encounter",
+      "pl": "Niezapomniane spotkanie ze zwierzętami morskimi"
     }
   ],
   "includes": [
@@ -43,19 +48,22 @@
       "en": "Round-trip hotel transfers",
       "fr": "Transferts aller-retour depuis l’hôtel",
       "ru": "Hin- und Rücktransfer vom Hotel",
-      "ro": "Round-trip hotel transfers"
+      "ro": "Round-trip hotel transfers",
+      "pl": "Transfery z i do hotelu"
     },
     {
       "en": "Booked dolphin swimming session",
       "fr": "Séance de nage réservée avec les dauphins",
       "ru": "Gebuchte Schwimmeinheit mit Delfinen",
-      "ro": "Booked dolphin swimming session"
+      "ro": "Booked dolphin swimming session",
+      "pl": "Zarezerwowana sesja pływania z delfinami"
     },
     {
       "en": "Staff guidance and safety instructions",
       "fr": "Encadrement et consignes de sécurité",
       "ru": "Betreuung und Sicherheitshinweise",
-      "ro": "Staff guidance and safety instructions"
+      "ro": "Staff guidance and safety instructions",
+      "pl": "Opieka personelu i instruktaż bezpieczeństwa"
     }
   ],
   "excludes": [
@@ -63,19 +71,22 @@
       "en": "Professional photos and videos",
       "fr": "Photos et vidéos professionnelles",
       "ru": "Professionelle Fotos und Videos",
-      "ro": "Professional photos and videos"
+      "ro": "Professional photos and videos",
+      "pl": "Profesjonalne zdjęcia i filmy"
     },
     {
       "en": "Spectator tickets and extra interaction time",
       "fr": "Billets accompagnateurs et temps d’interaction supplémentaire",
       "ru": "Zuschauertickets und zusätzliche Interaktionszeit",
-      "ro": "Spectator tickets and extra interaction time"
+      "ro": "Spectator tickets and extra interaction time",
+      "pl": "Bilety dla obserwatorów i dodatkowy czas w wodzie"
     },
     {
       "en": "Personal expenses and tips",
       "fr": "Dépenses personnelles et pourboires",
       "ru": "Persönliche Ausgaben und Trinkgelder",
-      "ro": "Personal expenses and tips"
+      "ro": "Personal expenses and tips",
+      "pl": "Wydatki osobiste i napiwki"
     }
   ],
   "whatToBring": [
@@ -83,19 +94,22 @@
       "en": "Swimwear and towel",
       "fr": "Maillot de bain et serviette",
       "ru": "Badekleidung und Handtuch",
-      "ro": "Swimwear and towel"
+      "ro": "Swimwear and towel",
+      "pl": "Strój kąpielowy i ręcznik"
     },
     {
       "en": "Change of clothes",
       "fr": "Vêtements de rechange",
       "ru": "Wechselkleidung",
-      "ro": "Change of clothes"
+      "ro": "Change of clothes",
+      "pl": "Ubranie na zmianę"
     },
     {
       "en": "Water and required personal documents",
       "fr": "Eau et documents personnels requis",
       "ru": "Wasser und erforderliche persönliche Dokumente",
-      "ro": "Water and required personal documents"
+      "ro": "Water and required personal documents",
+      "pl": "Woda i wymagane dokumenty osobiste"
     }
   ],
   "availabilityDayNo": [

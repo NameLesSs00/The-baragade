@@ -17,6 +17,7 @@ export type FaqTranslations = {
   en: string;
   fr: string;
   ru: string;
+  pl?: string;
   ro?: string;
 };
 

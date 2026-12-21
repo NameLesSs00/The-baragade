@@ -19,9 +19,11 @@ function buildDestinationFormData(values: DestinationFormValues) {
   const englishName = (values.names?.en || values.name || "").trim();
   const frenchName = (values.names?.fr || englishName).trim();
   const germanName = (values.names?.ru || englishName).trim();
+  const polishName = (values.names?.pl || englishName).trim();
   formData.append("Name.En", englishName);
   formData.append("Name.Fr", frenchName);
   formData.append("Name.Ru", germanName);
+  formData.append("Name.Pl", polishName);
   formData.append("Name.Ro", englishName);
   formData.append("IsFeatured", String(values.isFeatured));
 

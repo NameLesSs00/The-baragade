@@ -59,6 +59,7 @@ export function useDestinationTranslationsQuery(id: number | null) {
           en: "",
           fr: "",
           ru: "",
+          pl: "",
           ro: "",
         },
       );

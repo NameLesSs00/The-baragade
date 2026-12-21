@@ -2,7 +2,7 @@ export const locales = [
   "en",
   "fr",
   "de",
-  // "pl",
+  "pl",
 ] as const;
 
 export type AppLocale = (typeof locales)[number];
@@ -10,7 +10,7 @@ export type AppLocale = (typeof locales)[number];
 export const defaultLocale: AppLocale = "en";
 
 // Only the language codes the API actually accepts
-export const apiLanguages = ["en", "fr", "ru", "ro"] as const;
+export const apiLanguages = ["en", "fr", "ru", "ro", "pl"] as const;
 
 export type ApiLanguage = (typeof apiLanguages)[number];
 
@@ -18,7 +18,7 @@ export const apiLanguageByLocale: Record<AppLocale, ApiLanguage> = {
   en: "en",
   fr: "fr",
   de: "ru", // API doesn't support "de"; use its agreed fallback
-  // pl: "ro", // API doesn't support "pl"; "ro" is the agreed fallback
+  pl: "pl",
 };
 
 export function isAppLocale(locale: string): locale is AppLocale {

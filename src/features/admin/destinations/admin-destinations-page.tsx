@@ -389,10 +389,16 @@ function DestinationFormFields({
   const translationsQuery = useDestinationTranslationsQuery(
     isEdit && destination ? destination.id : null,
   );
-  const [names, setNames] = useState<{ en: string; fr: string; ru: string }>({
+  const [names, setNames] = useState<{
+    en: string;
+    fr: string;
+    ru: string;
+    pl: string;
+  }>({
     en: initialName,
     fr: "",
     ru: "",
+    pl: "",
   });
   const [isFeatured, setIsFeatured] = useState(
     destination?.isFeatured ?? false,
@@ -407,6 +413,7 @@ function DestinationFormFields({
         en: translationsQuery.data.en || initialName,
         fr: translationsQuery.data.fr || "",
         ru: translationsQuery.data.ru || "",
+        pl: translationsQuery.data.pl || "",
       });
     }
   }, [translationsQuery.data, initialName]);

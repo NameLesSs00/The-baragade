@@ -32,6 +32,7 @@ const OG_LOCALE_BY_APP_LOCALE: Record<AppLocale, string> = {
   en: "en_US",
   fr: "fr_FR",
   de: "de_DE",
+  pl: "pl_PL",
 };
 
 export function resolveOgImageUrl(image?: string | null) {

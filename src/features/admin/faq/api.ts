@@ -45,13 +45,14 @@ export async function getFaqQuestionById(id: number, language: FaqLanguage) {
 function mirrorTranslations(val: FaqTranslations | string): FaqTranslations {
   if (typeof val === "string") {
     const t = val.trim();
-    return { en: t, fr: t, ru: t, ro: t };
+    return { en: t, fr: t, ru: t, pl: t, ro: t };
   }
   const en = (val.en || "").trim();
   return {
     en,
     fr: (val.fr || en).trim(),
     ru: (val.ru || en).trim(),
+    pl: (val.pl || en).trim(),
     ro: en,
   };
 }
