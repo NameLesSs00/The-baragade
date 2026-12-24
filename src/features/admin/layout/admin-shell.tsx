@@ -35,6 +35,12 @@ const authRoutes = new Set([
   "/admin/reset-password",
 ]);
 
+const superAdminRoutes = new Set(["/admin/admins", "/admin/users"]);
+
+function isSuperAdminRole(role?: string) {
+  return role?.trim().toLowerCase() === "superadmin";
+}
+
 const navItems = [
   {
     href: "/admin/dashboard",
@@ -186,6 +192,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     notFound();
   }
 
+  if (superAdminRoutes.has(pathname) && !isSuperAdminRole(session.role)) {
+    notFound();
+  }
+
   return (
     <div className="flex min-h-screen flex-1 bg-[#FAFAFA]">
       <aside className="hidden w-[280px] shrink-0 border-r border-black/5 bg-white px-5 py-6 lg:flex lg:flex-col">
@@ -302,7 +312,9 @@ function AdminSidebar({
       </div>
 
       <nav className="mt-8 flex flex-1 flex-col gap-2" aria-label="Admin">
-        {navItems.map((item) => {
+        {navItems
+          .filter((item) => !superAdminRoutes.has(item.href) || isSuperAdminRole(role))
+          .map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href;
 
