@@ -1,0 +1,132 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 7,
+  "name": {
+    "en": "Scuba Diving Experience in the Red Sea",
+    "fr": "Expérience de plongée sous-marine en mer Rouge",
+    "ru": "Taucherlebnis im Roten Meer ab Hurghada",
+    "pl": "Nurkowanie w Morzu Czerwonym z Hurghady",
+    "ro": "Scuba Diving Experience in the Red Sea"
+  },
+  "description": {
+    "en": "Discover the vibrant underwater world of the Red Sea on a guided scuba diving experience from Hurghada. Cruise out by boat to colorful coral reefs teeming with tropical fish and enjoy a full safety briefing with experienced instructors before descending beneath the surface. Ideal for both beginners trying scuba diving for the first time and divers looking to explore Egypt’s famous reefs.\n\nPrice: €35. Child and infant rates are not separately listed; please confirm eligibility before booking.",
+    "fr": "Découvrez la richesse sous-marine de la mer Rouge lors d’une sortie de plongée guidée au départ de Hurghada. Rejoignez en bateau des récifs coralliens colorés peuplés de poissons tropicaux et bénéficiez d’un briefing complet avec des moniteurs expérimentés avant de plonger. Idéal aussi bien pour une première immersion que pour les plongeurs souhaitant explorer les célèbres récifs égyptiens.\n\nTarif : 35 €. Les tarifs enfant et bébé ne sont pas précisés séparément ; veuillez confirmer l’éligibilité avant de réserver.",
+    "ru": "Entdecken Sie die farbenfrohe Unterwasserwelt des Roten Meeres bei einem geführten Taucherlebnis ab Hurghada. Fahren Sie mit dem Boot zu lebendigen Korallenriffen voller tropischer Fische und erhalten Sie vor dem Abtauchen eine ausführliche Einweisung durch erfahrene Tauchlehrer. Ideal für Einsteiger und Taucher, die die berühmten Riffe Ägyptens erkunden möchten.\n\nPreis: 35 €. Kinder- und Babytarife sind nicht gesondert angegeben; bitte prüfen Sie die Teilnahmevoraussetzungen vor der Buchung.",
+    "pl": "Odkryj kolorowy podwodny świat Morza Czerwonego podczas nurkowania z przewodnikiem z Hurghady. Wypłyń łodzią na tętniące życiem rafy koralowe pełne tropikalnych ryb i przejdź pełny instruktaż bezpieczeństwa z doświadczonymi instruktorami przed zejściem pod wodę. Świetny wybór zarówno dla początkujących, jak i osób chcących poznać słynne egipskie rafy.\n\nCena: 35 €. Stawki dla dzieci i niemowląt nie są podane osobno; prosimy o potwierdzenie warunków udziału przed rezerwacją.",
+    "ro": "Discover the vibrant underwater world of the Red Sea on a guided scuba diving experience from Hurghada. Cruise out by boat to colorful coral reefs teeming with tropical fish and enjoy a full safety briefing with experienced instructors before descending beneath the surface. Ideal for both beginners trying scuba diving for the first time and divers looking to explore Egypt’s famous reefs.\n\nPrice: €35. Child and infant rates are not separately listed; please confirm eligibility before booking."
+  },
+  "timeFrom": "08:00:00",
+  "durationValue": 7,
+  "durationType": 0,
+  "adultPrice": 35,
+  "childPrice": 35,
+  "highlights": [
+    {
+      "en": "Guided scuba diving on Red Sea coral reefs",
+      "fr": "Plongée guidée sur les récifs coralliens de la mer Rouge",
+      "ru": "Geführtes Tauchen an Korallenriffen im Roten Meer",
+      "pl": "Nurkowanie z przewodnikiem przy rafach Morza Czerwonego",
+      "ro": "Guided scuba diving on Red Sea coral reefs"
+    },
+    {
+      "en": "Colorful marine life and clear visibility",
+      "fr": "Vie marine colorée et excellente visibilité",
+      "ru": "Farbenfrohe Meereswelt und klare Sicht",
+      "pl": "Bogate życie morskie i świetna widoczność",
+      "ro": "Colorful marine life and clear visibility"
+    },
+    {
+      "en": "Safety briefing with certified instructors",
+      "fr": "Briefing de sécurité avec des moniteurs certifiés",
+      "ru": "Sicherheitseinweisung durch zertifizierte Tauchlehrer",
+      "pl": "Instruktaż bezpieczeństwa z certyfikowanymi instruktorami",
+      "ro": "Safety briefing with certified instructors"
+    },
+    {
+      "en": "Scenic boat cruise along the Hurghada coast",
+      "fr": "Croisière panoramique le long de la côte de Hurghada",
+      "ru": "Malerische Bootsfahrt entlang der Küste von Hurghada",
+      "pl": "Malowniczy rejs wzdłuż wybrzeża Hurghady",
+      "ro": "Scenic boat cruise along the Hurghada coast"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel à Hurghada",
+      "ru": "Hin- und Rücktransfer vom Hotel in Hurghada",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Boat trip to the dive sites",
+      "fr": "Sortie en bateau vers les sites de plongée",
+      "ru": "Bootsfahrt zu den Tauchplätzen",
+      "pl": "Rejs łodzią na miejsca nurkowe",
+      "ro": "Boat trip to the dive sites"
+    },
+    {
+      "en": "Scuba diving equipment and safety briefing",
+      "fr": "Équipement de plongée et briefing de sécurité",
+      "ru": "Tauchausrüstung und Sicherheitseinweisung",
+      "pl": "Sprzęt do nurkowania i instruktaż bezpieczeństwa",
+      "ro": "Scuba diving equipment and safety briefing"
+    },
+    {
+      "en": "Instructor guidance during the dive",
+      "fr": "Accompagnement par un moniteur pendant la plongée",
+      "ru": "Begleitung durch einen Tauchlehrer",
+      "pl": "Opieka instruktora podczas nurkowania",
+      "ro": "Instructor guidance during the dive"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional underwater photos and videos",
+      "fr": "Photos et vidéos sous-marines en option",
+      "ru": "Optionale Unterwasserfotos und -videos",
+      "pl": "Opcjonalne zdjęcia i filmy podwodne",
+      "ro": "Optional underwater photos and videos"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen, sunglasses and hat",
+      "fr": "Crème solaire, lunettes de soleil et chapeau",
+      "ru": "Sonnenschutz, Sonnenbrille und Hut",
+      "pl": "Krem z filtrem, okulary przeciwsłoneczne i czapka",
+      "ro": "Sunscreen, sunglasses and hat"
+    },
+    {
+      "en": "Change of dry clothes",
+      "fr": "Vêtements secs de rechange",
+      "ru": "Trockene Wechselkleidung",
+      "pl": "Suche ubranie na zmianę",
+      "ro": "Change of dry clothes"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 19
+}

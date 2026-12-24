@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 16,
+  "name": {
+    "en": "Hurghada Water Sports Combo Package",
+    "fr": "Combo sports nautiques à Hurghada",
+    "ru": "Wassersport-Kombipaket in Hurghada",
+    "pl": "Pakiet sportów wodnych Combo w Hurghadzie",
+    "ro": "Hurghada Water Sports Combo Package"
+  },
+  "description": {
+    "en": "Pack even more adrenaline into your Red Sea holiday with our Hurghada Water Sports Combo. Combine exciting water rides such as parasailing, banana boat and sofa boat into one action-filled session on the sparkling coast of Hurghada.\n\nPrice: €30 per adult. Child price: €30. Children under 6 and infants are not permitted.",
+    "fr": "Faites le plein de sensations fortes grâce à notre Combo Sports Nautiques à Hurghada. Regroupez plusieurs activités phares comme le parachute ascensionnel, la banane et la bouée canapé lors d’une session dynamique au bord de la mer Rouge.\n\nTarif : 30 € par adulte. Tarif enfant : 30 €. Interdit aux enfants de moins de 6 ans et aux bébés.",
+    "ru": "Holen Sie sich noch mehr Adrenalin in Ihrem Urlaub am Roten Meer mit unserem Wassersport-Kombipaket in Hurghada. Verbinden Sie actionreiche Highlights wie Parasailing, Bananenboot und Sofa-Ride in einer Tour.\n\nPreis: 30 € pro Erwachsenem. Kinderpreis: 30 €. Nicht erlaubt für Kinder unter 6 Jahren und Babys.",
+    "pl": "Wzbogać swoje wakacje nad Morzem Czerwonym o pakiet sportów wodnych Combo w Hurghadzie. Połącz emocjonujące atrakcje — takie jak parasailing, banan i dmuchana kanapa — w jedną pełną adrenaliny sesję na wybrzeżu Hurghady.\n\nCena: 30 € za osobę dorosłą. Cena dla dziecka: 30 €. Zabronione dla dzieci poniżej 6 lat i niemowląt.",
+    "ro": "Pack even more adrenaline into your Red Sea holiday with our Hurghada Water Sports Combo. Combine exciting water rides such as parasailing, banana boat and sofa boat into one action-filled session on the sparkling coast of Hurghada.\n\nPrice: €30 per adult. Child price: €30. Children under 6 and infants are not permitted."
+  },
+  "timeFrom": "10:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 30,
+  "childPrice": 30,
+  "highlights": [
+    {
+      "en": "Multiple Red Sea water sports in one combo",
+      "fr": "Plusieurs sports nautiques dans une seule offre",
+      "ru": "Mehrere Wassersportarten in einem Paket",
+      "pl": "Kilka sportów wodnych w jednym pakiecie",
+      "ro": "Multiple Red Sea water sports in one combo"
+    },
+    {
+      "en": "High-energy fun with crew supervision",
+      "fr": "Sensations garanties avec équipage",
+      "ru": "Actionreicher Spaß mit Betreuung",
+      "pl": "Duża dawka emocji pod opieką załogi",
+      "ro": "High-energy fun with crew supervision"
+    },
+    {
+      "en": "Stunning coastal views from the water",
+      "fr": "Magnifiques vues sur le littoral",
+      "ru": "Tolle Küstenblicke vom Wasser aus",
+      "pl": "Piękne widoki wybrzeża od strony morza",
+      "ro": "Stunning coastal views from the water"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Confirmed water activities combo session",
+      "fr": "Session combo d’activités nautiques",
+      "ru": "Bestätigtes Wassersport-Kombipaket",
+      "pl": "Potwierdzony pakiet atrakcji wodnych",
+      "ro": "Confirmed water activities combo session"
+    },
+    {
+      "en": "Life jacket, harness and safety briefing",
+      "fr": "Gilet, harnais et briefing de sécurité",
+      "ru": "Schwimmweste, Gurtzeug und Einweisung",
+      "pl": "Kamizelka, uprząż i instruktaż bezpieczeństwa",
+      "ro": "Life jacket, harness and safety briefing"
+    },
+    {
+      "en": "Boat transport and crew assistance",
+      "fr": "Transport en bateau et assistance équipage",
+      "ru": "Bootstransfer und Crew-Betreuung",
+      "pl": "Transport łodzią i opieka załogi",
+      "ro": "Boat transport and crew assistance"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Optional professional photos and videos",
+      "fr": "Photos et vidéos professionnelles en option",
+      "ru": "Optionale professionelle Fotos und Videos",
+      "pl": "Opcjonalne profesjonalne zdjęcia i filmy",
+      "ro": "Optional professional photos and videos"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen and secure bag",
+      "fr": "Crème solaire et sac fermé",
+      "ru": "Sonnenschutz und sichere Tasche",
+      "pl": "Krem z filtrem i bezpieczna torba",
+      "ro": "Sunscreen and secure bag"
+    },
+    {
+      "en": "Change of dry clothes",
+      "fr": "Vêtements secs de rechange",
+      "ru": "Trockene Wechselkleidung",
+      "pl": "Suche ubranie na zmianę",
+      "ro": "Change of dry clothes"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 27
+}

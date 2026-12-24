@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 4,
+  "name": {
+    "en": "Free Quad Riding Experience in Hurghada",
+    "fr": "Sortie Free Quad dans le désert de Hurghada",
+    "ru": "Freie Quad-Tour in der Wüste von Hurghada",
+    "pl": "Swobodna jazda quadem (Free Quad) w Hurghadzie",
+    "ro": "Free Quad Riding Experience in Hurghada"
+  },
+  "description": {
+    "en": "Enjoy more freedom on the open trails of Hurghada’s Eastern Desert with our Free Quad experience. Designed for confident riders looking for an energetic off-road ride across desert plains and mountain tracks with full safety gear and briefing.\n\nPrice: €55 per adult. Children under 16 and infants are not permitted.",
+    "fr": "Profitez d’une plus grande liberté sur les pistes du désert oriental de Hurghada avec notre formule Free Quad. Pensée pour les conducteurs à l’aise recherchant une sortie dynamique à travers les plaines et pistes montagneuses.\n\nTarif : 55 € par adulte. Interdit aux moins de 16 ans et aux bébés.",
+    "ru": "Genießen Sie mehr Freiheit auf den offenen Pisten der östlichen Wüste bei Hurghada mit unserem Free-Quad-Erlebnis. Ideal für geübte Fahrer, die eine dynamische Offroad-Tour durch Wüstenebenen und Bergpfade suchen.\n\nPreis: 55 € pro Erwachsenem. Nicht erlaubt für Personen unter 16 Jahren und Babys.",
+    "pl": "Poczuj większą swobodę na otwartych trasach Pustyni Wschodniej pod Hurghadą podczas wyprawy Free Quad. Stworzona dla pewnych siebie kierowców szukających dynamicznej jazdy po pustynnych równinach i górskich szlakach.\n\nCena: 55 € za osobę dorosłą. Zabronione dla osób poniżej 16 lat i niemowląt.",
+    "ro": "Enjoy more freedom on the open trails of Hurghada’s Eastern Desert with our Free Quad experience. Designed for confident riders looking for an energetic off-road ride across desert plains and mountain tracks with full safety gear and briefing.\n\nPrice: €55 per adult. Children under 16 and infants are not permitted."
+  },
+  "timeFrom": "09:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 55,
+  "childPrice": 55,
+  "highlights": [
+    {
+      "en": "Extended freedom on desert quad trails",
+      "fr": "Liberté accrue sur les pistes du désert",
+      "ru": "Mehr Freiheit auf den Wüstenpisten",
+      "pl": "Większa swoboda na pustynnych trasach quadem",
+      "ro": "Extended freedom on desert quad trails"
+    },
+    {
+      "en": "Rugged mountain and open desert landscapes",
+      "fr": "Paysages montagneux et vastes étendues",
+      "ru": "Raue Berge und weite Wüstenlandschaften",
+      "pl": "Surowe góry i otwarte przestrzenie pustyni",
+      "ro": "Rugged mountain and open desert landscapes"
+    },
+    {
+      "en": "Safety briefing and helmet included",
+      "fr": "Briefing de sécurité et casque inclus",
+      "ru": "Sicherheitseinweisung und Helm inklusive",
+      "pl": "Instruktaż bezpieczeństwa i kask w cenie",
+      "ro": "Safety briefing and helmet included"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Quad bike session and safety briefing",
+      "fr": "Session quad et briefing de sécurité",
+      "ru": "Quad-Session und Sicherheitseinweisung",
+      "pl": "Sesja jazdy quadem i instruktaż",
+      "ro": "Quad bike session and safety briefing"
+    },
+    {
+      "en": "Protective helmet",
+      "fr": "Casque de protection",
+      "ru": "Schutzhelm",
+      "pl": "Kask ochronny",
+      "ro": "Protective helmet"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Scarf, goggles and optional photos",
+      "fr": "Chèche, lunettes et photos en option",
+      "ru": "Tuch, Schutzbrille und optionale Fotos",
+      "pl": "Chusta, gogle i opcjonalne zdjęcia",
+      "ro": "Scarf, goggles and optional photos"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Closed-toe shoes and comfortable clothes",
+      "fr": "Chaussures fermées et tenue confortable",
+      "ru": "Geschlossene Schuhe und bequeme Kleidung",
+      "pl": "Pełne buty i wygodne ubranie",
+      "ro": "Closed-toe shoes and comfortable clothes"
+    },
+    {
+      "en": "Scarf and protective sunglasses",
+      "fr": "Chèche et lunettes de soleil",
+      "ru": "Tuch und Schutzbrille",
+      "pl": "Chusta i okulary przeciwsłoneczne",
+      "ro": "Scarf and protective sunglasses"
+    },
+    {
+      "en": "Water bottle and sunscreen",
+      "fr": "Bouteille d’eau et crème solaire",
+      "ru": "Wasserflasche und Sonnenschutz",
+      "pl": "Butelka wody i krem z filtrem",
+      "ro": "Water bottle and sunscreen"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 30
+}

@@ -1,0 +1,111 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 5,
+  "name": {
+    "en": "Go-Karting Racing Experience in Hurghada",
+    "fr": "Session de karting à Hurghada",
+    "ru": "Go-Kart-Erlebnis in Hurghada",
+    "pl": "Wyścigi gokartowe (Karting) w Hurghadzie",
+    "ro": "Go-Karting Racing Experience in Hurghada"
+  },
+  "description": {
+    "en": "Put your driving skills to the test on an outdoor go-karting track in Hurghada. Challenge friends or family in a fast-paced racing session complete with helmets and safety briefing — a fun break from the beach and desert.\n\nPrice: €30 per adult. Child price: €30. Children under 16 and infants are not permitted.",
+    "fr": "Testez vos talents de pilote sur un circuit de karting en plein air à Hurghada. Défiez vos amis ou votre famille lors d’une session dynamique avec casques et briefing de sécurité — une pause ludique entre plage et désert.\n\nTarif : 30 € par adulte. Tarif enfant : 30 €. Interdit aux moins de 16 ans et aux bébés.",
+    "ru": "Testen Sie Ihr Fahrkönnen auf einer Outdoor-Kartbahn in Hurghada. Fordern Sie Freunde oder Familie bei einer rasanten Session inklusive Helmen und Sicherheitseinweisung heraus – die perfekte Abwechslung zu Strand und Wüste.\n\nPreis: 30 € pro Erwachsenem. Kinderpreis: 30 €. Nicht erlaubt für Personen unter 16 Jahren und Babys.",
+    "pl": "Sprawdź swoje umiejętności za kierownicą na otwartym torze gokartowym w Hurghadzie. Zmierz się ze znajomymi lub rodziną podczas emocjonującej sesji z kaskami i instruktażem bezpieczeństwa — świetna odmiana od plaży i pustyni.\n\nCena: 30 € za osobę dorosłą. Cena dla dziecka: 30 €. Zabronione dla osób poniżej 16 lat i niemowląt.",
+    "ro": "Put your driving skills to the test on an outdoor go-karting track in Hurghada. Challenge friends or family in a fast-paced racing session complete with helmets and safety briefing — a fun break from the beach and desert.\n\nPrice: €30 per adult. Child price: €30. Children under 16 and infants are not permitted."
+  },
+  "timeFrom": "15:00:00",
+  "durationValue": 2,
+  "durationType": 0,
+  "adultPrice": 30,
+  "childPrice": 30,
+  "highlights": [
+    {
+      "en": "Thrilling go-karting track session",
+      "fr": "Session palpitante sur circuit de karting",
+      "ru": "Aufregende Session auf der Kartbahn",
+      "pl": "Emocjonująca sesja na torze gokartowym",
+      "ro": "Thrilling go-karting track session"
+    },
+    {
+      "en": "Friendly race competition for groups",
+      "fr": "Compétition conviviale entre amis",
+      "ru": "Freundschaftlicher Wettkampf für Gruppen",
+      "pl": "Przyjazna rywalizacja dla grup",
+      "ro": "Friendly race competition for groups"
+    },
+    {
+      "en": "Safety briefing and helmet provided",
+      "fr": "Briefing de sécurité et casque fournis",
+      "ru": "Sicherheitseinweisung und Helm inklusive",
+      "pl": "Instruktaż bezpieczeństwa i kask w cenie",
+      "ro": "Safety briefing and helmet provided"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Booked go-karting session",
+      "fr": "Session de karting réservée",
+      "ru": "Gebuchte Kart-Session",
+      "pl": "Zarezerwowana sesja gokartowa",
+      "ro": "Booked go-karting session"
+    },
+    {
+      "en": "Safety helmet and track briefing",
+      "fr": "Casque et briefing piste",
+      "ru": "Schutzhelm und Einweisung",
+      "pl": "Kask ochronny i instruktaż na torze",
+      "ro": "Safety helmet and track briefing"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Food, drinks and personal expenses",
+      "fr": "Nourriture, boissons et dépenses personnelles",
+      "ru": "Speisen, Getränke und persönliche Ausgaben",
+      "pl": "Jedzenie, napoje i wydatki osobiste",
+      "ro": "Food, drinks and personal expenses"
+    },
+    {
+      "en": "Optional photos and videos",
+      "fr": "Photos et vidéos en option",
+      "ru": "Optionale Fotos und Videos",
+      "pl": "Opcjonalne zdjęcia i filmy",
+      "ro": "Optional photos and videos"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Closed-toe sneakers or sports shoes",
+      "fr": "Baskets ou chaussures fermées",
+      "ru": "Geschlossene Turnschuhe",
+      "pl": "Pełne buty sportowe",
+      "ro": "Closed-toe sneakers or sports shoes"
+    },
+    {
+      "en": "Comfortable athletic clothing",
+      "fr": "Vêtements confortables",
+      "ru": "Bequeme Kleidung",
+      "pl": "Wygodne ubranie sportowe",
+      "ro": "Comfortable athletic clothing"
+    },
+    {
+      "en": "Water bottle",
+      "fr": "Bouteille d’eau",
+      "ru": "Wasserflasche",
+      "pl": "Butelka wody",
+      "ro": "Water bottle"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 34
+}

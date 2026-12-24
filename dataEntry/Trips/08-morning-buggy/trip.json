@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 4,
+  "name": {
+    "en": "Morning Buggy Safari in the Hurghada Desert",
+    "fr": "Safari matinal en buggy dans le désert de Hurghada",
+    "ru": "Morgen-Buggy-Safari in der Wüste von Hurghada",
+    "pl": "Poranne safari buggy na pustyni w Hurghadzie",
+    "ro": "Morning Buggy Safari in the Hurghada Desert"
+  },
+  "description": {
+    "en": "Start your morning with pure off-road excitement across the Eastern Desert outside Hurghada. Drive a powerful desert buggy along sandy trails and mountain valleys while the morning air is still cool, with scenic photo stops along the route.\n\nPrice: €110 (please confirm vehicle capacity — 2-seater or 4-seater — and passenger/driver age rules before booking).",
+    "fr": "Commencez la journée par une aventure tout-terrain dans le désert oriental près de Hurghada. Pilotez un buggy puissant sur les pistes sablonneuses et les vallées montagneuses dans la fraîcheur matinale, avec des arrêts photos panoramiques.\n\nTarif : 110 € (veuillez confirmer la capacité du buggy — 2 ou 4 places — ainsi que les règles d’âge conducteur/passager).",
+    "ru": "Starten Sie den Morgen mit purem Offroad-Abenteuer in der östlichen Wüste bei Hurghada. Fahren Sie mit einem leistungsstarken Buggy bei angenehmen Temperaturen über Sandpisten und durch Bergtäler inklusive schöner Fotostopps.\n\nPreis: 110 € (bitte Fahrzeugkapazität – 2- oder 4-Sitzer – sowie Altersregeln für Fahrer/Beifahrer vor der Buchung bestätigen).",
+    "pl": "Rozpocznij poranek od prawdziwej jazdy terenowej po Pustyni Wschodniej pod Hurghadą. Prowadź mocnego buggy po piaszczystych szlakach i górskich dolinach w chłodniejszym porannym powietrzu z postojami na panoramiczne zdjęcia.\n\nCena: 110 € (prosimy potwierdzić pojemność pojazdu — 2- lub 4-osobowy — oraz zasady wieku kierowcy/pasażera przed rezerwacją).",
+    "ro": "Start your morning with pure off-road excitement across the Eastern Desert outside Hurghada. Drive a powerful desert buggy along sandy trails and mountain valleys while the morning air is still cool, with scenic photo stops along the route.\n\nPrice: €110 (please confirm vehicle capacity — 2-seater or 4-seater — and passenger/driver age rules before booking)."
+  },
+  "timeFrom": "08:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 110,
+  "childPrice": 110,
+  "highlights": [
+    {
+      "en": "Morning off-road buggy drive in the desert",
+      "fr": "Conduite de buggy matinale dans le désert",
+      "ru": "Morgendliche Offroad-Buggyfahrt",
+      "pl": "Poranna jazda buggy w terenie pustynnym",
+      "ro": "Morning off-road buggy drive in the desert"
+    },
+    {
+      "en": "Cooler morning temperatures and clear views",
+      "fr": "Températures matinales agréables et belle vue",
+      "ru": "Angenehme Morgentemperaturen und klare Sicht",
+      "pl": "Przyjemna poranna temperatura i świetna widoczność",
+      "ro": "Cooler morning temperatures and clear views"
+    },
+    {
+      "en": "Dramatic desert mountains and photo stops",
+      "fr": "Paysages montagneux du désert et arrêts photos",
+      "ru": "Wüstenberge und Fotostopps",
+      "pl": "Górskie krajobrazy pustyni i postoje na zdjęcia",
+      "ro": "Dramatic desert mountains and photo stops"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Desert buggy drive with guide",
+      "fr": "Sortie en buggy avec guide",
+      "ru": "Buggyfahrt mit Guide",
+      "pl": "Jazda buggy z przewodnikiem",
+      "ro": "Desert buggy drive with guide"
+    },
+    {
+      "en": "Safety briefing and protective helmet",
+      "fr": "Briefing de sécurité et casque",
+      "ru": "Sicherheitseinweisung und Helm",
+      "pl": "Instruktaż bezpieczeństwa i kask",
+      "ro": "Safety briefing and protective helmet"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Scarf, goggles and optional photos",
+      "fr": "Chèche, lunettes et photos en option",
+      "ru": "Tuch, Schutzbrille und optionale Fotos",
+      "pl": "Chusta, gogle i opcjonalne zdjęcia",
+      "ro": "Scarf, goggles and optional photos"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Closed-toe shoes and comfortable clothes",
+      "fr": "Chaussures fermées et tenue confortable",
+      "ru": "Geschlossene Schuhe und bequeme Kleidung",
+      "pl": "Pełne buty i wygodne ubranie",
+      "ro": "Closed-toe shoes and comfortable clothes"
+    },
+    {
+      "en": "Scarf and sunglasses",
+      "fr": "Foulard et lunettes de soleil",
+      "ru": "Tuch und Sonnenbrille",
+      "pl": "Chusta i okulary przeciwsłoneczne",
+      "ro": "Scarf and sunglasses"
+    },
+    {
+      "en": "Water bottle and sunscreen",
+      "fr": "Bouteille d’eau et crème solaire",
+      "ru": "Wasserflasche und Sonnenschutz",
+      "pl": "Butelka wody i krem z filtrem",
+      "ro": "Water bottle and sunscreen"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 26
+}

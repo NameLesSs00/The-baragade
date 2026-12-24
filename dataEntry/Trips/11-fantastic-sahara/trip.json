@@ -1,0 +1,132 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 4,
+  "name": {
+    "en": "Fantastic Sahara Desert Experience",
+    "fr": "Aventure Fantastique Sahara dans le désert",
+    "ru": "Fantastisches Sahara-Wüstenerlebnis ab Hurghada",
+    "pl": "Fantastyczna Sahara – przygoda na pustyni",
+    "ro": "Fantastic Sahara Desert Experience"
+  },
+  "description": {
+    "en": "Experience the magic of Egypt’s Eastern Desert on our Fantastic Sahara adventure from Hurghada. Combine off-road thrills with dramatic mountain scenery, a warm welcome in a Bedouin village, a camel ride and a memorable desert evening under the stars.\n\nPrice: €50 per adult. Child price (ages 6–16): €45. Infants: free (please confirm safe participation rules before booking).",
+    "fr": "Vivez la magie du désert oriental égyptien lors de l’aventure Fantastique Sahara au départ de Hurghada. Alliez sensations tout-terrain, paysages montagneux, accueil chaleureux dans un village bédouin, balade à dos de chameau et soirée mémorable sous les étoiles.\n\nTarif : 50 € par adulte. Tarif enfant (6–16 ans) : 45 €. Bébés : gratuit (confirmer les conditions de sécurité avant réservation).",
+    "ru": "Erleben Sie den Zauber der östlichen Wüste Ägyptens auf unserer Tour Fantastische Sahara ab Hurghada. Verbinden Sie Offroad-Action mit eindrucksvoller Bergkulisse, Gastfreundschaft in einem Beduinendorf, Kamelritt und einem stimmungsvollen Wüstenabend unter dem Sternenhimmel.\n\nPreis: 50 € pro Erwachsenem. Kinderpreis (6–16 Jahre): 45 €. Babys: kostenlos (Sicherheitsbedingungen vorab bestätigen).",
+    "pl": "Poczuj magię egipskiej Pustyni Wschodniej podczas wycieczki Fantastyczna Sahara z Hurghady. Połącz emocje jazdy terenowej z górskimi widokami, gościnnością w wiosce Beduinów, przejażdżką na wielbłądzie i niezapomnianym wieczorem pod gwiazdami.\n\nCena: 50 € za osobę dorosłą. Cena dla dziecka (6–16 lat): 45 €. Niemowlęta: bezpłatnie (prosimy potwierdzić zasady bezpieczeństwa przed rezerwacją).",
+    "ro": "Experience the magic of Egypt’s Eastern Desert on our Fantastic Sahara adventure from Hurghada. Combine off-road thrills with dramatic mountain scenery, a warm welcome in a Bedouin village, a camel ride and a memorable desert evening under the stars.\n\nPrice: €50 per adult. Child price (ages 6–16): €45. Infants: free (please confirm safe participation rules before booking)."
+  },
+  "timeFrom": "12:00:00",
+  "durationValue": 7,
+  "durationType": 0,
+  "adultPrice": 50,
+  "childPrice": 45,
+  "highlights": [
+    {
+      "en": "Off-road desert adventure across dunes and valleys",
+      "fr": "Aventure tout-terrain à travers dunes et vallées",
+      "ru": "Offroad-Abenteuer durch Dünen und Täler",
+      "pl": "Wyprawa terenowa przez wydmy i doliny",
+      "ro": "Off-road desert adventure across dunes and valleys"
+    },
+    {
+      "en": "Bedouin village visit and traditional tea",
+      "fr": "Visite d’un village bédouin et thé traditionnel",
+      "ru": "Besuch eines Beduinendorfs mit Tee",
+      "pl": "Wizyta w wiosce Beduinów i tradycyjna herbata",
+      "ro": "Bedouin village visit and traditional tea"
+    },
+    {
+      "en": "Camel ride and desert sunset views",
+      "fr": "Balade à chameau et coucher de soleil",
+      "ru": "Kamelritt und Sonnenuntergang in der Wüste",
+      "pl": "Przejażdżka na wielbłądzie i zachód słońca",
+      "ro": "Camel ride and desert sunset views"
+    },
+    {
+      "en": "BBQ dinner and traditional evening show",
+      "fr": "Dîner barbecue et spectacle oriental",
+      "ru": "BBQ-Abendessen und Abendshow",
+      "pl": "Kolacja BBQ i wieczorne show",
+      "ro": "BBQ dinner and traditional evening show"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Safari guide and safety briefing",
+      "fr": "Guide safari et briefing de sécurité",
+      "ru": "Safari-Guide und Sicherheitseinweisung",
+      "pl": "Przewodnik safari i instruktaż bezpieczeństwa",
+      "ro": "Safari guide and safety briefing"
+    },
+    {
+      "en": "Bedouin village visit, tea and camel ride",
+      "fr": "Village bédouin, thé et balade à chameau",
+      "ru": "Beduinendorf, Tee und Kamelritt",
+      "pl": "Wioska Beduinów, herbata i wielbłąd",
+      "ro": "Bedouin village visit, tea and camel ride"
+    },
+    {
+      "en": "Dinner and evening entertainment",
+      "fr": "Dîner et spectacle en soirée",
+      "ru": "Abendessen und Abendprogramm",
+      "pl": "Kolacja i wieczorna rozrywka",
+      "ro": "Dinner and evening entertainment"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Scarf, goggles and optional photos",
+      "fr": "Chèche, lunettes et photos en option",
+      "ru": "Tuch, Schutzbrille und optionale Fotos",
+      "pl": "Chusta, gogle i opcjonalne zdjęcia",
+      "ro": "Scarf, goggles and optional photos"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Closed-toe shoes and comfortable clothes",
+      "fr": "Chaussures fermées et tenue confortable",
+      "ru": "Geschlossene Schuhe und bequeme Kleidung",
+      "pl": "Pełne buty i wygodne ubranie",
+      "ro": "Closed-toe shoes and comfortable clothes"
+    },
+    {
+      "en": "Scarf and sunglasses",
+      "fr": "Chèche et lunettes de soleil",
+      "ru": "Tuch und Sonnenbrille",
+      "pl": "Chusta i okulary przeciwsłoneczne",
+      "ro": "Scarf and sunglasses"
+    },
+    {
+      "en": "Water and light jacket for the evening",
+      "fr": "Eau et veste légère pour la soirée",
+      "ru": "Wasser und leichte Jacke für den Abend",
+      "pl": "Woda i lekka kurtka na wieczór",
+      "ro": "Water and light jacket for the evening"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 29
+}

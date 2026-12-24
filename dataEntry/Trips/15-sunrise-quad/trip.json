@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 4,
+  "name": {
+    "en": "Sunrise Quad Safari in the Hurghada Desert",
+    "fr": "Safari en quad au lever du soleil à Hurghada",
+    "ru": "Sonnenaufgangs-Quad-Safari in Hurghada",
+    "pl": "Safari quadem o wschodzie słońca w Hurghadzie",
+    "ro": "Sunrise Quad Safari in the Hurghada Desert"
+  },
+  "description": {
+    "en": "Ride out before dawn and watch the sun rise over the mountains of Egypt’s Eastern Desert. This guided sunrise quad safari combines exhilarating off-road riding with crisp morning air and breathtaking golden-hour views far from the city.\n\nPrice: €45 per adult. Child price (ages 6–16): €25. Infants are not permitted.",
+    "fr": "Partez avant l’aube pour admirer le lever du soleil sur les montagnes du désert oriental. Ce safari en quad allie pilotage tout-terrain, air frais du matin et vues dorées spectaculaires loin de l’agitation urbaine.\n\nTarif : 45 € par adulte. Tarif enfant (6–16 ans) : 25 €. Bébés non admis.",
+    "ru": "Starten Sie vor Sonnenaufgang und beobachten Sie, wie die Sonne über den Bergen der östlichen Wüste aufgeht. Diese geführte Quad-Safari verbindet Offroad-Spaß mit frischer Morgenluft und atemberaubenden Ausblicken.\n\nPreis: 45 € pro Erwachsenem. Kinderpreis (6–16 Jahre): 25 €. Babys nicht erlaubt.",
+    "pl": "Wyrusz przed świtem i zobacz wschód słońca nad górami egipskiej Pustyni Wschodniej. To safari quadem z przewodnikiem łączy jazdę terenową ze rześkim porannym powietrzem i niezapomnianymi widokami złotej godziny.\n\nCena: 45 € za osobę dorosłą. Cena dla dziecka (6–16 lat): 25 €. Niemowlęta nie są dopuszczone.",
+    "ro": "Ride out before dawn and watch the sun rise over the mountains of Egypt’s Eastern Desert. This guided sunrise quad safari combines exhilarating off-road riding with crisp morning air and breathtaking golden-hour views far from the city.\n\nPrice: €45 per adult. Child price (ages 6–16): €25. Infants are not permitted."
+  },
+  "timeFrom": "05:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 45,
+  "childPrice": 25,
+  "highlights": [
+    {
+      "en": "Guided quad safari at sunrise",
+      "fr": "Safari en quad guidé au lever du soleil",
+      "ru": "Geführte Quad-Safari bei Sonnenaufgang",
+      "pl": "Safari quadem z przewodnikiem o świcie",
+      "ro": "Guided quad safari at sunrise"
+    },
+    {
+      "en": "Golden-hour views over desert mountains",
+      "fr": "Vues dorées sur les montagnes du désert",
+      "ru": "Goldenes Morgenlicht über den Wüstenbergen",
+      "pl": "Widoki w złotej godzinie nad górami pustyni",
+      "ro": "Golden-hour views over desert mountains"
+    },
+    {
+      "en": "Crisp morning air and scenic photo stop",
+      "fr": "Air frais matinal et arrêt photo",
+      "ru": "Frische Morgenluft und Fotostopp",
+      "pl": "Rześki poranek i postój na zdjęcia",
+      "ro": "Crisp morning air and scenic photo stop"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Guided quad ride and safety briefing",
+      "fr": "Sortie en quad guidée et briefing",
+      "ru": "Geführte Quadfahrt und Einweisung",
+      "pl": "Jazda quadem z przewodnikiem i instruktaż",
+      "ro": "Guided quad ride and safety briefing"
+    },
+    {
+      "en": "Protective helmet",
+      "fr": "Casque de protection",
+      "ru": "Schutzhelm",
+      "pl": "Kask ochronny",
+      "ro": "Protective helmet"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Scarf, goggles and optional photos",
+      "fr": "Chèche, lunettes et photos en option",
+      "ru": "Tuch, Schutzbrille und optionale Fotos",
+      "pl": "Chusta, gogle i opcjonalne zdjęcia",
+      "ro": "Scarf, goggles and optional photos"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Closed-toe shoes and warm layer",
+      "fr": "Chaussures fermées et veste légère",
+      "ru": "Geschlossene Schuhe und leichte Jacke",
+      "pl": "Pełne buty i ciepła warstwa ubrania",
+      "ro": "Closed-toe shoes and warm layer"
+    },
+    {
+      "en": "Scarf and sunglasses",
+      "fr": "Chèche et lunettes de soleil",
+      "ru": "Tuch und Sonnenbrille",
+      "pl": "Chusta i okulary przeciwsłoneczne",
+      "ro": "Scarf and sunglasses"
+    },
+    {
+      "en": "Water bottle",
+      "fr": "Bouteille d’eau",
+      "ru": "Wasserflasche",
+      "pl": "Butelka wody",
+      "ro": "Water bottle"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 33
+}

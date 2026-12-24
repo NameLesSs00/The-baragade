@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 7,
+  "name": {
+    "en": "Level 1 Diving Experience in Hurghada",
+    "fr": "Plongée Niveau 1 à Hurghada",
+    "ru": "Tauchen Level 1 in Hurghada",
+    "pl": "Nurkowanie Poziom 1 w Hurghadzie",
+    "ro": "Level 1 Diving Experience in Hurghada"
+  },
+  "description": {
+    "en": "Take your Red Sea diving further with our Level 1 diving program in Hurghada. Designed for divers looking to build skills or enjoy a dedicated dive progression with qualified instructors across Hurghada’s clear reef sites.\n\nPrice: From €55. Child and infant rates are not separately supplied; please confirm course prerequisites and exact package details before booking.",
+    "fr": "Approfondissez votre expérience en mer Rouge avec notre formule Plongée Niveau 1 à Hurghada. Conçue pour progresser ou profiter d’une sortie dédiée avec des moniteurs qualifiés sur les plus beaux récifs de Hurghada.\n\nTarif : à partir de 55 €. Tarifs enfant et bébé non communiqués séparément ; veuillez confirmer les prérequis et le contenu exact avant de réserver.",
+    "ru": "Vertiefen Sie Ihre Taucherfahrung im Roten Meer mit unserem Level-1-Tauchprogramm in Hurghada. Ideal für Taucher, die ihre Fähigkeiten ausbauen oder mit qualifizierten Tauchlehrern die klaren Riffe von Hurghada erkunden möchten.\n\nPreis: ab 55 €. Kinder- und Babytarife sind nicht gesondert angegeben; bitte Voraussetzungen und genauen Leistungsumfang vor der Buchung bestätigen.",
+    "pl": "Rozwiń swoją przygodę z nurkowaniem w Morzu Czerwonym dzięki programowi Poziom 1 w Hurghadzie. Stworzony dla osób chcących doskonalić umiejętności lub odbyć dedykowane nurkowanie z wykwalifikowanymi instruktorami na przejrzystych rafach Hurghady.\n\nCena: od 55 €. Stawki dla dzieci i niemowląt nie są podane osobno; prosimy potwierdzić wymagania i szczegóły pakietu przed rezerwacją.",
+    "ro": "Take your Red Sea diving further with our Level 1 diving program in Hurghada. Designed for divers looking to build skills or enjoy a dedicated dive progression with qualified instructors across Hurghada’s clear reef sites.\n\nPrice: From €55. Child and infant rates are not separately supplied; please confirm course prerequisites and exact package details before booking."
+  },
+  "timeFrom": "08:00:00",
+  "durationValue": 7,
+  "durationType": 0,
+  "adultPrice": 55,
+  "childPrice": 55,
+  "highlights": [
+    {
+      "en": "Dedicated Level 1 diving program",
+      "fr": "Programme dédié Plongée Niveau 1",
+      "ru": "Spezielles Level-1-Tauchprogramm",
+      "pl": "Dedykowany program nurkowania Poziom 1",
+      "ro": "Dedicated Level 1 diving program"
+    },
+    {
+      "en": "Supervision by qualified diving instructors",
+      "fr": "Encadrement par des moniteurs qualifiés",
+      "ru": "Betreuung durch qualifizierte Tauchlehrer",
+      "pl": "Opieka wykwalifikowanych instruktorów",
+      "ro": "Supervision by qualified diving instructors"
+    },
+    {
+      "en": "Explore vibrant Red Sea coral reef sites",
+      "fr": "Exploration des récifs coralliens de la mer Rouge",
+      "ru": "Erkundung farbenfroher Korallenriffe",
+      "pl": "Eksploracja kolorowych raf Morza Czerwonego",
+      "ro": "Explore vibrant Red Sea coral reef sites"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Qualified instructor guidance and briefing",
+      "fr": "Accompagnement par un moniteur et briefing",
+      "ru": "Tauchlehrer-Betreuung und Briefing",
+      "pl": "Opieka instruktora i instruktaż",
+      "ro": "Qualified instructor guidance and briefing"
+    },
+    {
+      "en": "Confirmed Level 1 diving session / equipment",
+      "fr": "Séance Niveau 1 / équipement confirmé",
+      "ru": "Bestätigte Level-1-Tauchsession / Ausrüstung",
+      "pl": "Potwierdzona sesja Poziom 1 / sprzęt",
+      "ro": "Confirmed Level 1 diving session / equipment"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Certification cards or optional fees if applicable",
+      "fr": "Frais de certification en option le cas échéant",
+      "ru": "Optionale Zertifizierungsgebühren falls zutreffend",
+      "pl": "Opcjonalne opłaty za certyfikację",
+      "ro": "Certification cards or optional fees if applicable"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Diving logbook / certification (if held)",
+      "fr": "Carnet de plongée / brevet (si possédé)",
+      "ru": "Taucherlogbuch / Brevet (falls vorhanden)",
+      "pl": "Logbook / certyfikat (jeśli posiadasz)",
+      "ro": "Diving logbook / certification (if held)"
+    },
+    {
+      "en": "Sunscreen, sunglasses and dry clothes",
+      "fr": "Crème solaire, lunettes et vêtements secs",
+      "ru": "Sonnenschutz, Sonnenbrille und Wechselkleidung",
+      "pl": "Krem z filtrem, okulary i suche ubranie",
+      "ro": "Sunscreen, sunglasses and dry clothes"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 25
+}

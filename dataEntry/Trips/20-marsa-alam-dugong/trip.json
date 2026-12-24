@@ -1,0 +1,118 @@
+{
+  "destinationId": 4,
+  "tripTypeId": 2,
+  "name": {
+    "en": "Marsa Alam Dugong & Sea Turtle Snorkeling Trip",
+    "fr": "Excursion snorkeling Dugong à Marsa Alam",
+    "ru": "Marsa Alam Dugong- & Schnorchelausflug",
+    "pl": "Marsa Alam – snorkeling w zatoce diugoni (krowa morska)",
+    "ro": "Marsa Alam Dugong & Sea Turtle Snorkeling Trip"
+  },
+  "description": {
+    "en": "Discover the unspoiled marine beauty of Marsa Alam on a dedicated Red Sea snorkeling excursion in search of the rare dugong (sea cow) and green sea turtles. Swim above lush seagrass meadows and coral reefs in crystal-clear sheltered waters. As dugongs and turtles are wild animals, sightings cannot be guaranteed.\n\nPrice: €100. Child rates, exact bay location and transfer origin are confirmed upon booking.",
+    "fr": "Découvrez la beauté marine préservée de Marsa Alam lors d’une sortie snorkeling dédiée à la recherche du rare dugong et des tortues marines vertes. Nagez au-dessus des herbiers marins et récifs coralliens dans des eaux cristallines. Les animaux étant sauvages, leur observation n’est pas garantie.\n\nTarif : 100 €. Tarifs enfant, site exact et point de départ confirmés lors de la réservation.",
+    "ru": "Entdecken Sie die unberührte Unterwasserwelt von Marsa Alam bei einem Schnorchelausflug auf der Suche nach dem seltenen Dugong (Seekuh) und grünen Meeresschildkröten. Schwimmen Sie über Seegraswiesen und Korallenriffe in kristallklarem Wasser. Da es sich um Wildtiere handelt, können Sichtungen nicht garantiert werden.\n\nPreis: 100 €. Kinderpreise, genaue Bucht und Abfahrtsort werden bei der Buchung bestätigt.",
+    "pl": "Odkryj dziewicze wody Marsa Alam podczas wycieczki snorkelingowej w poszukiwaniu rzadkiego diugonia (krowy morskiej) oraz żółwi morskich. Pływaj nad łąkami trawy morskiej i rafami koralowymi w krystalicznie czystej zatoce. Ponieważ są to dzikie zwierzęta, ich spotkanie nie jest gwarantowane.\n\nCena: 100 €. Stawki dla dzieci, dokładna zatoka i miejsce odbioru potwierdzane są przy rezerwacji.",
+    "ro": "Discover the unspoiled marine beauty of Marsa Alam on a dedicated Red Sea snorkeling excursion in search of the rare dugong (sea cow) and green sea turtles. Swim above lush seagrass meadows and coral reefs in crystal-clear sheltered waters. As dugongs and turtles are wild animals, sightings cannot be guaranteed.\n\nPrice: €100. Child rates, exact bay location and transfer origin are confirmed upon booking."
+  },
+  "timeFrom": "06:30:00",
+  "durationValue": 10,
+  "durationType": 0,
+  "adultPrice": 100,
+  "childPrice": 100,
+  "highlights": [
+    {
+      "en": "Snorkeling in famous Marsa Alam seagrass bays",
+      "fr": "Snorkeling dans les célèbres baies de Marsa Alam",
+      "ru": "Schnorcheln in berühmten Buchten von Marsa Alam",
+      "pl": "Snorkeling w słynnych zatokach Marsa Alam",
+      "ro": "Snorkeling in famous Marsa Alam seagrass bays"
+    },
+    {
+      "en": "Chance to spot wild dugongs and sea turtles",
+      "fr": "Chance d’observer dugongs et tortues marines",
+      "ru": "Chance auf wilde Dugongs und Meeresschildkröten",
+      "pl": "Szansa na spotkanie dzikich diugoni i żółwi",
+      "ro": "Chance to spot wild dugongs and sea turtles"
+    },
+    {
+      "en": "Clear turquoise waters and vibrant coral reefs",
+      "fr": "Eaux turquoise claires et récifs colorés",
+      "ru": "Klares türkisfarbenes Wasser und Riffe",
+      "pl": "Krystaliczna turkusowa woda i kolorowe rafy",
+      "ro": "Clear turquoise waters and vibrant coral reefs"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu",
+      "ro": "Round-trip hotel transfers"
+    },
+    {
+      "en": "Guided snorkeling session and safety briefing",
+      "fr": "Sortie snorkeling guidée et briefing",
+      "ru": "Geführte Schnorcheltour und Einweisung",
+      "pl": "Snorkeling z przewodnikiem i instruktaż",
+      "ro": "Guided snorkeling session and safety briefing"
+    },
+    {
+      "en": "Snorkeling equipment and life jacket",
+      "fr": "Matériel de snorkeling et gilet",
+      "ru": "Schnorchelausrüstung und Schwimmweste",
+      "pl": "Sprzęt do snorkelingu i kamizelka",
+      "ro": "Snorkeling equipment and life jacket"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional underwater photos and extra drinks",
+      "fr": "Photos sous-marines et boissons en option",
+      "ru": "Optionale Unterwasserfotos und Getränke",
+      "pl": "Opcjonalne zdjęcia podwodne i napoje",
+      "ro": "Optional underwater photos and extra drinks"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Reef-safe sunscreen, hat and sunglasses",
+      "fr": "Crème solaire respectueuse des coraux et chapeau",
+      "ru": "Riff-freundlicher Sonnenschutz und Hut",
+      "pl": "Krem z filtrem bezpieczny dla rafy i czapka",
+      "ro": "Reef-safe sunscreen, hat and sunglasses"
+    },
+    {
+      "en": "Underwater camera or waterproof pouch",
+      "fr": "Caméra étanche ou pochette téléphone",
+      "ru": "Unterwasserkamera oder Schutzhülle",
+      "pl": "Aparat podwodny lub wodoodporne etui",
+      "ro": "Underwater camera or waterproof pouch"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 38
+}

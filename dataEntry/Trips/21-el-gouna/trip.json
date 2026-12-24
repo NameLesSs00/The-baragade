@@ -1,0 +1,111 @@
+{
+  "destinationId": 6,
+  "tripTypeId": 5,
+  "name": {
+    "en": "El Gouna City & Lagoon Excursion",
+    "fr": "Excursion découverte d’El Gouna et ses lagons",
+    "ru": "El Gouna Stadt- & Lagunenausflug",
+    "pl": "Wycieczka do El Gouna – miasto i laguny",
+    "ro": "El Gouna City & Lagoon Excursion"
+  },
+  "description": {
+    "en": "Explore El Gouna, the stylish Red Sea resort town just north of Hurghada, known for its turquoise lagoons, palm-lined canals and vibrant Abu Tig Marina. Enjoy relaxed sightseeing, waterfront cafés and picturesque photo stops around one of Egypt’s most charming coastal destinations.\n\nPrice: €35 per adult. Child price (ages 6–11): €15. Infants aged 0–6: free.",
+    "fr": "Découvrez El Gouna, la station balnéaire élégante au nord de Hurghada, célèbre pour ses lagons turquoise, ses canaux bordés de palmiers et la marina d’Abu Tig. Profitez d’une visite détendue, de cafés au bord de l’eau et de superbes arrêts photo dans l’une des plus charmantes destinations côtières d’Égypte.\n\nTarif : 35 € par adulte. Tarif enfant (6–11 ans) : 15 €. Bébés de 0–6 ans : gratuit.",
+    "ru": "Erkunden Sie El Gouna, den stilvollen Ferienort nördlich von Hurghada, bekannt für türkisfarbene Lagunen, palmengesäumte Kanäle und die lebendige Abu Tig Marina. Genießen Sie entspanntes Sightseeing, Ufercafés und malerische Fotostopps.\n\nPreis: 35 € pro Erwachsenem. Kinderpreis (6–11 Jahre): 15 €. Babys (0–6 Jahre): kostenlos.",
+    "pl": "Odkryj El Gouna — stylowy kurort na północ od Hurghady, słynący z turkusowych lagun, kanałów porośniętych palmami i eleganckiej mariny Abu Tig. Ciesz się spokojnym zwiedzaniem, kawiarniami nad wodą i pięknymi miejscami do zdjęć w jednym z najbardziej urokliwych miejsc na wybrzeżu Egiptu.\n\nCena: 35 € za osobę dorosłą. Cena dla dziecka (6–11 lat): 15 €. Dzieci w wieku 0–6 lat: bezpłatnie.",
+    "ro": "Explore El Gouna, the stylish Red Sea resort town just north of Hurghada, known for its turquoise lagoons, palm-lined canals and vibrant Abu Tig Marina. Enjoy relaxed sightseeing, waterfront cafés and picturesque photo stops around one of Egypt’s most charming coastal destinations.\n\nPrice: €35 per adult. Child price (ages 6–11): €15. Infants aged 0–6: free."
+  },
+  "timeFrom": "09:00:00",
+  "durationValue": 5,
+  "durationType": 0,
+  "adultPrice": 35,
+  "childPrice": 15,
+  "highlights": [
+    {
+      "en": "Explore El Gouna lagoons and canals",
+      "fr": "Découverte des lagons et canaux d’El Gouna",
+      "ru": "Erkundung der Lagunen und Kanäle von El Gouna",
+      "pl": "Zwiedzanie lagun i kanałów w El Gouna",
+      "ro": "Explore El Gouna lagoons and canals"
+    },
+    {
+      "en": "Stroll around stylish Abu Tig Marina",
+      "fr": "Promenade autour de la marina d’Abu Tig",
+      "ru": "Spaziergang an der Abu Tig Marina",
+      "pl": "Spacer po eleganckiej marinie Abu Tig",
+      "ro": "Stroll around stylish Abu Tig Marina"
+    },
+    {
+      "en": "Free time for coffee, shopping and photos",
+      "fr": "Temps libre pour café, shopping et photos",
+      "ru": "Freizeit für Kaffee, Shopping und Fotos",
+      "pl": "Czas wolny na kawę, zakupy i zdjęcia",
+      "ro": "Free time for coffee, shopping and photos"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers from Hurghada",
+      "fr": "Transferts aller-retour depuis Hurghada",
+      "ru": "Hin- und Rücktransfer ab Hurghada",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers from Hurghada"
+    },
+    {
+      "en": "Guided visit of El Gouna highlights",
+      "fr": "Visite guidée des incontournables d’El Gouna",
+      "ru": "Geführte Besichtigung der Highlights von El Gouna",
+      "pl": "Zwiedzanie najciekawszych miejsc El Gouna z przewodnikiem",
+      "ro": "Guided visit of El Gouna highlights"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Food, drinks and personal shopping",
+      "fr": "Repas, boissons et achats personnels",
+      "ru": "Speisen, Getränke und Einkäufe",
+      "pl": "Jedzenie, napoje i zakupy osobiste",
+      "ro": "Food, drinks and personal shopping"
+    },
+    {
+      "en": "Optional boat rides and tips",
+      "fr": "Balades en bateau en option et pourboires",
+      "ru": "Optionale Bootsfahrten und Trinkgelder",
+      "pl": "Opcjonalne rejsy i napiwki",
+      "ro": "Optional boat rides and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Comfortable walking shoes",
+      "fr": "Chaussures de marche confortables",
+      "ru": "Bequeme Schuhe",
+      "pl": "Wygodne buty do spacerowania",
+      "ro": "Comfortable walking shoes"
+    },
+    {
+      "en": "Sunglasses, hat and sunscreen",
+      "fr": "Lunettes de soleil, chapeau et crème solaire",
+      "ru": "Sonnenbrille, Hut und Sonnenschutz",
+      "pl": "Okulary przeciwsłoneczne, czapka i krem z filtrem",
+      "ro": "Sunglasses, hat and sunscreen"
+    },
+    {
+      "en": "Camera or smartphone",
+      "fr": "Appareil photo ou smartphone",
+      "ru": "Kamera oder Smartphone",
+      "pl": "Aparat lub smartfon",
+      "ro": "Camera or smartphone"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 39
+}

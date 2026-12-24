@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 4,
+  "name": {
+    "en": "Desert Motocross Adventure in Hurghada",
+    "fr": "Aventure motocross dans le désert de Hurghada",
+    "ru": "Motocross-Abenteuer in der Wüste von Hurghada",
+    "pl": "Motocross na pustyni w Hurghadzie",
+    "ro": "Desert Motocross Adventure in Hurghada"
+  },
+  "description": {
+    "en": "Take on Egypt’s desert tracks on two wheels with a thrilling motocross ride outside Hurghada. Navigate sandy terrain, open valleys and rocky trails surrounded by dramatic Eastern Desert mountains — ideal for experienced riders seeking an adrenaline-packed desert session.\n\nPrice: €100 (quoted base price; confirm bike model, skill requirements, licence and age rules before booking).",
+    "fr": "Affrontez les pistes du désert égyptien à deux roues lors d’une sortie motocross près de Hurghada. Traversez terrains sablonneux, vallées et sentiers rocheux entourés de montagnes désertiques — idéal pour les pilotes expérimentés en quête de sensations fortes.\n\nTarif : 100 € (tarif de base ; confirmer le modèle de moto, le niveau requis et les règles d’âge avant réservation).",
+    "ru": "Erobern Sie Ägyptens Wüstenpisten auf zwei Rädern bei einer aufregenden Motocross-Fahrt vor Hurghada. Meistern Sie Sandpisten, Täler und felsige Trails inmitten der Berge der östlichen Wüste – ideal für erfahrene Fahrer.\n\nPreis: 100 € (Basispreis; bitte Motorradmodell, Fahrkenntnisse und Altersregeln vor der Buchung bestätigen).",
+    "pl": "Zmierz się z egipskimi trasami pustynnymi na dwóch kołach podczas emocjonującej jazdy motocross pod Hurghadą. Pokonuj piaszczyste odcinki, doliny i kamieniste szlaki wśród gór Pustyni Wschodniej — idealne dla doświadczonych motocyklistów.\n\nCena: 100 € (cena bazowa; prosimy potwierdzić model motocykla, wymagane umiejętności i limity wieku przed rezerwacją).",
+    "ro": "Take on Egypt’s desert tracks on two wheels with a thrilling motocross ride outside Hurghada. Navigate sandy terrain, open valleys and rocky trails surrounded by dramatic Eastern Desert mountains — ideal for experienced riders seeking an adrenaline-packed desert session.\n\nPrice: €100 (quoted base price; confirm bike model, skill requirements, licence and age rules before booking)."
+  },
+  "timeFrom": "09:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 100,
+  "childPrice": 100,
+  "highlights": [
+    {
+      "en": "Adrenaline-filled desert motocross ride",
+      "fr": "Sortie motocross riche en adrénaline",
+      "ru": "Adrenalinreiche Motocross-Fahrt",
+      "pl": "Pełna adrenaliny jazda motocross po pustyni",
+      "ro": "Adrenaline-filled desert motocross ride"
+    },
+    {
+      "en": "Sandy valleys and rocky mountain tracks",
+      "fr": "Vallées sablonneuses et pistes rocheuses",
+      "ru": "Sandtäler und felsige Bergpisten",
+      "pl": "Piaszczyste doliny i kamieniste górskie szlaki",
+      "ro": "Sandy valleys and rocky mountain tracks"
+    },
+    {
+      "en": "Local guide support and safety briefing",
+      "fr": "Accompagnement d’un guide et briefing",
+      "ru": "Begleitung durch Guide und Einweisung",
+      "pl": "Wsparcie przewodnika i instruktaż",
+      "ro": "Local guide support and safety briefing"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Motocross bike and safety briefing",
+      "fr": "Moto cross et briefing de sécurité",
+      "ru": "Motocross-Bike und Sicherheitseinweisung",
+      "pl": "Motocykl crossowy i instruktaż bezpieczeństwa",
+      "ro": "Motocross bike and safety briefing"
+    },
+    {
+      "en": "Protective helmet",
+      "fr": "Casque de protection",
+      "ru": "Schutzhelm",
+      "pl": "Kask ochronny",
+      "ro": "Protective helmet"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Optional bike upgrades and gear extras",
+      "fr": "Options moto et équipements supplémentaires",
+      "ru": "Optionale Bike-Upgrades und Zusatzschutz",
+      "pl": "Opcjonalne modele motocykli i dodatkowy sprzęt",
+      "ro": "Optional bike upgrades and gear extras"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Closed-toe sturdy boots or shoes",
+      "fr": "Bottes ou chaussures fermées robustes",
+      "ru": "Feste geschlossene Schuhe oder Stiefel",
+      "pl": "Solidne pełne buty lub buty motocyklowe",
+      "ro": "Closed-toe sturdy boots or shoes"
+    },
+    {
+      "en": "Long sleeves, pants and sunglasses",
+      "fr": "Manches longues, pantalon et lunettes",
+      "ru": "Lange Kleidung und Sonnenbrille",
+      "pl": "Długie rękawy, spodnie i okulary",
+      "ro": "Long sleeves, pants and sunglasses"
+    },
+    {
+      "en": "Water bottle and sunscreen",
+      "fr": "Bouteille d’eau et crème solaire",
+      "ru": "Wasserflasche und Sonnenschutz",
+      "pl": "Butelka wody i krem z filtrem",
+      "ro": "Water bottle and sunscreen"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 31
+}

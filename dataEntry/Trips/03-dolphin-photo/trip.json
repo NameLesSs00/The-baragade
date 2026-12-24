@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 17,
+  "name": {
+    "en": "Dolphin Photo Experience in Hurghada",
+    "fr": "Séance photo avec les dauphins à Hurghada",
+    "ru": "Delfin-Fotoerlebnis in Hurghada",
+    "pl": "Sesja zdjęciowa z delfinami w Hurghadzie",
+    "ro": "Dolphin Photo Experience in Hurghada"
+  },
+  "description": {
+    "en": "Capture a lasting holiday memory with a supervised dolphin photo experience in Hurghada. Meet these intelligent marine animals alongside trained staff and pose for memorable photos during a calm, well-organized session — ideal for families, couples and travelers who prefer a shorter encounter than a full swimming session.\n\nPrice: €45 per adult. Child price (ages 5–11): €45. Infants under 5: €45 (outside the pool).",
+    "fr": "Immortalisez un souvenir inoubliable grâce à une séance photo encadrée avec les dauphins à Hurghada. Rencontrez ces mammifères marins intelligents aux côtés d’un personnel qualifié pour une session calme et bien organisée, idéale pour les familles et les couples.\n\nTarif : 45 € par adulte. Tarif enfant (5–11 ans) : 45 €. Bébés de moins de 5 ans : 45 € (hors bassin).",
+    "ru": "Halten Sie eine unvergessliche Urlaubserinnerung bei einem betreuten Delfin-Fotoerlebnis in Hurghada fest. Begegnen Sie diesen intelligenten Meerestieren unter Anleitung geschulter Trainer in ruhiger Atmosphäre – ideal für Familien und Paare.\n\nPreis: 45 € pro Erwachsenem. Kinderpreis (5–11 Jahre): 45 €. Kleinkinder unter 5 Jahren: 45 € (außerhalb des Beckens).",
+    "pl": "Uwiecznij wyjątkowe wspomnienie z wakacji podczas nadzorowanej sesji zdjęciowej z delfinami w Hurghadzie. Spotkaj te inteligentne zwierzęta morskie pod opieką wykwalifikowanych trenerów — idealna propozycja dla rodzin, par i osób szukających krótszej atrakcji niż pełne pływanie.\n\nCena: 45 € za osobę dorosłą. Cena dla dziecka (5–11 lat): 45 €. Dzieci poniżej 5 lat: 45 € (poza basenem).",
+    "ro": "Capture a lasting holiday memory with a supervised dolphin photo experience in Hurghada. Meet these intelligent marine animals alongside trained staff and pose for memorable photos during a calm, well-organized session — ideal for families, couples and travelers who prefer a shorter encounter than a full swimming session.\n\nPrice: €45 per adult. Child price (ages 5–11): €45. Infants under 5: €45 (outside the pool)."
+  },
+  "timeFrom": "10:00:00",
+  "durationValue": 2,
+  "durationType": 0,
+  "adultPrice": 45,
+  "childPrice": 45,
+  "highlights": [
+    {
+      "en": "Up-close encounter with friendly dolphins",
+      "fr": "Rencontre de près avec les dauphins",
+      "ru": "Begegnung aus nächster Nähe mit Delfinen",
+      "pl": "Bliskie spotkanie z delfinami",
+      "ro": "Up-close encounter with friendly dolphins"
+    },
+    {
+      "en": "Supervised session with professional trainers",
+      "fr": "Séance encadrée par des dresseurs professionnels",
+      "ru": "Betreute Sitzung mit professionellen Trainern",
+      "pl": "Sesja pod opieką profesjonalnych trenerów",
+      "ro": "Supervised session with professional trainers"
+    },
+    {
+      "en": "Memorable family-friendly photo moments",
+      "fr": "Moments photo inoubliables en famille",
+      "ru": "Unvergessliche familienfreundliche Fotomomente",
+      "pl": "Niezapomniane rodzinne chwile do zdjęć",
+      "ro": "Memorable family-friendly photo moments"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel à Hurghada",
+      "ru": "Hin- und Rücktransfer vom Hotel in Hurghada",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Supervised dolphin photo session",
+      "fr": "Séance photo encadrée avec les dauphins",
+      "ru": "Betreutes Delfin-Fotoerlebnis",
+      "pl": "Nadzorowana sesja zdjęciowa z delfinami",
+      "ro": "Supervised dolphin photo session"
+    },
+    {
+      "en": "Safety briefing and trainer assistance",
+      "fr": "Briefing de sécurité et assistance des dresseurs",
+      "ru": "Sicherheitseinweisung und Trainerbetreuung",
+      "pl": "Instruktaż bezpieczeństwa i pomoc trenerów",
+      "ro": "Safety briefing and trainer assistance"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Printed photos and video packages (optional)",
+      "fr": "Photos imprimées et vidéos (en option)",
+      "ru": "Gedruckte Fotos und Videopakete (optional)",
+      "pl": "Drukowane zdjęcia i pakiety wideo (opcjonalnie)",
+      "ro": "Printed photos and video packages (optional)"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Comfortable clothes and sandals",
+      "fr": "Vêtements confortables et sandales",
+      "ru": "Bequeme Kleidung und Sandalen",
+      "pl": "Wygodne ubranie i sandały",
+      "ro": "Comfortable clothes and sandals"
+    },
+    {
+      "en": "Water and sunglasses",
+      "fr": "Eau et lunettes de soleil",
+      "ru": "Wasser und Sonnenbrille",
+      "pl": "Woda i okulary przeciwsłoneczne",
+      "ro": "Water and sunglasses"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 21
+}

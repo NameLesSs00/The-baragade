@@ -1,0 +1,152 @@
+{
+  "assumption": "All 21 entries from Zabargad_New_Trips_EN_FR_DE.txt are NEW trips to add alongside the 16 existing live backend trips (16 existing + 21 new = 37 total).",
+  "entries": [
+    {
+      "number": 1,
+      "folder": "01-scuba-diving",
+      "action": "new",
+      "backendId": 19,
+      "sourceName": "Plongee"
+    },
+    {
+      "number": 2,
+      "folder": "02-speedboat",
+      "action": "new",
+      "backendId": 20,
+      "sourceName": "Speedboat"
+    },
+    {
+      "number": 3,
+      "folder": "03-dolphin-photo",
+      "action": "new",
+      "backendId": 21,
+      "sourceName": "Dolphin Photo"
+    },
+    {
+      "number": 4,
+      "folder": "04-dolphin-show",
+      "action": "new",
+      "backendId": 22,
+      "sourceName": "Dolphin Show"
+    },
+    {
+      "number": 5,
+      "folder": "05-water-games",
+      "action": "new",
+      "backendId": 23,
+      "sourceName": "Jeux Aquatique"
+    },
+    {
+      "number": 6,
+      "folder": "06-panorama-wolf",
+      "action": "new",
+      "backendId": 24,
+      "sourceName": "Panorama Wolf"
+    },
+    {
+      "number": 7,
+      "folder": "07-level-1-diving",
+      "action": "new",
+      "backendId": 25,
+      "sourceName": "Plongée Niveau 1"
+    },
+    {
+      "number": 8,
+      "folder": "08-morning-buggy",
+      "action": "new",
+      "backendId": 26,
+      "sourceName": "Buggy Matin"
+    },
+    {
+      "number": 9,
+      "folder": "09-water-activities-combo",
+      "action": "new",
+      "backendId": 27,
+      "sourceName": "Combo Aquatique"
+    },
+    {
+      "number": 10,
+      "folder": "10-dolphin-house",
+      "action": "new",
+      "backendId": 28,
+      "sourceName": "Dolphin House"
+    },
+    {
+      "number": 11,
+      "folder": "11-fantastic-sahara",
+      "action": "new",
+      "backendId": 29,
+      "sourceName": "Fantastique Sahara"
+    },
+    {
+      "number": 12,
+      "folder": "12-free-quad",
+      "action": "new",
+      "backendId": 30,
+      "sourceName": "Free quad"
+    },
+    {
+      "number": 13,
+      "folder": "13-motocross",
+      "action": "new",
+      "backendId": 31,
+      "sourceName": "Motocross"
+    },
+    {
+      "number": 14,
+      "folder": "14-sunrise-horse",
+      "action": "new",
+      "backendId": 32,
+      "sourceName": "Sunrise Cheval"
+    },
+    {
+      "number": 15,
+      "folder": "15-sunrise-quad",
+      "action": "new",
+      "backendId": 33,
+      "sourceName": "Sunrise Quad"
+    },
+    {
+      "number": 16,
+      "folder": "16-karting",
+      "action": "new",
+      "backendId": 34,
+      "sourceName": "Karting"
+    },
+    {
+      "number": 17,
+      "folder": "17-caleche-show",
+      "action": "new",
+      "backendId": 35,
+      "sourceName": "Caleche + Show"
+    },
+    {
+      "number": 18,
+      "folder": "18-luxor-overnight",
+      "action": "new",
+      "backendId": 36,
+      "sourceName": "Luxor Overnight"
+    },
+    {
+      "number": 19,
+      "folder": "19-nile-cruise",
+      "action": "new",
+      "backendId": 37,
+      "sourceName": "Nile River Cruise (From Aswan to Luxor, 4 days/3 nights)"
+    },
+    {
+      "number": 20,
+      "folder": "20-marsa-alam-dugong",
+      "action": "new",
+      "backendId": 38,
+      "sourceName": "Marsa Alam Dugong dugon"
+    },
+    {
+      "number": 21,
+      "folder": "21-el-gouna",
+      "action": "new",
+      "backendId": 39,
+      "sourceName": "El Gouna"
+    }
+  ]
+}

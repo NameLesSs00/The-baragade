@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 5,
+  "name": {
+    "en": "Horse Carriage Ride & Evening Show in Hurghada",
+    "fr": "Balade en calèche et spectacle en soirée à Hurghada",
+    "ru": "Kutschfahrt & Abendshow in Hurghada",
+    "pl": "Przejażdżka dorożką konną i wieczorne show w Hurghadzie",
+    "ro": "Horse Carriage Ride & Evening Show in Hurghada"
+  },
+  "description": {
+    "en": "Enjoy a relaxed, atmospheric evening in Hurghada with a scenic horse-drawn carriage ride followed by a lively evening show. Ideal for couples and families looking to enjoy local charm and entertainment without strenuous riding.\n\nPrice: €45 (please confirm whether the rate applies per carriage or per person, along with group capacity and child seating, before booking).",
+    "fr": "Profitez d’une soirée détendue et chaleureuse à Hurghada avec une balade en calèche suivie d’un spectacle animé. Idéal pour les couples et familles souhaitant découvrir le charme local et se divertir en douceur.\n\nTarif : 45 € (veuillez confirmer si le prix s’entend par calèche ou par personne, ainsi que la capacité du groupe).",
+    "ru": "Genießen Sie einen entspannten, stimmungsvollen Abend in Hurghada mit einer Kutschfahrt und anschließender Abendshow. Ideal für Paare und Familien, die lokalen Charme und Unterhaltung erleben möchten.\n\nPreis: 45 € (bitte bestätigen Sie vor der Buchung, ob der Preis pro Kutsche oder pro Person gilt sowie die Gruppenkapazität).",
+    "pl": "Spędź spokojny, nastrojowy wieczór w Hurghadzie podczas malowniczej przejażdżki dorożką konną, po której czeka żywiołowe wieczorne show. Idealna propozycja dla par i rodzin ceniących lokalny klimat i rozrywkę bez wysiłku.\n\nCena: 45 € (prosimy potwierdzić przed rezerwacją, czy cena dotyczy całej dorożki czy osoby oraz limit miejsc).",
+    "ro": "Enjoy a relaxed, atmospheric evening in Hurghada with a scenic horse-drawn carriage ride followed by a lively evening show. Ideal for couples and families looking to enjoy local charm and entertainment without strenuous riding.\n\nPrice: €45 (please confirm whether the rate applies per carriage or per person, along with group capacity and child seating, before booking)."
+  },
+  "timeFrom": "17:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 45,
+  "childPrice": 45,
+  "highlights": [
+    {
+      "en": "Relaxed horse-drawn carriage ride",
+      "fr": "Balade tranquille en calèche",
+      "ru": "Entspannte Pferdekutschfahrt",
+      "pl": "Spokojna przejażdżka dorożką konną",
+      "ro": "Relaxed horse-drawn carriage ride"
+    },
+    {
+      "en": "Lively evening entertainment and show",
+      "fr": "Animation et spectacle en soirée",
+      "ru": "Unterhaltsame Abendshow",
+      "pl": "Żywiołowe wieczorne widowisko",
+      "ro": "Lively evening entertainment and show"
+    },
+    {
+      "en": "Ideal for families and couples of all ages",
+      "fr": "Idéal pour familles et couples",
+      "ru": "Ideal für Familien und Paare",
+      "pl": "Idealne dla rodzin i par w każdym wieku",
+      "ro": "Ideal for families and couples of all ages"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Horse carriage ride with driver",
+      "fr": "Balade en calèche avec cocher",
+      "ru": "Kutschfahrt mit Kutscher",
+      "pl": "Przejażdżka dorożką z woźnicą",
+      "ro": "Horse carriage ride with driver"
+    },
+    {
+      "en": "Evening show admission",
+      "fr": "Accès au spectacle en soirée",
+      "ru": "Eintritt zur Abendshow",
+      "pl": "Wstęp na wieczorne show",
+      "ro": "Evening show admission"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional drinks and professional photos",
+      "fr": "Boissons et photos en option",
+      "ru": "Optionale Getränke und Fotos",
+      "pl": "Opcjonalne napoje i zdjęcia",
+      "ro": "Optional drinks and professional photos"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Comfortable evening attire",
+      "fr": "Tenue confortable pour la soirée",
+      "ru": "Bequeme Abendkleidung",
+      "pl": "Wygodne ubranie na wieczór",
+      "ro": "Comfortable evening attire"
+    },
+    {
+      "en": "Light jacket or wrap",
+      "fr": "Veste légère ou étole",
+      "ru": "Leichte Jacke",
+      "pl": "Lekka kurtka lub szal",
+      "ro": "Light jacket or wrap"
+    },
+    {
+      "en": "Camera or smartphone",
+      "fr": "Appareil photo ou smartphone",
+      "ru": "Kamera oder Smartphone",
+      "pl": "Aparat lub smartfon",
+      "ro": "Camera or smartphone"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 35
+}

@@ -1,0 +1,125 @@
+{
+  "destinationId": 3,
+  "tripTypeId": 6,
+  "name": {
+    "en": "Nile River Cruise – Aswan to Luxor (4 Days / 3 Nights)",
+    "fr": "Croisière sur le Nil – Assouan à Louxor (4 jours / 3 nuits)",
+    "ru": "Nilkreuzfahrt – Assuan nach Luxor (4 Tage / 3 Nächte)",
+    "pl": "Rejs po Nilu – Asuan do Luksoru (4 dni / 3 noce)",
+    "ro": "Nile River Cruise – Aswan to Luxor (4 Days / 3 Nights)"
+  },
+  "description": {
+    "en": "Sail Egypt’s legendary Nile River from Aswan to Luxor on a classic 4-day, 3-night cruise. Unwind aboard your floating hotel while drifting past palm-fringed riverbanks and visiting timeless landmarks between Aswan and Luxor, including Kom Ombo, Edfu and Luxor’s grand temples.\n\nPrice: €700. Exact ship category, cabin occupancy, sailing dates, transfers and entrance tickets are confirmed upon booking.",
+    "fr": "Naviguez sur le mythique Nil d’Assouan à Louxor lors d’une croisière classique de 4 jours et 3 nuits. Détendez-vous à bord de votre hôtel flottant au fil des rives bordées de palmiers et découvrez les grands sites entre Assouan et Louxor, dont Kôm Ombo, Edfou et les temples de Louxor.\n\nTarif : 700 €. La catégorie du bateau, le type de cabine, les dates, transferts et billets sont confirmés lors de la réservation.",
+    "ru": "Fahren Sie auf einer klassischen 4-tägigen Nilkreuzfahrt (3 Nächte) von Assuan nach Luxor. Entspannen Sie an Bord Ihres schwimmenden Hotels, gleiten Sie an Palmenufern vorbei und entdecken Sie zeitlose Sehenswürdigkeiten wie Kom Ombo, Edfu und die Tempel von Luxor.\n\nPreis: 700 €. Schiffskategorie, Kabine, Reisedaten, Transfers und Eintritte werden bei der Buchung bestätigt.",
+    "pl": "Popłyń legendarnym Nilem z Asuanu do Luksoru podczas klasycznego 4-dniowego rejsu (3 noce). Zrelaksuj się na pokładzie pływającego hotelu, podziwiając palmowe brzegi i zwiedzając ponadczasowe zabytki między Asuanem a Luksorem — w tym Kom Ombo, Edfu oraz świątynie Luksoru.\n\nCena: 700 €. Standard statku, typ kabiny, terminy, transfery i bilety wstępu potwierdzane są przy rezerwacji.",
+    "ro": "Sail Egypt’s legendary Nile River from Aswan to Luxor on a classic 4-day, 3-night cruise. Unwind aboard your floating hotel while drifting past palm-fringed riverbanks and visiting timeless landmarks between Aswan and Luxor, including Kom Ombo, Edfu and Luxor’s grand temples.\n\nPrice: €700. Exact ship category, cabin occupancy, sailing dates, transfers and entrance tickets are confirmed upon booking."
+  },
+  "timeFrom": "10:00:00",
+  "durationValue": 4,
+  "durationType": 1,
+  "adultPrice": 700,
+  "childPrice": 700,
+  "highlights": [
+    {
+      "en": "Classic 4-day / 3-night Nile cruise route",
+      "fr": "Croisière classique de 4 jours / 3 nuits sur le Nil",
+      "ru": "Klassische 4-Tage-/3-Nächte-Nilkreuzfahrt",
+      "pl": "Klasyczny 4-dniowy rejs po Nilu (3 noce)",
+      "ro": "Classic 4-day / 3-night Nile cruise route"
+    },
+    {
+      "en": "Sail from Aswan past Kom Ombo and Edfu to Luxor",
+      "fr": "Navigation d’Assouan à Louxor via Kôm Ombo et Edfou",
+      "ru": "Von Assuan über Kom Ombo und Edfu nach Luxor",
+      "pl": "Trasa z Asuanu przez Kom Ombo i Edfu do Luksoru",
+      "ro": "Sail from Aswan past Kom Ombo and Edfu to Luxor"
+    },
+    {
+      "en": "Scenic sundeck views along the Nile River",
+      "fr": "Vues panoramiques depuis le pont soleil",
+      "ru": "Panoramablick vom Sonnendeck",
+      "pl": "Malownicze widoki z pokładu słonecznego",
+      "ro": "Scenic sundeck views along the Nile River"
+    },
+    {
+      "en": "Guided visits to iconic ancient Egyptian temples",
+      "fr": "Visites guidées des grands temples égyptiens",
+      "ru": "Geführte Besuche bedeutender Tempel",
+      "pl": "Zwiedzanie najsłynniejszych świątyń z przewodnikiem",
+      "ro": "Guided visits to iconic ancient Egyptian temples"
+    }
+  ],
+  "includes": [
+    {
+      "en": "3 nights cabin accommodation aboard Nile cruise ship",
+      "fr": "3 nuits en cabine à bord du bateau",
+      "ru": "3 Nächte Kabinenunterkunft an Bord",
+      "pl": "3 noclegi w kabinie na statku wycieczkowym",
+      "ro": "3 nights cabin accommodation aboard Nile cruise ship"
+    },
+    {
+      "en": "Full-board meals on board (per confirmed ship)",
+      "fr": "Pension complète à bord",
+      "ru": "Vollpension an Bord",
+      "pl": "Pełne wyżywienie na pokładzie",
+      "ro": "Full-board meals on board (per confirmed ship)"
+    },
+    {
+      "en": "Professional Egyptologist guide during excursions",
+      "fr": "Guide égyptologue pendant les visites",
+      "ru": "Professioneller Ägyptologe bei den Ausflügen",
+      "pl": "Przewodnik egiptolog podczas zwiedzania",
+      "ro": "Professional Egyptologist guide during excursions"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Beverages, personal expenses and gratuities",
+      "fr": "Boissons, dépenses personnelles et pourboires",
+      "ru": "Getränke, persönliche Ausgaben und Trinkgelder",
+      "pl": "Napoje, wydatki osobiste i napiwki",
+      "ro": "Beverages, personal expenses and gratuities"
+    },
+    {
+      "en": "Optional excursions and single-cabin supplement",
+      "fr": "Excursions optionnelles et supplément single",
+      "ru": "Optionale Ausflüge und Einzelkabinenzuschlag",
+      "pl": "Opcjonalne wycieczki i dopłata do kabiny jednoosobowej",
+      "ro": "Optional excursions and single-cabin supplement"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Passport and travel documents",
+      "fr": "Passeport et documents de voyage",
+      "ru": "Reisepass und Reisedokumente",
+      "pl": "Paszport i dokumenty podróży",
+      "ro": "Passport and travel documents"
+    },
+    {
+      "en": "Comfortable walking shoes and sun protection",
+      "fr": "Chaussures de marche et protection solaire",
+      "ru": "Bequeme Schuhe und Sonnenschutz",
+      "pl": "Wygodne buty i ochrona przeciwsłoneczna",
+      "ro": "Comfortable walking shoes and sun protection"
+    },
+    {
+      "en": "Swimwear, light daywear and evening layer",
+      "fr": "Maillot, tenue légère et vêtement de soirée",
+      "ru": "Badekleidung, leichte Tages- und Abendkleidung",
+      "pl": "Strój kąpielowy, lekkie ubrania i okrycie na wieczór",
+      "ro": "Swimwear, light daywear and evening layer"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 37
+}

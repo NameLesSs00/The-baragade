@@ -1,0 +1,125 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 14,
+  "name": {
+    "en": "Red Sea Speedboat Trip from Hurghada",
+    "fr": "Excursion en bateau rapide en mer Rouge",
+    "ru": "Speedboot-Ausflug auf dem Roten Meer ab Hurghada",
+    "pl": "Rejs łodzią motorową (speedboat) po Morzu Czerwonym",
+    "ro": "Red Sea Speedboat Trip from Hurghada"
+  },
+  "description": {
+    "en": "Cruise across the sparkling turquoise waters of the Red Sea aboard a fast speedboat from Hurghada. Enjoy exhilarating speed, flexible coastal exploration and scenic photo views along the islands and clear lagoons, with opportunities for swimming or snorkeling stops along the route.\n\nPrice: €150. Please confirm whether the quoted price applies per boat or per person, as well as passenger capacity and child rules, before booking.",
+    "fr": "Filez sur les eaux turquoise de la mer Rouge à bord d’un bateau rapide au départ de Hurghada. Profitez de sensations fortes, d’une exploration flexible du littoral et de superbes vues sur les îles et lagons translucides, avec des arrêts possibles pour la baignade ou le snorkeling.\n\nTarif : 150 €. Veuillez confirmer avant la réservation si le prix s’entend par bateau ou par personne, ainsi que la capacité et les conditions pour les enfants.",
+    "ru": "Fahren Sie mit einem schnellen Speedboot ab Hurghada über das glitzernde türkisfarbene Wasser des Roten Meeres. Erleben Sie Tempo, flexible Küstenerkundungen und tolle Ausblicke auf Inseln und Lagunen mit Gelegenheiten für Bade- oder Schnorchelstopps unterwegs.\n\nPreis: 150 €. Bitte bestätigen Sie vor der Buchung, ob der Preis pro Boot oder pro Person gilt sowie die Kapazität und Kinderregelungen.",
+    "pl": "Płyń po lśniących, turkusowych wodach Morza Czerwonego szybką łodzią motorową z Hurghady. Poczuj adrenalinę, odkrywaj wybrzeże we własnym tempie i podziwiaj wyspy oraz przejrzyste laguny z okazją do postojów na kąpiel i snorkeling.\n\nCena: 150 €. Przed rezerwacją prosimy potwierdzić, czy cena dotyczy całej łodzi czy osoby, a także limit pasażerów i zasady dla dzieci.",
+    "ro": "Cruise across the sparkling turquoise waters of the Red Sea aboard a fast speedboat from Hurghada. Enjoy exhilarating speed, flexible coastal exploration and scenic photo views along the islands and clear lagoons, with opportunities for swimming or snorkeling stops along the route.\n\nPrice: €150. Please confirm whether the quoted price applies per boat or per person, as well as passenger capacity and child rules, before booking."
+  },
+  "timeFrom": "09:00:00",
+  "durationValue": 4,
+  "durationType": 0,
+  "adultPrice": 150,
+  "childPrice": 150,
+  "highlights": [
+    {
+      "en": "High-speed Red Sea boat adventure",
+      "fr": "Sortie en bateau rapide sur la mer Rouge",
+      "ru": "Schnelles Bootsabenteuer auf dem Roten Meer",
+      "pl": "Ekscytujący rejs szybką łodzią po Morzu Czerwonym",
+      "ro": "High-speed Red Sea boat adventure"
+    },
+    {
+      "en": "Panoramic views of Hurghada coastline and islands",
+      "fr": "Vues panoramiques sur la côte et les îles de Hurghada",
+      "ru": "Panoramablick auf die Küste und Inseln von Hurghada",
+      "pl": "Panoramiczne widoki wybrzeża i wysp Hurghady",
+      "ro": "Panoramic views of Hurghada coastline and islands"
+    },
+    {
+      "en": "Flexible route with swimming & snorkeling stops",
+      "fr": "Itinéraire flexible avec arrêts baignade et snorkeling",
+      "ru": "Flexible Route mit Bade- und Schnorchelstopps",
+      "pl": "Elastyczna trasa z postojami na kąpiel i snorkeling",
+      "ro": "Flexible route with swimming & snorkeling stops"
+    },
+    {
+      "en": "Great photo opportunities on clear lagoons",
+      "fr": "Superbes photos sur des lagons cristallins",
+      "ru": "Tolle Fotomotive in klaren Lagunen",
+      "pl": "Świetne okazje do zdjęć na turkusowych lagunach",
+      "ro": "Great photo opportunities on clear lagoons"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Speedboat rental with experienced captain",
+      "fr": "Bateau rapide avec capitaine expérimenté",
+      "ru": "Speedboot mit erfahrenem Kapitän",
+      "pl": "Łódź motorowa z doświadczonym kapitanem",
+      "ro": "Speedboat rental with experienced captain"
+    },
+    {
+      "en": "Life jackets and safety equipment on board",
+      "fr": "Gilets de sauvetage et équipement de sécurité",
+      "ru": "Schwimmwesten und Sicherheitsausrüstung",
+      "pl": "Kamizelki ratunkowe i sprzęt bezpieczeństwa",
+      "ro": "Life jackets and safety equipment on board"
+    },
+    {
+      "en": "Fuel for the confirmed itinerary",
+      "fr": "Carburant pour l’itinéraire confirmé",
+      "ru": "Treibstoff für die bestätigte Route",
+      "pl": "Paliwo na potwierdzoną trasę",
+      "ro": "Fuel for the confirmed itinerary"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional island entrance fees and extras",
+      "fr": "Frais d’entrée sur les îles et extras en option",
+      "ru": "Optionale Inseleintrittsgebühren und Extras",
+      "pl": "Opcjonalne opłaty za wstęp na wyspy i dodatki",
+      "ro": "Optional island entrance fees and extras"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen, hat and sunglasses",
+      "fr": "Crème solaire, chapeau et lunettes de soleil",
+      "ru": "Sonnenschutz, Hut und Sonnenbrille",
+      "pl": "Krem z filtrem, czapka i okulary przeciwsłoneczne",
+      "ro": "Sunscreen, hat and sunglasses"
+    },
+    {
+      "en": "Waterproof pouch for phone and camera",
+      "fr": "Pochette étanche pour téléphone et appareil photo",
+      "ru": "Wasserdichte Hülle für Handy und Kamera",
+      "pl": "Wodoodporne etui na telefon i aparat",
+      "ro": "Waterproof pouch for phone and camera"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 20
+}

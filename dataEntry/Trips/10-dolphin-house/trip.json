@@ -1,0 +1,132 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 2,
+  "name": {
+    "en": "Dolphin House Boat Trip & Snorkeling",
+    "fr": "Excursion en bateau à Dolphin House et snorkeling",
+    "ru": "Dolphin House Bootstour & Schnorcheln",
+    "pl": "Rejs na Dolphin House i snorkeling z Hurghady",
+    "ro": "Dolphin House Boat Trip & Snorkeling"
+  },
+  "description": {
+    "en": "Sail out on the Red Sea to the famous Dolphin House reef area near Hurghada for a full day of boating, swimming and snorkeling. Watch for wild dolphins in their natural habitat (sightings are not guaranteed), explore vibrant coral gardens and relax on deck with lunch and drinks included.\n\nPrice: €30 per adult. Child price (ages 6–10): €20. Infants aged 0–6: free.",
+    "fr": "Naviguez sur la mer Rouge jusqu’à la célèbre zone de récifs de Dolphin House près de Hurghada pour une journée de bateau, baignade et snorkeling. Tentez d’observer les dauphins sauvages dans leur milieu naturel (observation non garantie), explorez les jardins de corail et détendez-vous à bord avec déjeuner inclus.\n\nTarif : 30 € par adulte. Tarif enfant (6–10 ans) : 20 €. Bébés de 0–6 ans : gratuit.",
+    "ru": "Fahren Sie mit dem Boot aufs Rote Meer zum berühmten Riffgebiet Dolphin House bei Hurghada für einen ganzen Tag voller Schwimmen und Schnorcheln. Halten Sie Ausschau nach wilden Delfinen in freier Natur (Sichtung nicht garantiert), erkunden Sie farbenfrohe Korallengärten und entspannen Sie an Deck mit Mittagessen an Bord.\n\nPreis: 30 € pro Erwachsenem. Kinderpreis (6–10 Jahre): 20 €. Babys (0–6 Jahre): kostenlos.",
+    "pl": "Wypłyń po Morzu Czerwonym w słynną okolicę raf Dolphin House niedaleko Hurghady na całodniowy rejs, kąpiel i snorkeling. Wypatruj dzikich delfinów w ich naturalnym środowisku (obserwacja nie jest gwarantowana), odkrywaj barwne ogrody koralowe i relaksuj się na pokładzie z lunchem w cenie.\n\nCena: 30 € za osobę dorosłą. Cena dla dziecka (6–10 lat): 20 €. Dzieci w wieku 0–6 lat: bezpłatnie.",
+    "ro": "Sail out on the Red Sea to the famous Dolphin House reef area near Hurghada for a full day of boating, swimming and snorkeling. Watch for wild dolphins in their natural habitat (sightings are not guaranteed), explore vibrant coral gardens and relax on deck with lunch and drinks included.\n\nPrice: €30 per adult. Child price (ages 6–10): €20. Infants aged 0–6: free."
+  },
+  "timeFrom": "08:00:00",
+  "durationValue": 8,
+  "durationType": 0,
+  "adultPrice": 30,
+  "childPrice": 20,
+  "highlights": [
+    {
+      "en": "Cruise to the famous Dolphin House reef area",
+      "fr": "Croisière vers le célèbre récif Dolphin House",
+      "ru": "Bootsfahrt zum berühmten Dolphin-House-Riff",
+      "pl": "Rejs w słynną okolicę raf Dolphin House",
+      "ro": "Cruise to the famous Dolphin House reef area"
+    },
+    {
+      "en": "Chance to spot wild dolphins in the Red Sea",
+      "fr": "Chance d’observer des dauphins sauvages",
+      "ru": "Chance, wilde Delfine im Roten Meer zu sehen",
+      "pl": "Szansa na spotkanie dzikich delfinów",
+      "ro": "Chance to spot wild dolphins in the Red Sea"
+    },
+    {
+      "en": "Guided snorkeling stops at coral reefs",
+      "fr": "Arrêts snorkeling guidés sur les récifs",
+      "ru": "Geführte Schnorchelstopps an Korallenriffen",
+      "pl": "Postoje na snorkeling przy rafach koralowych",
+      "ro": "Guided snorkeling stops at coral reefs"
+    },
+    {
+      "en": "Lunch and soft drinks served on board",
+      "fr": "Déjeuner et boissons sans alcool à bord",
+      "ru": "Mittagessen und alkoholfreie Getränke an Bord",
+      "pl": "Lunch i napoje bezalkoholowe na pokładzie",
+      "ro": "Lunch and soft drinks served on board"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Full-day boat trip and snorkeling stops",
+      "fr": "Sortie bateau journée complète et arrêts snorkeling",
+      "ru": "Ganztägige Bootstour mit Schnorchelstopps",
+      "pl": "Całodniowy rejs i postoje na snorkeling",
+      "ro": "Full-day boat trip and snorkeling stops"
+    },
+    {
+      "en": "Snorkeling mask, fins and life jacket",
+      "fr": "Masque, palmes et gilet de sauvetage",
+      "ru": "Schnorchelausrüstung und Schwimmweste",
+      "pl": "Maska, płetwy i kamizelka ratunkowa",
+      "ro": "Snorkeling mask, fins and life jacket"
+    },
+    {
+      "en": "Lunch and soft drinks on board",
+      "fr": "Déjeuner et boissons sans alcool à bord",
+      "ru": "Mittagessen und alkoholfreie Getränke",
+      "pl": "Lunch i napoje bezalkoholowe na pokładzie",
+      "ro": "Lunch and soft drinks on board"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional photos and videos",
+      "fr": "Photos et vidéos en option",
+      "ru": "Optionale Fotos und Videos",
+      "pl": "Opcjonalne zdjęcia i filmy",
+      "ro": "Optional photos and videos"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen, hat and sunglasses",
+      "fr": "Crème solaire, chapeau et lunettes de soleil",
+      "ru": "Sonnenschutz, Hut und Sonnenbrille",
+      "pl": "Krem z filtrem, czapka i okulary przeciwsłoneczne",
+      "ro": "Sunscreen, hat and sunglasses"
+    },
+    {
+      "en": "Waterproof pouch for phone",
+      "fr": "Pochette étanche pour téléphone",
+      "ru": "Wasserdichte Handyhülle",
+      "pl": "Wodoodporne etui na telefon",
+      "ro": "Waterproof pouch for phone"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 28
+}

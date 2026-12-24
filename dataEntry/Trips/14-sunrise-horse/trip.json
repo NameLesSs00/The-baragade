@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 5,
+  "name": {
+    "en": "Sunrise Horse Riding in Hurghada",
+    "fr": "Balade à cheval au lever du soleil à Hurghada",
+    "ru": "Sonnenaufgangs-Ausritt in Hurghada",
+    "pl": "Jazda konna o wschodzie słońca w Hurghadzie",
+    "ro": "Sunrise Horse Riding in Hurghada"
+  },
+  "description": {
+    "en": "Greet the new day from the saddle on a peaceful sunrise horse riding experience in Hurghada. Ride through calm morning scenery as the first golden rays illuminate the desert and Red Sea horizon — guided and suited to your riding comfort level.\n\nPrice: €45 per adult. Child price: €45. Children under 12 and infants are not permitted.",
+    "fr": "Saluez le jour depuis la selle lors d’une paisible balade à cheval au lever du soleil à Hurghada. Profitez du calme matinal lorsque les premiers rayons dorent l’horizon entre désert et mer Rouge, avec un accompagnement adapté à votre niveau.\n\nTarif : 45 € par adulte. Tarif enfant : 45 €. Interdit aux moins de 12 ans et aux bébés.",
+    "ru": "Begrüßen Sie den neuen Tag im Sattel bei einem ruhigen Sonnenaufgangs-Ausritt in Hurghada. Reiten Sie durch die friedliche Morgenlandschaft, wenn die ersten goldenen Strahlen den Horizont über Wüste und Rotem Meer erleuchten.\n\nPreis: 45 € pro Erwachsenem. Kinderpreis: 45 €. Nicht erlaubt für Kinder unter 12 Jahren und Babys.",
+    "pl": "Przywitaj nowy dzień w siodle podczas spokojnej jazdy konnej o wschodzie słońca w Hurghadzie. Jedź przez cichy poranny krajobraz, gdy pierwsze złote promienie rozświetlają horyzont pustyni i Morza Czerwonego.\n\nCena: 45 € za osobę dorosłą. Cena dla dziecka: 45 €. Zabronione dla dzieci poniżej 12 lat i niemowląt.",
+    "ro": "Greet the new day from the saddle on a peaceful sunrise horse riding experience in Hurghada. Ride through calm morning scenery as the first golden rays illuminate the desert and Red Sea horizon — guided and suited to your riding comfort level.\n\nPrice: €45 per adult. Child price: €45. Children under 12 and infants are not permitted."
+  },
+  "timeFrom": "05:30:00",
+  "durationValue": 2,
+  "durationType": 0,
+  "adultPrice": 45,
+  "childPrice": 45,
+  "highlights": [
+    {
+      "en": "Peaceful guided ride at golden sunrise",
+      "fr": "Balade guidée paisible au lever du soleil",
+      "ru": "Ruhiger geführter Ausritt bei Sonnenaufgang",
+      "pl": "Spokojna przejażdżka z przewodnikiem o świcie",
+      "ro": "Peaceful guided ride at golden sunrise"
+    },
+    {
+      "en": "Cool morning air and uncrowded scenery",
+      "fr": "Fraîcheur matinale et paysages tranquilles",
+      "ru": "Kühle Morgenluft und ruhige Landschaft",
+      "pl": "Chłodny poranek i brak tłumów",
+      "ro": "Cool morning air and uncrowded scenery"
+    },
+    {
+      "en": "Unforgettable photo opportunities",
+      "fr": "Superbes opportunités photo",
+      "ru": "Unvergessliche Fotomomente",
+      "pl": "Wyjątkowe okazje do zdjęć",
+      "ro": "Unforgettable photo opportunities"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel",
+      "ru": "Hin- und Rücktransfer vom Hotel",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Guided horse ride matched to experience level",
+      "fr": "Balade à cheval encadrée selon le niveau",
+      "ru": "Geführter Ausritt passend zum Niveau",
+      "pl": "Jazda konna z przewodnikiem dopasowana do poziomu",
+      "ro": "Guided horse ride matched to experience level"
+    },
+    {
+      "en": "Riding helmet and safety instructions",
+      "fr": "Casque d’équitation et consignes de sécurité",
+      "ru": "Reithelm und Sicherheitseinweisung",
+      "pl": "Kask jeździecki i instruktaż",
+      "ro": "Riding helmet and safety instructions"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Optional professional photos",
+      "fr": "Photos professionnelles en option",
+      "ru": "Optionale professionelle Fotos",
+      "pl": "Opcjonalne profesjonalne zdjęcia",
+      "ro": "Optional professional photos"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Long trousers and closed-toe shoes",
+      "fr": "Pantalon long et chaussures fermées",
+      "ru": "Lange Hose und geschlossene Schuhe",
+      "pl": "Długie spodnie i pełne buty",
+      "ro": "Long trousers and closed-toe shoes"
+    },
+    {
+      "en": "Light jacket for early morning",
+      "fr": "Veste légère pour le petit matin",
+      "ru": "Leichte Jacke für den frühen Morgen",
+      "pl": "Lekka kurtka na wczesny poranek",
+      "ro": "Light jacket for early morning"
+    },
+    {
+      "en": "Water and sunglasses",
+      "fr": "Eau et lunettes de soleil",
+      "ru": "Wasser und Sonnenbrille",
+      "pl": "Woda i okulary przeciwsłoneczne",
+      "ro": "Water and sunglasses"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 32
+}

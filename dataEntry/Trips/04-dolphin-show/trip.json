@@ -1,0 +1,111 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 17,
+  "name": {
+    "en": "Dolphin Show in Hurghada",
+    "fr": "Spectacle de dauphins à Hurghada",
+    "ru": "Delfinshow in Hurghada",
+    "pl": "Pokaz delfinów w Hurghadzie",
+    "ro": "Dolphin Show in Hurghada"
+  },
+  "description": {
+    "en": "Enjoy an entertaining family outing at the Hurghada Dolphin Show. Watch impressive acrobatics, synchronized jumps and playful routines performed by dolphins alongside their trainers in an open-air arena. A lively, easy-to-plan activity that children and adults alike will remember.\n\nPrice: €15 per adult. Child price (ages 5–11): €10. Infants aged 0–5: free.",
+    "fr": "Profitez d’une sortie familiale divertissante au spectacle de dauphins de Hurghada. Admirez des acrobaties impressionnantes, des sauts synchronisés et des numéros ludiques réalisés par les dauphins avec leurs dresseurs. Une activité conviviale qui plaît autant aux enfants qu’aux adultes.\n\nTarif : 15 € par adulte. Tarif enfant (5–11 ans) : 10 €. Bébés de 0–5 ans : gratuit.",
+    "ru": "Genießen Sie einen unterhaltsamen Familienausflug zur Delfinshow in Hurghada. Erleben Sie beeindruckende Akrobatik, synchrone Sprünge und verspielte Vorführungen der Delfine mit ihren Trainern. Ein lebhaftes Erlebnis für Kinder und Erwachsene.\n\nPreis: 15 € pro Erwachsenem. Kinderpreis (5–11 Jahre): 10 €. Babys (0–5 Jahre): kostenlos.",
+    "pl": "Wybierz się na rodzinny wypad na pokaz delfinów w Hurghadzie. Podziwiaj imponujące akrobacje, synchroniczne skoki i zabawne występy delfinów ze swoimi trenerami. Lekka i pełna uśmiechu atrakcja, która zachwyci zarówno dzieci, jak i dorosłych.\n\nCena: 15 € za osobę dorosłą. Cena dla dziecka (5–11 lat): 10 €. Dzieci w wieku 0–5 lat: bezpłatnie.",
+    "ro": "Enjoy an entertaining family outing at the Hurghada Dolphin Show. Watch impressive acrobatics, synchronized jumps and playful routines performed by dolphins alongside their trainers in an open-air arena. A lively, easy-to-plan activity that children and adults alike will remember.\n\nPrice: €15 per adult. Child price (ages 5–11): €10. Infants aged 0–5: free."
+  },
+  "timeFrom": "10:00:00",
+  "durationValue": 2,
+  "durationType": 0,
+  "adultPrice": 15,
+  "childPrice": 10,
+  "highlights": [
+    {
+      "en": "Live dolphin performance and acrobatics",
+      "fr": "Spectacle vivant de dauphins et acrobaties",
+      "ru": "Live-Delfinshow mit Akrobatik",
+      "pl": "Pokaz delfinów na żywo i akrobacje",
+      "ro": "Live dolphin performance and acrobatics"
+    },
+    {
+      "en": "Fun, family-friendly seating arena",
+      "fr": "Spectacle convivial adapté aux familles",
+      "ru": "Familienfreundliche Arena",
+      "pl": "Przyjazna dla rodzin arena widowiskowa",
+      "ro": "Fun, family-friendly seating arena"
+    },
+    {
+      "en": "Short excursion ideal for any holiday schedule",
+      "fr": "Sortie courte facile à intégrer au séjour",
+      "ru": "Kurzer Ausflug, ideal für jeden Urlaubsplan",
+      "pl": "Krótka atrakcja łatwa do dopasowania do planu dnia",
+      "ro": "Short excursion ideal for any holiday schedule"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip hotel transfers in Hurghada",
+      "fr": "Transferts aller-retour depuis l’hôtel à Hurghada",
+      "ru": "Hin- und Rücktransfer vom Hotel in Hurghada",
+      "pl": "Transfery z i do hotelu w Hurghadzie",
+      "ro": "Round-trip hotel transfers in Hurghada"
+    },
+    {
+      "en": "Standard admission ticket to the dolphin show",
+      "fr": "Billet d’entrée standard pour le spectacle",
+      "ru": "Standard-Eintrittskarte zur Delfinshow",
+      "pl": "Standardowy bilet wstępu na pokaz delfinów",
+      "ro": "Standard admission ticket to the dolphin show"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Food, drinks and personal expenses",
+      "fr": "Nourriture, boissons et dépenses personnelles",
+      "ru": "Speisen, Getränke und persönliche Ausgaben",
+      "pl": "Jedzenie, napoje i wydatki osobiste",
+      "ro": "Food, drinks and personal expenses"
+    },
+    {
+      "en": "Optional photos with dolphins after the show",
+      "fr": "Photos avec les dauphins après le spectacle (en option)",
+      "ru": "Optionale Fotos mit Delfinen nach der Show",
+      "pl": "Opcjonalne zdjęcia z delfinami po pokazie",
+      "ro": "Optional photos with dolphins after the show"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Camera or smartphone",
+      "fr": "Appareil photo ou smartphone",
+      "ru": "Kamera oder Smartphone",
+      "pl": "Aparat lub smartfon",
+      "ro": "Camera or smartphone"
+    },
+    {
+      "en": "Sunglasses and light clothing",
+      "fr": "Lunettes de soleil et vêtements légers",
+      "ru": "Sonnenbrille und leichte Kleidung",
+      "pl": "Okulary przeciwsłoneczne i lekkie ubranie",
+      "ro": "Sunglasses and light clothing"
+    },
+    {
+      "en": "Water bottle",
+      "fr": "Bouteille d’eau",
+      "ru": "Wasserflasche",
+      "pl": "Butelka wody",
+      "ro": "Water bottle"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 22
+}

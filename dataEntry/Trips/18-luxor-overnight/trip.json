@@ -1,0 +1,125 @@
+{
+  "destinationId": 3,
+  "tripTypeId": 6,
+  "name": {
+    "en": "Luxor Overnight Tour (2 Days / 1 Night)",
+    "fr": "Excursion de 2 jours à Louxor avec nuitée",
+    "ru": "Luxor-Übernachtungstour (2 Tage / 1 Nacht)",
+    "pl": "Dwudniowa wycieczka do Luksoru z noclegiem",
+    "ro": "Luxor Overnight Tour (2 Days / 1 Night)"
+  },
+  "description": {
+    "en": "Immerse yourself in ancient Egypt on an unhurried 2-day, 1-night cultural tour to Luxor. With an overnight stay in the heart of Upper Egypt, you have more time to explore the iconic temples of Karnak and Luxor, the Valley of the Kings and the West Bank monuments at a relaxed pace with a knowledgeable guide.\n\nPrice: €250. Child rates, hotel category and exact monument tickets are confirmed upon booking.",
+    "fr": "Plongez dans l’Égypte antique lors d’un circuit culturel de 2 jours et 1 nuit à Louxor. Grâce à la nuitée sur place, prenez le temps de visiter les temples de Karnak et de Louxor, la Vallée des Rois et la rive ouest à un rythme détendu avec un guide expert.\n\nTarif : 250 €. Les tarifs enfant, la catégorie d’hôtel et les billets de visite sont confirmés lors de la réservation.",
+    "ru": "Tauchen Sie auf einer entspannten 2-tägigen Kulturreise mit Übernachtung in Luxor in das alte Ägypten ein. Genießen Sie mehr Zeit für den Karnak- und Luxor-Tempel, das Tal der Könige und die Monumente am Westufer in Begleitung eines sachkundigen Guides.\n\nPreis: 250 €. Kinderpreise, Hotelkategorie und genaue Eintrittstickets werden bei der Buchung bestätigt.",
+    "pl": "Zanurz się w starożytnym Egipcie podczas spokojnej, 2-dniowej wycieczki do Luksoru z noclegiem. Dzięki pobytowi na miejscu masz więcej czasu na zwiedzanie świątyń w Karnaku i Luksorze, Doliny Królów oraz zabytków Zachodniego Brzegu z doświadczonym przewodnikiem.\n\nCena: 250 €. Stawki dla dzieci, standard hotelu i dokładne bilety wstępu potwierdzane są przy rezerwacji.",
+    "ro": "Immerse yourself in ancient Egypt on an unhurried 2-day, 1-night cultural tour to Luxor. With an overnight stay in the heart of Upper Egypt, you have more time to explore the iconic temples of Karnak and Luxor, the Valley of the Kings and the West Bank monuments at a relaxed pace with a knowledgeable guide.\n\nPrice: €250. Child rates, hotel category and exact monument tickets are confirmed upon booking."
+  },
+  "timeFrom": "04:00:00",
+  "durationValue": 2,
+  "durationType": 1,
+  "adultPrice": 250,
+  "childPrice": 250,
+  "highlights": [
+    {
+      "en": "Two relaxed days exploring ancient Luxor",
+      "fr": "Deux jours détendus pour découvrir Louxor",
+      "ru": "Zwei entspannte Tage im antiken Luxor",
+      "pl": "Dwa spokojne dni zwiedzania starożytnego Luksoru",
+      "ro": "Two relaxed days exploring ancient Luxor"
+    },
+    {
+      "en": "Karnak Temple and Valley of the Kings",
+      "fr": "Temple de Karnak et Vallée des Rois",
+      "ru": "Karnak-Tempel und Tal der Könige",
+      "pl": "Świątynia w Karnaku i Dolina Królów",
+      "ro": "Karnak Temple and Valley of the Kings"
+    },
+    {
+      "en": "Overnight stay in Luxor with guide",
+      "fr": "Nuitée à Louxor avec guide",
+      "ru": "Übernachtung in Luxor mit Guide",
+      "pl": "Nocleg w Luksorze z opieką przewodnika",
+      "ro": "Overnight stay in Luxor with guide"
+    },
+    {
+      "en": "Richer pace than a single day trip",
+      "fr": "Rythme plus agréable qu’une excursion d’un jour",
+      "ru": "Entspannteres Tempo als ein Tagesausflug",
+      "pl": "Spokojniejsze tempo niż wycieczka jednodniowa",
+      "ro": "Richer pace than a single day trip"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Round-trip air-conditioned transport",
+      "fr": "Transport climatisé aller-retour",
+      "ru": "Klimatisierter Hin- und Rücktransfer",
+      "pl": "Klimatyzowany transport w obie strony",
+      "ro": "Round-trip air-conditioned transport"
+    },
+    {
+      "en": "1 night hotel accommodation in Luxor",
+      "fr": "1 nuit d’hôtel à Louxor",
+      "ru": "1 Übernachtung im Hotel in Luxor",
+      "pl": "1 nocleg w hotelu w Luksorze",
+      "ro": "1 night hotel accommodation in Luxor"
+    },
+    {
+      "en": "Professional Egyptologist tour guide",
+      "fr": "Guide égyptologue professionnel",
+      "ru": "Professioneller Ägyptologe als Guide",
+      "pl": "Profesjonalny przewodnik egiptolog",
+      "ro": "Professional Egyptologist tour guide"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses, drinks and tips",
+      "fr": "Dépenses personnelles, boissons et pourboires",
+      "ru": "Persönliche Ausgaben, Getränke und Trinkgelder",
+      "pl": "Wydatki osobiste, napoje i napiwki",
+      "ro": "Personal expenses, drinks and tips"
+    },
+    {
+      "en": "Optional activities (e.g. hot air balloon, felucca)",
+      "fr": "Activités en option (montgolfière, felouque)",
+      "ru": "Optionale Aktivitäten (Heißluftballon, Feluke)",
+      "pl": "Opcjonalne atrakcje (lot balonem, feluka)",
+      "ro": "Optional activities (e.g. hot air balloon, felucca)"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Passport or valid travel ID",
+      "fr": "Passeport ou pièce d’identité valide",
+      "ru": "Reisepass oder gültiger Ausweis",
+      "pl": "Paszport lub ważny dokument podróży",
+      "ro": "Passport or valid travel ID"
+    },
+    {
+      "en": "Comfortable walking shoes",
+      "fr": "Chaussures de marche confortables",
+      "ru": "Bequeme Wanderschuhe",
+      "pl": "Wygodne buty do chodzenia",
+      "ro": "Comfortable walking shoes"
+    },
+    {
+      "en": "Overnight essentials, sunscreen and hat",
+      "fr": "Affaires pour la nuit, crème solaire et chapeau",
+      "ru": "Übernachtungssachen, Sonnenschutz und Hut",
+      "pl": "Rzeczy na nocleg, krem z filtrem i czapka",
+      "ro": "Overnight essentials, sunscreen and hat"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 36
+}

@@ -1,0 +1,111 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 5,
+  "name": {
+    "en": "Panorama Wolf Experience in Hurghada",
+    "fr": "Expérience Panorama Wolf à Hurghada",
+    "ru": "Panorama Wolf Erlebnis in Hurghada",
+    "pl": "Atrakcja Panorama Wolf w Hurghadzie",
+    "ro": "Panorama Wolf Experience in Hurghada"
+  },
+  "description": {
+    "en": "Enjoy the Panorama Wolf experience during your stay in Hurghada. Take in scenic views and a memorable local outing organized with our Hurghada team. Exact venue, itinerary and transfer details will be confirmed upon booking.\n\nPrice: €20 per adult. Child price (ages 5–10): €10. Infants under 5: free.",
+    "fr": "Profitez de l’expérience Panorama Wolf pendant votre séjour à Hurghada. Découvrez un moment agréable organisé avec notre équipe locale. Le lieu exact, le programme et les détails du transfert seront confirmés lors de la réservation.\n\nTarif : 20 € par adulte. Tarif enfant (5–10 ans) : 10 €. Bébés de moins de 5 ans : gratuit.",
+    "ru": "Genießen Sie das Panorama Wolf Erlebnis während Ihres Aufenthalts in Hurghada. Freuen Sie sich auf einen besonderen Ausflug mit unserem Team vor Ort. Genauer Treffpunkt, Programm und Transferdetails werden bei der Buchung bestätigt.\n\nPreis: 20 € pro Erwachsenem. Kinderpreis (5–10 Jahre): 10 €. Kinder unter 5 Jahren: kostenlos.",
+    "pl": "Skorzystaj z atrakcji Panorama Wolf podczas pobytu w Hurghadzie. Ciesz się udanym wyjściem organizowanym z naszym lokalnym zespołem. Dokładne miejsce, program i szczegóły transferu zostaną potwierdzone przy rezerwacji.\n\nCena: 20 € za osobę dorosłą. Cena dla dziecka (5–10 lat): 10 €. Dzieci poniżej 5 lat: bezpłatnie.",
+    "ro": "Enjoy the Panorama Wolf experience during your stay in Hurghada. Take in scenic views and a memorable local outing organized with our Hurghada team. Exact venue, itinerary and transfer details will be confirmed upon booking.\n\nPrice: €20 per adult. Child price (ages 5–10): €10. Infants under 5: free."
+  },
+  "timeFrom": "09:00:00",
+  "durationValue": 3,
+  "durationType": 0,
+  "adultPrice": 20,
+  "childPrice": 10,
+  "highlights": [
+    {
+      "en": "Scenic Panorama Wolf excursion in Hurghada",
+      "fr": "Sortie Panorama Wolf à Hurghada",
+      "ru": "Panorama Wolf Ausflug in Hurghada",
+      "pl": "Wycieczka Panorama Wolf w Hurghadzie",
+      "ro": "Scenic Panorama Wolf excursion in Hurghada"
+    },
+    {
+      "en": "Organized with a local Red Sea team",
+      "fr": "Organisé avec une équipe locale",
+      "ru": "Organisiert mit einem lokalen Team",
+      "pl": "Organizowane z lokalnym zespołem",
+      "ro": "Organized with a local Red Sea team"
+    },
+    {
+      "en": "Great value for families and couples",
+      "fr": "Excellent rapport qualité-prix pour familles et couples",
+      "ru": "Gutes Preis-Leistungs-Verhältnis für Familien",
+      "pl": "Świetna cena dla rodzin i par",
+      "ro": "Great value for families and couples"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Panorama Wolf admission / confirmed activity",
+      "fr": "Entrée Panorama Wolf / activité confirmée",
+      "ru": "Eintritt Panorama Wolf / bestätigte Aktivität",
+      "pl": "Wstęp na Panorama Wolf / potwierdzona aktywność",
+      "ro": "Panorama Wolf admission / confirmed activity"
+    },
+    {
+      "en": "Local booking assistance and coordination",
+      "fr": "Assistance et coordination locale",
+      "ru": "Lokale Buchungsunterstützung",
+      "pl": "Lokalna obsługa i koordynacja",
+      "ro": "Local booking assistance and coordination"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    },
+    {
+      "en": "Optional food, drinks and photos",
+      "fr": "Repas, boissons et photos en option",
+      "ru": "Optionale Speisen, Getränke und Fotos",
+      "pl": "Opcjonalne jedzenie, napoje i zdjęcia",
+      "ro": "Optional food, drinks and photos"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Comfortable clothes and shoes",
+      "fr": "Vêtements et chaussures confortables",
+      "ru": "Bequeme Kleidung und Schuhe",
+      "pl": "Wygodne ubranie i buty",
+      "ro": "Comfortable clothes and shoes"
+    },
+    {
+      "en": "Sunglasses, hat and sunscreen",
+      "fr": "Lunettes de soleil, chapeau et crème solaire",
+      "ru": "Sonnenbrille, Hut und Sonnenschutz",
+      "pl": "Okulary przeciwsłoneczne, czapka i krem z filtrem",
+      "ro": "Sunglasses, hat and sunscreen"
+    },
+    {
+      "en": "Camera or smartphone",
+      "fr": "Appareil photo ou smartphone",
+      "ru": "Kamera oder Smartphone",
+      "pl": "Aparat lub smartfon",
+      "ro": "Camera or smartphone"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 24
+}

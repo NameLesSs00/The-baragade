@@ -1,0 +1,118 @@
+{
+  "destinationId": 1,
+  "tripTypeId": 16,
+  "name": {
+    "en": "Red Sea Water Games & Banana Boat Fun",
+    "fr": "Jeux aquatiques et bouées tractées en mer Rouge",
+    "ru": "Wasserspiele & Funsport am Roten Meer",
+    "pl": "Zabawy wodne i banan nad Morzem Czerwonym",
+    "ro": "Red Sea Water Games & Banana Boat Fun"
+  },
+  "description": {
+    "en": "Add a burst of fun to your Hurghada beach day with exciting inflatable water games on the Red Sea. Ride classic towable favorites such as banana boat or sofa boat across sunny turquoise waters — perfect for friends, couples and families looking for laughter and splashes.\n\nPrice: €20 per adult. Child & infant listed rate: €20 (age limits to confirm before booking).",
+    "fr": "Ajoutez une dose de fun à votre journée plage à Hurghada grâce aux jeux aquatiques tractés sur la mer Rouge. Profitez des incontournables comme la banane ou la bouée canapé sur une eau turquoise ensoleillée — parfait entre amis, en couple ou en famille.\n\nTarif : 20 € par adulte. Tarif enfant et bébé indiqué : 20 € (âges autorisés à confirmer avant réservation).",
+    "ru": "Sorgen Sie für extra Spaß an Ihrem Strandtag in Hurghada mit aufregenden Wasserspielen auf dem Roten Meer. Freuen Sie sich auf Klassiker wie Bananenboot oder Sofa-Ride über sonniges, türkisblaues Wasser – ideal für Freunde, Paare und Familien.\n\nPreis: 20 € pro Erwachsenem. Angegebener Kinder- und Babytarif: 20 € (Altersgrenzen vor Buchung bestätigen).",
+    "pl": "Dodaj dawkę emocji do swojego dnia na plaży w Hurghadzie dzięki zabawom wodnym na Morzu Czerwonym. Przejedź się na klasycznym bananie lub dmuchanej kanapie po słonecznych, turkusowych wodach — idealna rozrywka dla znajomych, par i rodzin.\n\nCena: 20 € za osobę dorosłą. Podana cena dla dzieci i niemowląt: 20 € (limity wieku do potwierdzenia przed rezerwacją).",
+    "ro": "Add a burst of fun to your Hurghada beach day with exciting inflatable water games on the Red Sea. Ride classic towable favorites such as banana boat or sofa boat across sunny turquoise waters — perfect for friends, couples and families looking for laughter and splashes.\n\nPrice: €20 per adult. Child & infant listed rate: €20 (age limits to confirm before booking)."
+  },
+  "timeFrom": "10:00:00",
+  "durationValue": 2,
+  "durationType": 0,
+  "adultPrice": 20,
+  "childPrice": 20,
+  "highlights": [
+    {
+      "en": "Exciting inflatable banana & sofa boat rides",
+      "fr": "Sensations sur banane et bouée canapé tractée",
+      "ru": "Aufregende Fahrten mit Bananenboot & Sofa-Ride",
+      "pl": "Emocjonujące przejażdżki na bananie i dmuchanej kanapie",
+      "ro": "Exciting inflatable banana & sofa boat rides"
+    },
+    {
+      "en": "Splashes and fun on sunny Red Sea waters",
+      "fr": "Rires et éclaboussures sur la mer Rouge",
+      "ru": "Spaß und Erfrischung im Roten Meer",
+      "pl": "Mnóstwo śmiechu i wody na Morzu Czerwonym",
+      "ro": "Splashes and fun on sunny Red Sea waters"
+    },
+    {
+      "en": "Easy, short activity for groups and families",
+      "fr": "Activité courte idéale pour groupes et familles",
+      "ru": "Kurze Aktivität ideal für Gruppen und Familien",
+      "pl": "Krótka aktywność idealna dla grup i rodzin",
+      "ro": "Easy, short activity for groups and families"
+    }
+  ],
+  "includes": [
+    {
+      "en": "Booked water games session",
+      "fr": "Session de jeux aquatiques réservée",
+      "ru": "Gebuchte Wasserspiele-Session",
+      "pl": "Zarezerwowana sesja zabaw wodnych",
+      "ro": "Booked water games session"
+    },
+    {
+      "en": "Life jacket and safety briefing",
+      "fr": "Gilet de sauvetage et briefing de sécurité",
+      "ru": "Schwimmweste und Sicherheitseinweisung",
+      "pl": "Kamizelka ratunkowa i instruktaż bezpieczeństwa",
+      "ro": "Life jacket and safety briefing"
+    },
+    {
+      "en": "Boat tow and crew assistance",
+      "fr": "Remorquage par bateau et assistance de l’équipage",
+      "ru": "Bootszug und Betreuung durch die Crew",
+      "pl": "Holowanie łodzią i opieka załogi",
+      "ro": "Boat tow and crew assistance"
+    }
+  ],
+  "excludes": [
+    {
+      "en": "Optional photos and videos",
+      "fr": "Photos et vidéos en option",
+      "ru": "Optionale Fotos und Videos",
+      "pl": "Opcjonalne zdjęcia i filmy",
+      "ro": "Optional photos and videos"
+    },
+    {
+      "en": "Personal expenses and tips",
+      "fr": "Dépenses personnelles et pourboires",
+      "ru": "Persönliche Ausgaben und Trinkgelder",
+      "pl": "Wydatki osobiste i napiwki",
+      "ro": "Personal expenses and tips"
+    }
+  ],
+  "whatToBring": [
+    {
+      "en": "Swimwear and towel",
+      "fr": "Maillot de bain et serviette",
+      "ru": "Badekleidung und Handtuch",
+      "pl": "Strój kąpielowy i ręcznik",
+      "ro": "Swimwear and towel"
+    },
+    {
+      "en": "Sunscreen and secure bag",
+      "fr": "Crème solaire et sac fermé",
+      "ru": "Sonnenschutz und sichere Tasche",
+      "pl": "Krem z filtrem i bezpieczna torba",
+      "ro": "Sunscreen and secure bag"
+    },
+    {
+      "en": "Waterproof pouch for phone",
+      "fr": "Pochette étanche pour téléphone",
+      "ru": "Wasserdichte Handyhülle",
+      "pl": "Wodoodporne etui na telefon",
+      "ro": "Waterproof pouch for phone"
+    }
+  ],
+  "availabilityDayNo": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "backendId": 23
+}
